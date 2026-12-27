@@ -1,7 +1,8 @@
 /**
- * ALPHAMATH MASTER APPLICATION CONTROLLER
- * Full curriculum 160 levels, Practice & Exam modes, Timers, Synthesizer audio,
- * Daily Quiz countdown reset, 50-Level Gamification, Avatar Frames, and Leaderboards.
+ * ALPHAMATH MASTER APPLICATION CONTROLLER (MVP EDITION)
+ * Implements the 5-menu PDF structure: Home, Belajar, AI Tutor, Game, Profil
+ * Includes Onboarding, Detail Materi, Formula Book, Bookmarks, Study Planner,
+ * Achievements, Accessibility (font size + light/dark mode), and 160-level Practice/Exam engine.
  */
 
 class AlphaApp {
@@ -10,29 +11,34 @@ class AlphaApp {
     this.storage = window.alphaStorage;
     this.audio = window.alphaAudio;
     this.cert = window.alphaCertificate;
+    this.tutor = window.alphaTutor;
+    this.games = window.alphaGames;
 
-    this.currentTab = 'levels';
+    this.currentTab = 'home';
     this.selectedTier = 'ALL';
+    this.selectedFormulaTier = 'ALL';
     this.searchQuery = '';
 
-    // Active session state (Practice / Exam / Daily Quiz)
     this.activeSession = null;
     this.timerInterval = null;
     this.timerSecondsRemaining = 0;
-    this.timerTotalSeconds = 0;
-
-    // Daily countdown interval
     this.dailyCountdownInterval = null;
     this.THEME_KEY = 'ALPHAMATH_THEME';
   }
 
   init() {
     this.applySavedTheme();
+    this.applyFontSize();
     this.bindEvents();
     this.renderHeader();
     this.renderDailyTracker();
-    this.renderLevelsGrid();
+    this.renderHomeView();
     this.startDailyResetCountdown();
+
+    // Show onboarding once on first visit
+    if (!this.storage.data.onboardingCompleted) {
+      this.openOnboardingModal();
+    }
   }
 
   applySavedTheme() {
@@ -59,23 +65,72 @@ class AlphaApp {
     if (playClick && this.audio) this.audio.playClick();
   }
 
+  applyFontSize() {
+    const size = this.storage.data.preferences.fontSize || 'normal';
+    document.documentElement.setAttribute('data-font-size', size);
+    const nBtn = document.getElementById('btnFontNormal');
+    const lBtn = document.getElementById('btnFontLarge');
+    if (nBtn) nBtn.classList.toggle('active', size === 'normal');
+    if (lBtn) lBtn.classList.toggle('active', size === 'large');
+  }
+
+  setFontSize(size) {
+    this.storage.setFontSize(size);
+    this.applyFontSize();
+    this.audio.playClick();
+  }
+
   bindEvents() {
-    // Navigation Tabs
+    // 5 Main Navigation Tabs
     document.querySelectorAll('.nav-tab-btn').forEach(btn => {
       btn.addEventListener('click', (e) => {
-        const tab = e.currentTarget.dataset.tab;
-        this.switchTab(tab);
+        this.switchTab(e.currentTarget.dataset.tab);
         this.audio.playClick();
       });
     });
 
-    // Tier Filter Pills
-    document.querySelectorAll('.tier-pill').forEach(pill => {
+    // Belajar sub-tabs
+    document.querySelectorAll('[data-learn-tab]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        this.openLearnSubtab(e.currentTarget.dataset.learnTab);
+        this.audio.playClick();
+      });
+    });
+
+    // Game sub-tabs
+    document.querySelectorAll('[data-game-tab]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        this.openGameSubtab(e.currentTarget.dataset.gameTab);
+        this.audio.playClick();
+      });
+    });
+
+    // Profile sub-tabs
+    document.querySelectorAll('[data-profile-tab]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        this.openProfileSubtab(e.currentTarget.dataset.profileTab);
+        this.audio.playClick();
+      });
+    });
+
+    // Tier Filter Pills (Levels)
+    document.querySelectorAll('#learn-panel-levels .tier-pill').forEach(pill => {
       pill.addEventListener('click', (e) => {
-        document.querySelectorAll('.tier-pill').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('#learn-panel-levels .tier-pill').forEach(p => p.classList.remove('active'));
         e.currentTarget.classList.add('active');
         this.selectedTier = e.currentTarget.dataset.tier;
         this.renderLevelsGrid();
+        this.audio.playClick();
+      });
+    });
+
+    // Formula Tier Pills
+    document.querySelectorAll('#formulaTierPills .tier-pill').forEach(pill => {
+      pill.addEventListener('click', (e) => {
+        document.querySelectorAll('#formulaTierPills .tier-pill').forEach(p => p.classList.remove('active'));
+        e.currentTarget.classList.add('active');
+        this.selectedFormulaTier = e.currentTarget.dataset.ftier;
+        this.renderFormulaBook();
         this.audio.playClick();
       });
     });
@@ -89,7 +144,7 @@ class AlphaApp {
       });
     }
 
-    // Audio background music toggle
+    // Audio toggle
     const musicBtn = document.getElementById('btnMusicToggle');
     if (musicBtn) {
       musicBtn.addEventListener('click', () => {
@@ -101,7 +156,7 @@ class AlphaApp {
       });
     }
 
-    // Theme toggle (Light / Dark)
+    // Theme toggle
     const themeBtn = document.getElementById('btnThemeToggle');
     if (themeBtn) {
       themeBtn.addEventListener('click', () => {
@@ -110,123 +165,262 @@ class AlphaApp {
       });
     }
 
-    // Close modal with Escape key
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && this.activeSession) {
-        this.closeSessionModal();
-      }
-    });
-
-    // Header User Profile Chip Click
+    // User Chip
     const userChip = document.getElementById('headerUserChip');
     if (userChip) {
       userChip.addEventListener('click', () => {
-        this.openProfileModal();
+        this.switchTab('profile');
         this.audio.playClick();
       });
     }
 
-    // Leaderboard Tabs (Daily / Weekly / All-Time)
+    // Leaderboard period tabs
     document.addEventListener('click', (e) => {
       if (e.target.matches('.lb-tab-btn')) {
         document.querySelectorAll('.lb-tab-btn').forEach(b => b.classList.remove('active'));
         e.target.classList.add('active');
-        const period = e.target.dataset.period;
-        this.renderLeaderboardTable(period);
+        this.renderLeaderboardTable(e.target.dataset.period);
         this.audio.playClick();
+      }
+    });
+
+    // Escape closes modals
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (this.activeSession) this.closeSessionModal();
+        this.closeDetailModal();
       }
     });
   }
 
   switchTab(tabName) {
+    this.games.stop();
     this.currentTab = tabName;
     document.querySelectorAll('.nav-tab-btn').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.tab === tabName);
     });
-
-    // Switch views
     document.querySelectorAll('.view-section').forEach(sec => {
       sec.style.display = 'none';
     });
-
     const target = document.getElementById(`view-${tabName}`);
-    if (target) {
-      target.style.display = 'block';
-    }
+    if (target) target.style.display = 'block';
 
-    if (tabName === 'levels') {
-      this.renderLevelsGrid();
-    } else if (tabName === 'daily-quiz') {
-      this.renderDailyQuizView();
-    } else if (tabName === 'leaderboard') {
-      this.renderLeaderboardTable('daily');
-    } else if (tabName === 'history') {
-      this.renderScoreHistoryView();
-    } else if (tabName === 'profile') {
+    if (tabName === 'home') this.renderHomeView();
+    else if (tabName === 'levels') this.renderLevelsGrid();
+    else if (tabName === 'tutor') {
+      const sel = document.getElementById('tutorTierSelect');
+      if (sel) sel.value = this.storage.data.preferences.tier || 'SD';
+    } else if (tabName === 'game') this.renderGameCenter();
+    else if (tabName === 'profile') {
       this.renderProfileView();
+      this.renderAchievements();
+      this.renderScoreHistoryView();
+      this.applyFontSize();
     }
   }
 
-  // --- RENDER HEADER & TRACKER ---
+  openLearnSubtab(sub) {
+    if (this.currentTab !== 'levels') this.switchTab('levels');
+    document.querySelectorAll('[data-learn-tab]').forEach(b => b.classList.toggle('active', b.dataset.learnTab === sub));
+    ['levels', 'formulas', 'bookmarks'].forEach(k => {
+      const el = document.getElementById(`learn-panel-${k}`);
+      if (el) el.style.display = k === sub ? 'block' : 'none';
+    });
+    if (sub === 'levels') this.renderLevelsGrid();
+    else if (sub === 'formulas') this.renderFormulaBook();
+    else if (sub === 'bookmarks') this.renderBookmarks();
+  }
+
+  openGameSubtab(sub) {
+    if (this.currentTab !== 'game') this.switchTab('game');
+    document.querySelectorAll('[data-game-tab]').forEach(b => b.classList.toggle('active', b.dataset.gameTab === sub));
+    document.getElementById('game-panel-play').style.display = sub === 'play' ? 'block' : 'none';
+    document.getElementById('game-panel-leaderboard').style.display = sub === 'leaderboard' ? 'block' : 'none';
+    if (sub === 'leaderboard') this.renderLeaderboardTable('daily');
+    else this.renderGameCenter();
+  }
+
+  openProfileSubtab(sub) {
+    if (this.currentTab !== 'profile') this.switchTab('profile');
+    document.querySelectorAll('[data-profile-tab]').forEach(b => b.classList.toggle('active', b.dataset.profileTab === sub));
+    ['account', 'achievements', 'history', 'settings'].forEach(k => {
+      const el = document.getElementById(`profile-panel-${k}`);
+      if (el) el.style.display = k === sub ? 'block' : 'none';
+    });
+    if (sub === 'account') this.renderProfileView();
+    else if (sub === 'achievements') this.renderAchievements();
+    else if (sub === 'history') this.renderScoreHistoryView();
+    else if (sub === 'settings') this.applyFontSize();
+  }
+
+  // --- ONBOARDING (PDF §4) ---
+  openOnboardingModal() {
+    const modal = document.getElementById('onboardingModal');
+    if (!modal) return;
+    document.getElementById('onboardName').value = this.storage.data.profile.name || '';
+    document.getElementById('onboardTier').value = this.storage.data.preferences.tier || 'SD';
+    document.getElementById('onboardTarget').value = String(this.storage.data.dailyTarget.targetExp || 200);
+    modal.style.display = 'flex';
+  }
+
+  submitOnboarding(e) {
+    e.preventDefault();
+    const name = document.getElementById('onboardName').value.trim();
+    const tier = document.getElementById('onboardTier').value;
+    const target = document.getElementById('onboardTarget').value;
+    this.storage.completeOnboarding(name, tier, target);
+    document.getElementById('onboardingModal').style.display = 'none';
+    this.audio.playCorrect();
+    this.renderHeader();
+    this.renderDailyTracker();
+    this.renderHomeView();
+  }
+
+  // --- HEADER & TRACKER ---
   renderHeader() {
     const prof = this.storage.data.profile;
     const frameTier = this.storage.getAvatarFrameTier(prof.level);
-
-    const nameEl = document.getElementById('chipUserName');
-    const lvlEl = document.getElementById('chipUserLevel');
-    const avatarEl = document.getElementById('chipUserAvatar');
-    const frameWrap = document.getElementById('chipAvatarFrame');
-
-    if (nameEl) nameEl.textContent = prof.name;
-    if (lvlEl) lvlEl.textContent = `Lv.${prof.level}`;
-    if (avatarEl) avatarEl.textContent = this.getAvatarSymbol(prof.avatarIcon);
-    if (frameWrap) {
-      // Remove all frame classes and apply current tier
-      frameWrap.className = `avatar-frame-container ${frameTier.className}`;
-    }
+    document.getElementById('chipUserName').textContent = prof.name;
+    document.getElementById('chipUserLevel').textContent = `Lv.${prof.level}`;
+    document.getElementById('chipUserAvatar').textContent = this.getAvatarSymbol(prof.avatarIcon);
+    document.getElementById('chipAvatarFrame').className = `avatar-frame-container ${frameTier.className}`;
   }
 
   renderDailyTracker() {
     const dt = this.storage.data.dailyTarget;
     const prof = this.storage.data.profile;
+    const greetEl = document.getElementById('homeGreeting');
+    if (greetEl) greetEl.textContent = `Halo, ${prof.name}.`;
 
-    const streakEl = document.getElementById('trackerStreakDays');
-    if (streakEl) streakEl.textContent = dt.streakDays;
-
-    const todayExpEl = document.getElementById('trackerTodayExp');
-    const targetExpEl = document.getElementById('trackerTargetExp');
-    const fillEl = document.getElementById('trackerProgressFill');
-    const statusEl = document.getElementById('trackerStatusText');
-
-    if (todayExpEl) todayExpEl.textContent = `${dt.todayExp} EXP`;
-    if (targetExpEl) targetExpEl.textContent = `/ ${dt.targetExp} EXP`;
+    document.getElementById('trackerStreakDays').textContent = dt.streakDays;
+    document.getElementById('trackerTodayExp').textContent = `${dt.todayExp} EXP`;
+    document.getElementById('trackerTargetExp').textContent = `/ ${dt.targetExp} EXP`;
 
     const pct = Math.min(1, Math.max(0, dt.todayExp / dt.targetExp));
-    if (fillEl) fillEl.style.transform = `scaleX(${pct})`;
+    document.getElementById('trackerProgressFill').style.transform = `scaleX(${pct})`;
 
-    if (statusEl) {
-      if (dt.todayExp >= dt.targetExp) {
-        statusEl.innerHTML = `<strong style="color: var(--ink-mint);">Target hari ini selesai.</strong>`;
-      } else {
-        const remaining = dt.targetExp - dt.todayExp;
-        statusEl.textContent = `Kurang ${remaining} EXP untuk menyelesaikan target hari ini.`;
-      }
+    const statusEl = document.getElementById('trackerStatusText');
+    if (dt.todayExp >= dt.targetExp) {
+      statusEl.innerHTML = `<strong style="color: var(--ink-mint);">Target hari ini selesai.</strong>`;
+    } else {
+      statusEl.textContent = `Kurang ${dt.targetExp - dt.todayExp} EXP untuk menyelesaikan target hari ini.`;
     }
   }
 
-  // --- RENDER 160 LEVELS GRID ---
+  // --- HOME DASHBOARD (PDF §5) ---
+  renderHomeView() {
+    const data = this.storage.data;
+    const examsPassed = Object.values(data.levelProgress).filter(p => p.examCompleted && p.examScore >= 70).length;
+    const achievements = this.storage.getAchievements();
+    const badgesUnlocked = achievements.filter(a => a.unlocked).length;
+
+    document.getElementById('homeStatsRow').innerHTML = `
+      <div class="mini-stat-card"><span class="mini-stat-val">Lv.${data.profile.level}</span><span class="mini-stat-lbl">Level pengguna</span></div>
+      <div class="mini-stat-card"><span class="mini-stat-val">${data.profile.totalExp}</span><span class="mini-stat-lbl">Total EXP</span></div>
+      <div class="mini-stat-card"><span class="mini-stat-val">${examsPassed}/160</span><span class="mini-stat-lbl">Level lulus</span></div>
+      <div class="mini-stat-card"><span class="mini-stat-val">${badgesUnlocked}/${achievements.length}</span><span class="mini-stat-lbl">Achievement</span></div>
+    `;
+
+    const lastId = data.lastVisitedLevelId || 1;
+    const level = this.curriculum.find(l => l.id === lastId) || this.curriculum[0];
+    document.getElementById('homeContinueCard').innerHTML = `
+      <div>
+        <span class="level-badge badge-${level.tier.toLowerCase()}" style="background: rgba(255,255,255,0.65); color: #1E4D36;">Lanjutkan belajar</span>
+        <h2 style="margin-top: 0.65rem;">Level ${level.id}: ${level.title}</h2>
+        <p style="margin-top: 0.25rem;">${level.grade} · Buka materi, rumus, latihan tanpa timer, atau ujian.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.55rem;">
+        <button type="button" class="btn-primary" onclick="window.alphaApp.openDetailModal(${level.id})">Lihat materi</button>
+        <button type="button" class="btn-secondary" style="background: #FFFFFF; color: #1E4D36; border-color: transparent;" onclick="window.alphaApp.startSession(${level.id}, 'practice')">Mulai latihan</button>
+      </div>
+    `;
+
+    document.getElementById('homeBookmarkCount').textContent = `${data.bookmarks.length} materi tersimpan`;
+    document.getElementById('homeBadgeCount').textContent = `${badgesUnlocked}/${achievements.length} badge terbuka`;
+    document.getElementById('homeDailyQuizStatus').textContent = data.dailyQuiz.completed
+      ? `Selesai (skor ${data.dailyQuiz.score}/100)`
+      : 'Reset pukul 00:00';
+
+    this.renderPlanner();
+    this.renderHomeDailyQuizCard();
+  }
+
+  renderPlanner() {
+    const tasks = this.storage.data.plannerTasks;
+    const done = tasks.filter(t => t.done).length;
+    document.getElementById('plannerCounter').textContent = `${done}/${tasks.length} selesai`;
+    document.getElementById('plannerList').innerHTML = tasks.length === 0
+      ? `<li style="font-size: 0.85rem; color: var(--text-muted);">Belum ada target belajar.</li>`
+      : tasks.map(t => `
+          <li class="planner-item ${t.done ? 'done' : ''}">
+            <label>
+              <input type="checkbox" ${t.done ? 'checked' : ''} onchange="window.alphaApp.togglePlanner('${t.id}')">
+              <span>${this.escapeHtml(t.text)}</span>
+            </label>
+            <button type="button" class="btn-tiny-del" onclick="window.alphaApp.deletePlanner('${t.id}')" aria-label="Hapus target">Hapus</button>
+          </li>
+        `).join('');
+  }
+
+  handleAddPlannerTask(e) {
+    e.preventDefault();
+    const input = document.getElementById('plannerNewInput');
+    if (input.value.trim()) {
+      this.storage.addPlannerTask(input.value);
+      input.value = '';
+      this.renderPlanner();
+      this.audio.playClick();
+    }
+  }
+
+  togglePlanner(id) {
+    this.storage.togglePlannerTask(id);
+    this.renderPlanner();
+    this.audio.playClick();
+  }
+
+  deletePlanner(id) {
+    this.storage.deletePlannerTask(id);
+    this.renderPlanner();
+  }
+
+  openDailyQuizFromHome() {
+    const dq = this.storage.data.dailyQuiz;
+    if (dq.completed) {
+      document.getElementById('homeDailyQuizPanel').scrollIntoView({ behavior: 'smooth' });
+    } else {
+      this.startDailyQuizSession();
+    }
+  }
+
+  renderHomeDailyQuizCard() {
+    const el = document.getElementById('homeDailyQuizPanel');
+    if (!el) return;
+    const dq = this.storage.data.dailyQuiz;
+    const today = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long' });
+
+    el.innerHTML = `
+      <div class="content-panel" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
+        <div>
+          <h3 style="font-size: 1.12rem;">Kuis Harian · ${today}</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted);">
+            ${dq.completed ? `Skor hari ini: ${dq.score}/100 (+${dq.expEarned} EXP). Kuis baru dibuka pukul 00:00.` : '5 soal campuran berhadiah hingga 150 EXP untuk menjaga streak harian.'}
+          </p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+          <span class="countdown-chip">Reset <span id="dailyResetCountdownVal">--:--:--</span></span>
+          ${dq.completed ? '' : `<button type="button" class="btn-primary" onclick="window.alphaApp.startDailyQuizSession()">Mulai kuis</button>`}
+        </div>
+      </div>
+    `;
+  }
+
+  // --- AREA PEMBELAJARAN: 160 LEVELS, FORMULA BOOK, BOOKMARKS ---
   renderLevelsGrid() {
     const container = document.getElementById('levelsGridContainer');
     if (!container) return;
-
     let filtered = this.curriculum;
-
-    // Filter tier
-    if (this.selectedTier !== 'ALL') {
-      filtered = filtered.filter(l => l.tier === this.selectedTier);
-    }
-
-    // Filter search
+    if (this.selectedTier !== 'ALL') filtered = filtered.filter(l => l.tier === this.selectedTier);
     if (this.searchQuery) {
       filtered = filtered.filter(l =>
         l.title.toLowerCase().includes(this.searchQuery) ||
@@ -236,162 +430,399 @@ class AlphaApp {
     }
 
     if (filtered.length === 0) {
-      container.innerHTML = `
-        <div style="grid-column: 1/-1; text-align: center; padding: 3rem 1rem; color: var(--text-muted);">
-          <p style="font-size: 1.1rem; margin-bottom: 0.5rem;">Tidak ada level yang cocok dengan pencarian "${this.searchQuery}".</p>
-          <p style="font-size: 0.85rem;">Coba cari jenjang SD, SMP, SMA, Kuliah, atau nomor level 1 - 160.</p>
-        </div>
-      `;
+      container.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 2.5rem 1rem; color: var(--text-muted);">Tidak ada level yang cocok dengan pencarian "${this.escapeHtml(this.searchQuery)}".</div>`;
       return;
     }
 
-    let html = '';
-    filtered.forEach(level => {
-      const state = this.storage.getLevelState(level.id);
-      const isLocked = !state.unlocked;
-      const isPracticePassed = state.practiceScore >= level.requiredPracticeScore;
-      const isExamTaken = state.examCompleted;
-
-      const badgeClass = `badge-${level.tier.toLowerCase()}`;
-
-      html += `
-        <div class="level-card ${isLocked ? 'locked' : ''}" data-level-id="${level.id}">
-          <div class="level-card-header">
-            <span class="level-badge ${badgeClass}">${level.tier} • Lv.${level.id}</span>
-            <span class="level-status-tag ${isExamTaken ? 'done' : (!isLocked ? 'open' : '')}">
-              ${isLocked ? `
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                Terkunci
-              ` : (isExamTaken ? `
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                Selesai
-              ` : `Terbuka`)}
-            </span>
-          </div>
-
-          <h3 class="level-title">${level.title}</h3>
-          <p class="level-grade">${level.grade}</p>
-
-          <div class="level-scores-bar">
-            <div class="score-chip">
-              <span class="score-chip-label">Latihan</span>
-              <span class="score-chip-val ${isPracticePassed ? 'passed' : ''}">
-                ${state.practiceScore > 0 ? `${state.practiceScore}/100` : '-'}
-              </span>
-            </div>
-            <div class="score-chip">
-              <span class="score-chip-label">Ujian (1x)</span>
-              <span class="score-chip-val ${state.examScore !== null && state.examScore >= 70 ? 'passed' : ''}">
-                ${state.examScore !== null ? `${state.examScore}/100` : '-'}
-              </span>
-            </div>
-          </div>
-
-          <div class="level-card-actions">
-            <button class="btn-level-act btn-level-practice" onclick="window.alphaApp.startSession(${level.id}, 'practice')" ${isLocked ? 'disabled' : ''}>
-              Latihan
-            </button>
-            <button class="btn-level-act btn-level-exam" onclick="window.alphaApp.startSession(${level.id}, 'exam')" 
-              ${isLocked || !isPracticePassed || isExamTaken ? 'disabled' : ''}
-              title="${isExamTaken ? 'Ujian sudah diselesaikan' : (!isPracticePassed ? `Harus mencapai nilai latihan min. ${level.requiredPracticeScore}` : 'Mulai Ujian Level')}">
-              ${isExamTaken ? 'Tuntas' : 'Ujian'}
-            </button>
-          </div>
-        </div>
-      `;
-    });
-
-    container.innerHTML = html;
+    container.innerHTML = filtered.map(l => this.renderLevelCardHtml(l)).join('');
   }
 
-  // --- START PRACTICE OR EXAM SESSION ---
+  renderLevelCardHtml(level) {
+    const state = this.storage.getLevelState(level.id);
+    const isLocked = !state.unlocked;
+    const isPracticePassed = state.practiceScore >= level.requiredPracticeScore;
+    const isExamTaken = state.examCompleted;
+    const badgeClass = `badge-${level.tier.toLowerCase()}`;
+
+    return `
+      <div class="level-card ${isLocked ? 'locked' : ''}" data-level-id="${level.id}">
+        <div class="level-card-header">
+          <span class="level-badge ${badgeClass}">${level.tier} • Lv.${level.id}</span>
+          <span class="level-status-tag ${isExamTaken ? 'done' : (!isLocked ? 'open' : '')}">
+            ${isLocked ? 'Terkunci' : (isExamTaken ? 'Selesai' : 'Terbuka')}
+          </span>
+        </div>
+        <h3 class="level-title">${level.title}</h3>
+        <p class="level-grade">${level.grade}</p>
+        <div class="level-scores-bar">
+          <div class="score-chip">
+            <span class="score-chip-label">Latihan</span>
+            <span class="score-chip-val ${isPracticePassed ? 'passed' : ''}">${state.practiceScore > 0 ? `${state.practiceScore}/100` : '-'}</span>
+          </div>
+          <div class="score-chip">
+            <span class="score-chip-label">Ujian (1x)</span>
+            <span class="score-chip-val ${state.examScore !== null && state.examScore >= 70 ? 'passed' : ''}">${state.examScore !== null ? `${state.examScore}/100` : '-'}</span>
+          </div>
+        </div>
+        <div class="level-card-actions">
+          <button type="button" class="btn-level-act btn-level-practice" onclick="window.alphaApp.openDetailModal(${level.id})" ${isLocked ? 'disabled' : ''}>Materi</button>
+          <button type="button" class="btn-level-act btn-level-practice" onclick="window.alphaApp.startSession(${level.id}, 'practice')" ${isLocked ? 'disabled' : ''}>Latihan</button>
+          <button type="button" class="btn-level-act btn-level-exam" onclick="window.alphaApp.startSession(${level.id}, 'exam')" ${isLocked || !isPracticePassed || isExamTaken ? 'disabled' : ''}>${isExamTaken ? 'Tuntas' : 'Ujian'}</button>
+        </div>
+      </div>
+    `;
+  }
+
+  renderFormulaBook() {
+    const grid = document.getElementById('formulaBookGrid');
+    if (!grid) return;
+    const items = this.selectedFormulaTier === 'ALL'
+      ? window.ALPHAMATH_FORMULA_BOOK
+      : window.ALPHAMATH_FORMULA_BOOK.filter(f => f.tier === this.selectedFormulaTier);
+    grid.innerHTML = items.map(f => `
+      <div class="formula-card">
+        <div><span class="level-badge badge-${f.tier.toLowerCase()}">${f.tier}</span></div>
+        <h3 style="font-size: 1.02rem;">${f.topic}</h3>
+        <div class="formula-code-box">${f.formula}</div>
+        <p class="formula-example">${f.example}</p>
+      </div>
+    `).join('');
+  }
+
+  renderBookmarks() {
+    const grid = document.getElementById('bookmarksGrid');
+    if (!grid) return;
+    const ids = this.storage.data.bookmarks;
+    if (ids.length === 0) {
+      grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 2.5rem 1rem; color: var(--text-muted);">Belum ada materi yang disimpan. Buka tombol <strong>Materi</strong> di level mana saja lalu klik <strong>Simpan Bookmark</strong>.</div>`;
+      return;
+    }
+    const items = ids.map(id => this.curriculum.find(l => l.id === id)).filter(Boolean);
+    grid.innerHTML = items.map(l => this.renderLevelCardHtml(l)).join('');
+  }
+
+  // --- DETAIL MATERI MODAL (PDF §6 #07) ---
+  openDetailModal(levelId) {
+    const level = this.curriculum.find(l => l.id === parseInt(levelId, 10));
+    if (!level) return;
+    this.storage.setLastVisitedLevel(level.id);
+    const state = this.storage.getLevelState(level.id);
+    const bookmarked = this.storage.isBookmarked(level.id);
+    const note = this.storage.getNote(level.id);
+
+    document.getElementById('detailBadge').textContent = `${level.tier} • Level ${level.id}`;
+    document.getElementById('detailBadge').className = `level-badge badge-${level.tier.toLowerCase()}`;
+    document.getElementById('detailTitle').textContent = level.title;
+
+    const sampleQ = level.practiceQuestions && level.practiceQuestions[0];
+    document.getElementById('detailModalBody').innerHTML = `
+      <p style="margin-bottom: 1rem; color: var(--text-secondary);">${level.summary}</p>
+      <div class="formula-drawer">
+        <h4>Rumus utama</h4>
+        <ul class="formula-list">${level.formula.map(f => `<li>${f}</li>`).join('')}</ul>
+      </div>
+      ${sampleQ ? `
+        <div class="content-panel" style="padding: 1rem; margin-bottom: 1rem; box-shadow: none;">
+          <h4 style="font-size: 0.9rem; margin-bottom: 0.3rem;">Contoh soal & pembahasan</h4>
+          <p style="font-weight: 700; font-size: 0.92rem; margin-bottom: 0.25rem;">${sampleQ.question}</p>
+          <p style="font-size: 0.86rem; color: var(--text-muted);">${sampleQ.explanation}</p>
+        </div>
+      ` : ''}
+      <div>
+        <label for="detailNoteInput" class="essay-label">Catatan belajar pribadi</label>
+        <textarea id="detailNoteInput" class="essay-input" rows="3" placeholder="Tulis ringkasan atau trik ingat rumus...">${this.escapeHtml(note)}</textarea>
+        <button type="button" class="btn-secondary" style="margin-top: 0.45rem; min-height: 38px; padding: 0.35rem 0.85rem; font-size: 0.84rem;" onclick="window.alphaApp.saveLevelNote(${level.id})">Simpan catatan</button>
+      </div>
+    `;
+
+    document.getElementById('detailModalFooter').innerHTML = `
+      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+        <button type="button" class="btn-secondary" onclick="window.alphaApp.toggleBookmarkUI(${level.id})">${bookmarked ? 'Hapus bookmark' : 'Simpan bookmark'}</button>
+        <button type="button" class="btn-secondary" onclick="window.alphaApp.markStudiedUI(${level.id})">${state.studied ? 'Sudah dibaca' : 'Tandai selesai (+10 EXP)'}</button>
+      </div>
+      <button type="button" class="btn-primary" onclick="window.alphaApp.closeDetailModal(); window.alphaApp.startSession(${level.id}, 'practice')">Mulai latihan</button>
+    `;
+
+    document.getElementById('detailModal').style.display = 'flex';
+  }
+
+  closeDetailModal() {
+    const m = document.getElementById('detailModal');
+    if (m) m.style.display = 'none';
+  }
+
+  toggleBookmarkUI(levelId) {
+    this.storage.toggleBookmark(levelId);
+    this.openDetailModal(levelId);
+    this.audio.playClick();
+  }
+
+  markStudiedUI(levelId) {
+    this.storage.markLevelStudied(levelId);
+    this.renderHeader();
+    this.renderDailyTracker();
+    this.openDetailModal(levelId);
+    this.audio.playCorrect();
+  }
+
+  saveLevelNote(levelId) {
+    const el = document.getElementById('detailNoteInput');
+    if (el) {
+      this.storage.saveNote(levelId, el.value);
+      this.audio.playClick();
+      alert('Catatan tersimpan di perangkat Anda.');
+    }
+  }
+
+  // --- ALPHA AI TUTOR (PDF §7 & §14) ---
+  askTutorPreset(text) {
+    document.getElementById('tutorInput').value = text;
+    this.sendTutorQuestion(text);
+  }
+
+  handleTutorSubmit(e) {
+    e.preventDefault();
+    const input = document.getElementById('tutorInput');
+    const q = input.value.trim();
+    if (!q) return;
+    input.value = '';
+    this.sendTutorQuestion(q);
+  }
+
+  sendTutorQuestion(text) {
+    const box = document.getElementById('tutorMessages');
+    const tier = document.getElementById('tutorTierSelect').value;
+    const res = this.tutor.solve(text, tier);
+
+    box.innerHTML += `<div class="tutor-msg user">${this.escapeHtml(text)}</div>`;
+    box.innerHTML += `
+      <div class="tutor-msg bot">
+        <strong>${res.title}</strong>
+        <ul>${res.steps.map(s => `<li>${this.escapeHtml(s)}</li>`).join('')}</ul>
+        ${res.answer ? `<p style="margin-top: 0.45rem; font-weight: 800;">${this.escapeHtml(res.answer)}</p>` : ''}
+        ${res.honestNote ? `<div class="tutor-honest-note">${res.honestNote}</div>` : ''}
+      </div>
+    `;
+    box.scrollTop = box.scrollHeight;
+    this.audio.playClick();
+  }
+
+  // --- GAME CENTER (PDF §9) ---
+  renderGameCenter() {
+    const stats = this.storage.data.gameStats;
+    document.getElementById('gameCardsGrid').innerHTML = `
+      <div class="game-card">
+        <div>
+          <span class="level-badge badge-sd">Hitung cepat</span>
+          <h3 style="margin-top: 0.45rem;">Speed Calculation</h3>
+          <p style="font-size: 0.86rem; color: var(--text-muted);">Jawab sebanyak mungkin operasi hitung dasar dalam 30 detik. Rekor: <strong>${stats.speedBest}</strong> poin.</p>
+        </div>
+        <button type="button" class="btn-primary" onclick="window.alphaApp.startMiniGame('speed')">Mainkan</button>
+      </div>
+      <div class="game-card">
+        <div>
+          <span class="level-badge badge-smp">Rumus</span>
+          <h3 style="margin-top: 0.45rem;">Tebak Rumus</h3>
+          <p style="font-size: 0.86rem; color: var(--text-muted);">Cocokkan rumus SD–Kuliah ke topik yang tepat dalam 30 detik. Rekor: <strong>${stats.formulaBest}</strong> poin.</p>
+        </div>
+        <button type="button" class="btn-primary" onclick="window.alphaApp.startMiniGame('formula')">Mainkan</button>
+      </div>
+      <div class="game-card">
+        <div>
+          <span class="level-badge badge-sma">Kilat</span>
+          <h3 style="margin-top: 0.45rem;">Benar atau Salah</h3>
+          <p style="font-size: 0.86rem; color: var(--text-muted);">Uji ketelitian perkalian cepat selama 30 detik. Rekor: <strong>${stats.tfBest}</strong> poin.</p>
+        </div>
+        <button type="button" class="btn-primary" onclick="window.alphaApp.startMiniGame('tf')">Mainkan</button>
+      </div>
+    `;
+  }
+
+  startMiniGame(kind) {
+    this.games.stop();
+    this.games.activeGame = kind;
+    this.games.timeLeft = 30;
+    this.games.score = 0;
+
+    const stage = document.getElementById('activeGameStage');
+    stage.style.display = 'block';
+    stage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+    const renderRound = () => {
+      const q = this.games.nextQuestion(kind);
+      this.games.currentQ = q;
+      stage.innerHTML = `
+        <div class="game-stage">
+          <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 0.92rem; max-width: 520px; margin: 0 auto;">
+            <span>Skor: <strong id="gameScoreVal">${this.games.score}</strong></span>
+            <span>Sisa waktu: <strong id="gameTimeVal">${this.games.timeLeft}d</strong></span>
+          </div>
+          <div class="game-question">${this.escapeHtml(q.prompt)}</div>
+          <div class="game-options">
+            ${q.options.map(opt => `<button type="button" class="btn-secondary" onclick="window.alphaApp.answerMiniGame(${JSON.stringify(String(opt)).replace(/"/g, '&quot;')})">${this.escapeHtml(String(opt))}</button>`).join('')}
+          </div>
+          <button type="button" class="btn-tiny-del" style="margin-top: 1rem;" onclick="window.alphaApp.stopMiniGame()">Hentikan permainan</button>
+        </div>
+      `;
+    };
+
+    renderRound();
+    this.games.timer = setInterval(() => {
+      this.games.timeLeft -= 1;
+      const tEl = document.getElementById('gameTimeVal');
+      if (tEl) tEl.textContent = `${this.games.timeLeft}d`;
+      if (this.games.timeLeft <= 5 && this.games.timeLeft > 0) this.audio.playTimerTick(true);
+      if (this.games.timeLeft <= 0) this.finishMiniGame(kind);
+    }, 1000);
+  }
+
+  answerMiniGame(choice) {
+    const kind = this.games.activeGame;
+    if (!kind || !this.games.currentQ) return;
+    if (String(choice) === String(this.games.currentQ.answer)) {
+      this.games.score += 10;
+      this.audio.playCorrect();
+    } else {
+      this.audio.playIncorrect();
+    }
+    const q = this.games.nextQuestion(kind);
+    this.games.currentQ = q;
+    const stage = document.getElementById('activeGameStage');
+    stage.innerHTML = `
+      <div class="game-stage">
+        <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 0.92rem; max-width: 520px; margin: 0 auto;">
+          <span>Skor: <strong id="gameScoreVal">${this.games.score}</strong></span>
+          <span>Sisa waktu: <strong id="gameTimeVal">${this.games.timeLeft}d</strong></span>
+        </div>
+        <div class="game-question">${this.escapeHtml(q.prompt)}</div>
+        <div class="game-options">
+          ${q.options.map(opt => `<button type="button" class="btn-secondary" onclick="window.alphaApp.answerMiniGame(${JSON.stringify(String(opt)).replace(/"/g, '&quot;')})">${this.escapeHtml(String(opt))}</button>`).join('')}
+        </div>
+        <button type="button" class="btn-tiny-del" style="margin-top: 1rem;" onclick="window.alphaApp.stopMiniGame()">Hentikan permainan</button>
+      </div>
+    `;
+  }
+
+  stopMiniGame() {
+    this.games.stop();
+    const stage = document.getElementById('activeGameStage');
+    if (stage) stage.style.display = 'none';
+  }
+
+  finishMiniGame(kind) {
+    const score = this.games.score;
+    this.games.stop();
+    const exp = Math.min(80, Math.max(10, Math.round(score * 0.6)));
+    this.storage.recordGameResult(kind, score, exp);
+    this.renderHeader();
+    this.renderDailyTracker();
+    this.renderGameCenter();
+    document.getElementById('activeGameStage').innerHTML = `
+      <div class="game-stage">
+        <h3>Waktu habis</h3>
+        <p style="font-size: 1.25rem; font-weight: 700; margin: 0.5rem 0;">Skor akhir: ${score} (+${exp} EXP)</p>
+        <button type="button" class="btn-primary" onclick="window.alphaApp.startMiniGame('${kind}')">Main lagi</button>
+      </div>
+    `;
+  }
+
+  // --- ACHIEVEMENTS (PDF §10) ---
+  renderAchievements() {
+    const grid = document.getElementById('achievementsGrid');
+    if (!grid) return;
+    const list = this.storage.getAchievements();
+    grid.innerHTML = list.map(a => `
+      <div class="badge-card ${a.unlocked ? 'unlocked' : ''}">
+        <span style="font-size: 0.74rem; font-weight: 800;">${a.unlocked ? 'Terbuka' : 'Belum terbuka'}</span>
+        <h4>${a.name}</h4>
+        <p>${a.desc}</p>
+      </div>
+    `).join('');
+  }
+
+  // --- PRACTICE / EXAM / DAILY QUIZ SESSION ---
   startSession(levelId, mode) {
     const level = this.curriculum.find(l => l.id === parseInt(levelId, 10));
     if (!level) return;
-
     const state = this.storage.getLevelState(level.id);
-    if (!state.unlocked) {
-      alert("Level ini masih terkunci! Selesaikan ujian level sebelumnya terlebih dahulu.");
-      return;
-    }
-
+    if (!state.unlocked) { alert("Level ini masih terkunci. Selesaikan ujian level sebelumnya terlebih dahulu."); return; }
     if (mode === 'exam') {
-      if (state.practiceScore < level.requiredPracticeScore) {
-        alert(`Untuk mengikuti ujian, Anda harus mencapai nilai latihan minimal ${level.requiredPracticeScore}! Nilai latihan Anda saat ini: ${state.practiceScore}.`);
-        return;
-      }
-      if (state.examCompleted) {
-        alert("Ujian level ini sudah pernah dikerjakan dan hanya bisa diambil 1 kali.");
-        return;
-      }
+      if (state.practiceScore < level.requiredPracticeScore) { alert(`Capai nilai latihan minimal ${level.requiredPracticeScore} terlebih dahulu.`); return; }
+      if (state.examCompleted) { alert("Ujian level ini sudah diselesaikan (hanya 1 kali)."); return; }
     }
 
-    // Auto start study background music if not playing
     if (!this.audio.isMusicPlaying) {
       this.audio.startMusic();
       const musicBtn = document.getElementById('btnMusicToggle');
       if (musicBtn) {
         musicBtn.classList.add('active');
+        musicBtn.setAttribute('aria-pressed', 'true');
         const label = musicBtn.querySelector('.audio-label');
         if (label) label.textContent = 'Musik: Nyala';
       }
     }
 
     const questions = mode === 'practice' ? level.practiceQuestions : level.examQuestions;
-
     this.activeSession = {
       levelId: level.id,
       levelTitle: level.title,
       tier: level.tier,
       grade: level.grade,
-      mode: mode, // 'practice' or 'exam'
-      questions: questions,
+      mode,
+      questions,
       currentIndex: 0,
       userAnswers: new Array(questions.length).fill(null),
       startTime: Date.now(),
       durationSeconds: level.examDurationSeconds,
       formula: level.formula
     };
-
     this.openSessionModal();
   }
 
-  // --- MODAL RENDERING ---
+  startDailyQuizSession() {
+    const questions = [
+      { type: "mcq", question: "Berapakah hasil dari 125 + 375 ÷ 25?", options: ["20", "140", "150", "200"], answer: 1, explanation: "375 ÷ 25 = 15; 125 + 15 = 140" },
+      { type: "essay", question: "Hitunglah nilai x jika 3x - 12 = 24:", answer: "12", acceptedAnswers: ["12", "x=12"], explanation: "3x = 36 → x = 12" },
+      { type: "mcq", question: "Sebuah segitiga siku-siku memiliki sisi 5 cm dan 12 cm. Berapakah sisi miringnya?", options: ["13 cm", "15 cm", "17 cm", "20 cm"], answer: 0, explanation: "c = √(5² + 12²) = √169 = 13 cm" },
+      { type: "essay", question: "Berapakah nilai dari 2³ × 5² =", answer: "200", acceptedAnswers: ["200"], explanation: "8 × 25 = 200" },
+      { type: "mcq", question: "Berapakah turunan pertama f'(x) dari f(x) = 4x² + 7x di x = 2?", options: ["15", "23", "25", "30"], answer: 1, explanation: "f'(x) = 8x + 7. Untuk x = 2: 16 + 7 = 23" }
+    ];
+    this.activeSession = {
+      levelId: 0,
+      levelTitle: "Kuis Matematika Harian",
+      tier: "Harian",
+      grade: "Tantangan Harian",
+      mode: "daily-quiz",
+      questions,
+      currentIndex: 0,
+      userAnswers: new Array(questions.length).fill(null),
+      startTime: Date.now(),
+      durationSeconds: 300,
+      formula: ["Operasi hitung campuran", "Teorema Pythagoras", "Turunan dasar kalkulus"]
+    };
+    this.openSessionModal();
+  }
+
   openSessionModal() {
     const modal = document.getElementById('sessionModal');
-    if (!modal) return;
-
     const sess = this.activeSession;
     const isExam = sess.mode === 'exam';
 
     document.getElementById('modalLevelBadge').textContent = `${sess.tier} • Level ${sess.levelId}`;
-    document.getElementById('modalSessionMode').textContent = isExam ? 'Ujian (ber-timer)' : 'Latihan (tanpa timer)';
+    document.getElementById('modalSessionMode').textContent = isExam ? 'Ujian (ber-timer)' : (sess.mode === 'daily-quiz' ? 'Kuis Harian' : 'Latihan (tanpa timer)');
     document.getElementById('modalLevelTitle').textContent = sess.levelTitle;
-
-    // Timer bar display
-    const timerBar = document.getElementById('modalExamTimerBar');
-    if (timerBar) {
-      timerBar.style.display = isExam ? 'flex' : 'none';
-    }
+    document.getElementById('modalExamTimerBar').style.display = isExam ? 'flex' : 'none';
 
     if (isExam) {
       this.timerSecondsRemaining = sess.durationSeconds;
-      this.timerTotalSeconds = sess.durationSeconds;
       this.updateTimerDisplay();
       this.startExamTimer();
     } else {
       this.stopExamTimer();
     }
 
-    // Render Formula list in drawer
-    const formulaContainer = document.getElementById('modalFormulaList');
-    if (formulaContainer) {
-      formulaContainer.innerHTML = sess.formula.map(f => `<li>${f}</li>`).join('');
-    }
-
-    // Render Question
+    document.getElementById('modalFormulaList').innerHTML = sess.formula.map(f => `<li>${f}</li>`).join('');
     this.renderCurrentQuestion();
-
     modal.style.display = 'flex';
   }
 
@@ -399,19 +830,12 @@ class AlphaApp {
     this.stopExamTimer();
     this.timerInterval = setInterval(() => {
       this.timerSecondsRemaining--;
-
-      // Sound effect ticker
-      if (this.timerSecondsRemaining <= 15 && this.timerSecondsRemaining > 0) {
-        this.audio.playTimerTick(true); // Urgent fast tick
-      } else if (this.timerSecondsRemaining % 5 === 0 && this.timerSecondsRemaining > 0) {
-        this.audio.playTimerTick(false); // Gentle rhythm tick
-      }
-
+      if (this.timerSecondsRemaining <= 15 && this.timerSecondsRemaining > 0) this.audio.playTimerTick(true);
+      else if (this.timerSecondsRemaining % 5 === 0 && this.timerSecondsRemaining > 0) this.audio.playTimerTick(false);
       this.updateTimerDisplay();
-
       if (this.timerSecondsRemaining <= 0) {
         this.stopExamTimer();
-        alert("Waktu ujian telah habis! Sistem akan mengumpulkan jawaban Anda secara otomatis.");
+        alert("Waktu ujian habis. Jawaban dikumpulkan otomatis.");
         this.submitSession();
       }
     }, 1000);
@@ -425,90 +849,54 @@ class AlphaApp {
   }
 
   updateTimerDisplay() {
-    const timerVal = document.getElementById('modalTimerValue');
-    if (!timerVal) return;
-
+    const el = document.getElementById('modalTimerValue');
+    if (!el) return;
     const mins = Math.floor(this.timerSecondsRemaining / 60);
     const secs = this.timerSecondsRemaining % 60;
-    const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-    timerVal.textContent = formatted;
-
-    if (this.timerSecondsRemaining <= 20) {
-      timerVal.classList.add('urgent');
-    } else {
-      timerVal.classList.remove('urgent');
-    }
+    el.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    el.classList.toggle('urgent', this.timerSecondsRemaining <= 20);
   }
 
   renderCurrentQuestion() {
     const sess = this.activeSession;
-    if (!sess) return;
-
     const q = sess.questions[sess.currentIndex];
     const total = sess.questions.length;
-    const current = sess.currentIndex + 1;
-
-    document.getElementById('questionCounterText').textContent = `Soal ${current} dari ${total}`;
+    document.getElementById('questionCounterText').textContent = `Soal ${sess.currentIndex + 1} dari ${total}`;
     document.getElementById('questionPromptText').textContent = q.question;
 
     const container = document.getElementById('questionAnswerContainer');
-    if (!container) return;
-
-    const savedAnswer = sess.userAnswers[sess.currentIndex];
-
+    const saved = sess.userAnswers[sess.currentIndex];
     if (q.type === 'mcq') {
-      let optionsHtml = '<div class="mcq-options-grid">';
       const letters = ['A', 'B', 'C', 'D'];
-      q.options.forEach((opt, idx) => {
-        const isSelected = savedAnswer === idx;
-        optionsHtml += `
-          <button type="button" class="mcq-option-btn ${isSelected ? 'selected' : ''}" onclick="window.alphaApp.selectMcqOption(${idx})">
-            <span class="option-letter">${letters[idx]}</span>
-            <span class="option-text">${opt}</span>
-          </button>
-        `;
-      });
-      optionsHtml += '</div>';
-      container.innerHTML = optionsHtml;
+      container.innerHTML = `<div class="mcq-options-grid">${q.options.map((opt, idx) => `
+        <button type="button" class="mcq-option-btn ${saved === idx ? 'selected' : ''}" onclick="window.alphaApp.selectMcqOption(${idx})">
+          <span class="option-letter">${letters[idx]}</span>
+          <span class="option-text">${opt}</span>
+        </button>`).join('')}</div>`;
     } else {
-      // Essay / Input form
       container.innerHTML = `
-        <div class="essay-input-wrap">
-          <label class="essay-label">Ketikkan jawaban matematika akhir Anda di bawah ini:</label>
-          <input type="text" id="essayAnswerInput" class="essay-input" 
-            placeholder="Contoh: 42 atau 1/2 atau x=5" 
-            value="${savedAnswer !== null ? savedAnswer : ''}" 
-            oninput="window.alphaApp.updateEssayInput(this.value)" />
-          <p class="essay-hint">AlphaMath memvalidasi angka bulat, desimal, maupun format variabel fleksibel.</p>
-        </div>
+        <label for="essayAnswerInput" class="essay-label">Ketik jawaban akhir Anda:</label>
+        <input type="text" id="essayAnswerInput" class="essay-input" placeholder="Contoh: 42 atau x=5" value="${saved !== null ? this.escapeHtml(String(saved)) : ''}" oninput="window.alphaApp.updateEssayInput(this.value)" />
       `;
     }
 
-    // Update prev/next buttons
-    const prevBtn = document.getElementById('btnPrevQuestion');
-    const nextBtn = document.getElementById('btnNextQuestion');
-    const submitBtn = document.getElementById('btnSubmitSession');
-
-    if (prevBtn) prevBtn.disabled = sess.currentIndex === 0;
-    if (nextBtn) nextBtn.style.display = sess.currentIndex === total - 1 ? 'none' : 'inline-flex';
-    if (submitBtn) submitBtn.style.display = sess.currentIndex === total - 1 ? 'inline-flex' : 'none';
+    document.getElementById('btnPrevQuestion').disabled = sess.currentIndex === 0;
+    document.getElementById('btnNextQuestion').style.display = sess.currentIndex === total - 1 ? 'none' : 'inline-flex';
+    document.getElementById('btnSubmitSession').style.display = sess.currentIndex === total - 1 ? 'inline-flex' : 'none';
   }
 
   selectMcqOption(idx) {
-    if (!this.activeSession) return;
     this.activeSession.userAnswers[this.activeSession.currentIndex] = idx;
     this.audio.playClick();
     this.renderCurrentQuestion();
   }
 
   updateEssayInput(val) {
-    if (!this.activeSession) return;
-    this.activeSession.userAnswers[this.activeSession.currentIndex] = val.trim();
+    if (this.activeSession) this.activeSession.userAnswers[this.activeSession.currentIndex] = val.trim();
   }
 
-  navigateQuestion(direction) {
-    if (!this.activeSession) return;
-    const newIdx = this.activeSession.currentIndex + direction;
+  navigateQuestion(dir) {
+    const newIdx = this.activeSession.currentIndex + dir;
     if (newIdx >= 0 && newIdx < this.activeSession.questions.length) {
       this.activeSession.currentIndex = newIdx;
       this.audio.playClick();
@@ -516,12 +904,9 @@ class AlphaApp {
     }
   }
 
-  // --- SUBMIT SESSION & SCORE CALCULATION (0 - 100) ---
   submitSession() {
     if (!this.activeSession) return;
     this.stopExamTimer();
-
-    // Auto-save current essay input if user is on essay question
     const essayEl = document.getElementById('essayAnswerInput');
     if (essayEl && this.activeSession.questions[this.activeSession.currentIndex].type === 'essay') {
       this.activeSession.userAnswers[this.activeSession.currentIndex] = essayEl.value.trim();
@@ -529,505 +914,245 @@ class AlphaApp {
 
     const sess = this.activeSession;
     let correctCount = 0;
-    const total = sess.questions.length;
-
     sess.questions.forEach((q, idx) => {
       const uAns = sess.userAnswers[idx];
       if (q.type === 'mcq') {
         if (uAns === q.answer) correctCount++;
       } else {
-        // Essay check: flexible trim and accepted answers match
-        const cleaned = (uAns || '').toString().toLowerCase().trim().replace(/\s+/g, '');
-        const targetCleaned = (q.answer || '').toString().toLowerCase().trim().replace(/\s+/g, '');
-        let matches = cleaned === targetCleaned;
-
-        if (!matches && q.acceptedAnswers) {
-          matches = q.acceptedAnswers.some(acc => {
-            const accClean = acc.toString().toLowerCase().trim().replace(/\s+/g, '');
-            return accClean === cleaned;
-          });
-        }
-        if (matches) correctCount++;
+        const clean = (uAns || '').toString().toLowerCase().trim().replace(/\s+/g, '');
+        const target = (q.answer || '').toString().toLowerCase().trim().replace(/\s+/g, '');
+        const matched = clean === target || (q.acceptedAnswers || []).some(a => a.toString().toLowerCase().trim().replace(/\s+/g, '') === clean);
+        if (matched) correctCount++;
       }
     });
 
-    const score = Math.round((correctCount / total) * 100);
+    const score = Math.round((correctCount / sess.questions.length) * 100);
     const durationSeconds = Math.round((Date.now() - sess.startTime) / 1000);
-
-    // EXP reward formula: base EXP + score bonus
-    let expEarned = 0;
-    if (sess.mode === 'practice') {
-      expEarned = Math.round(25 + (score / 100) * 35);
-    } else {
-      expEarned = Math.round(60 + (score / 100) * 90);
-    }
+    const expEarned = sess.mode === 'practice' ? Math.round(25 + (score / 100) * 35) : Math.round(60 + (score / 100) * 90);
 
     let storageResult = null;
-    if (sess.mode === 'practice') {
-      storageResult = this.storage.recordPracticeResult(sess.levelId, score, expEarned, durationSeconds);
-    } else if (sess.mode === 'exam') {
-      storageResult = this.storage.recordExamResult(sess.levelId, score, expEarned, durationSeconds);
-    } else if (sess.mode === 'daily-quiz') {
-      storageResult = this.storage.recordDailyQuizResult(score, expEarned, durationSeconds);
-    }
+    if (sess.mode === 'practice') storageResult = this.storage.recordPracticeResult(sess.levelId, score, expEarned, durationSeconds);
+    else if (sess.mode === 'exam') storageResult = this.storage.recordExamResult(sess.levelId, score, expEarned, durationSeconds);
+    else storageResult = this.storage.recordDailyQuizResult(score, expEarned, durationSeconds);
 
-    // Play victory or sound feedback
     if (score >= 70) {
-      if (storageResult && storageResult.expResult && storageResult.expResult.leveledUp) {
-        this.audio.playLevelUp();
-      } else {
-        this.audio.playCorrect();
-      }
+      if (storageResult?.expResult?.leveledUp) this.audio.playLevelUp();
+      else this.audio.playCorrect();
     } else {
       this.audio.playIncorrect();
     }
 
     this.renderHeader();
     this.renderDailyTracker();
+    this.renderHomeView();
     this.renderLevelsGrid();
-
-    // Show Result View in Modal
-    this.showSessionResultView(score, correctCount, total, expEarned, durationSeconds, storageResult);
+    this.showSessionResultView(score, correctCount, sess.questions.length, expEarned, durationSeconds, storageResult);
   }
 
   showSessionResultView(score, correctCount, total, expEarned, durationSeconds, storageResult) {
     const sess = this.activeSession;
     const isExam = sess.mode === 'exam';
     const isPassed = score >= (isExam ? 70 : 75);
-
-    const mins = Math.floor(durationSeconds / 60);
-    const secs = durationSeconds % 60;
-    const timeFormatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    const timeFormatted = `${String(Math.floor(durationSeconds / 60)).padStart(2, '0')}:${String(durationSeconds % 60).padStart(2, '0')}`;
 
     let certDataUrl = null;
     if (isExam && isPassed) {
       const prof = this.storage.data.profile;
-      const frameTier = this.storage.getAvatarFrameTier(prof.level);
       certDataUrl = this.cert.generateCertificateDataUrl({
         userName: prof.name,
         userLevel: prof.level,
-        frameTierName: frameTier.name,
+        frameTierName: this.storage.getAvatarFrameTier(prof.level).name,
         levelId: sess.levelId,
         levelTitle: sess.levelTitle,
         tier: sess.tier,
-        score: score,
-        correctCount: correctCount,
+        score,
+        correctCount,
         totalQuestions: total,
         timeSpent: timeFormatted
       });
     }
 
-    const modalBody = document.getElementById('modalSessionBody');
-    if (!modalBody) return;
-
-    modalBody.innerHTML = `
+    document.getElementById('modalSessionBody').innerHTML = `
       <div class="result-screen">
         <div class="result-score-gauge ${isPassed ? 'passed' : 'failed'}">
           <span class="gauge-val">${score}</span>
           <span class="gauge-label">Skor / 100</span>
         </div>
-
         <h2 class="result-title">${isPassed ? 'Selesai dengan baik' : 'Perlu latihan lagi'}</h2>
-        <p class="result-subtitle">
-          ${sess.mode === 'practice'
-            ? 'Latihan bisa diulang kapan saja sampai Anda yakin.'
-            : (isPassed ? 'Ujian level ini selesai dan level berikutnya sudah terbuka.' : 'Nilai ujian belum mencapai batas lulus 70.')}
-        </p>
-
+        <p class="result-subtitle">${sess.mode === 'practice' ? 'Latihan bisa diulang kapan saja sampai Anda yakin.' : (isPassed ? 'Ujian selesai dan level berikutnya sudah terbuka.' : 'Nilai ujian belum mencapai batas lulus 70.')}</p>
         <div class="result-stats-row">
-          <div class="stat-item-box">
-            <span class="stat-val">${correctCount} / ${total}</span>
-            <span class="stat-lbl">Jawaban benar</span>
-          </div>
-          <div class="stat-item-box">
-            <span class="stat-val">+${expEarned} EXP</span>
-            <span class="stat-lbl">EXP didapat</span>
-          </div>
-          <div class="stat-item-box">
-            <span class="stat-val">${timeFormatted}</span>
-            <span class="stat-lbl">Waktu tempuh</span>
-          </div>
+          <div class="stat-item-box"><span class="stat-val">${correctCount} / ${total}</span><span class="stat-lbl">Jawaban benar</span></div>
+          <div class="stat-item-box"><span class="stat-val">+${expEarned} EXP</span><span class="stat-lbl">EXP didapat</span></div>
+          <div class="stat-item-box"><span class="stat-val">${timeFormatted}</span><span class="stat-lbl">Waktu tempuh</span></div>
         </div>
-
-        ${storageResult && storageResult.expResult && storageResult.expResult.leveledUp ? `
-          <div style="background-color: var(--surface-yellow); color: var(--ink-yellow); border: 1.5px solid var(--ink-yellow); border-radius: var(--radius-md); padding: 1rem; margin-bottom: 1.25rem;">
-            <h3 style="color: var(--ink-yellow); font-size: 1.08rem; margin-bottom: 0.25rem;">Naik ke Level ${storageResult.expResult.newLevel}</h3>
-            <p style="font-size: 0.88rem;">Bingkai avatar baru aktif: <strong>${storageResult.expResult.avatarFrame.name}</strong></p>
-          </div>
-        ` : ''}
-
+        ${storageResult?.expResult?.leveledUp ? `
+          <div style="background-color: var(--surface-yellow); color: var(--ink-yellow); border-radius: var(--radius-md); padding: 0.9rem; margin-bottom: 1.15rem;">
+            <strong>Naik ke Level ${storageResult.expResult.newLevel}</strong> — Bingkai baru: ${storageResult.expResult.avatarFrame.name}
+          </div>` : ''}
         ${certDataUrl ? `
           <div class="cert-preview-wrap">
-            <h4 style="font-size: 0.95rem; margin-bottom: 0.75rem; color: var(--text-brand);">Gambar hasil ujian</h4>
+            <h4 style="margin-bottom: 0.7rem;">Gambar hasil ujian</h4>
             <img src="${certDataUrl}" alt="Gambar hasil ujian AlphaMath" class="cert-preview-img" />
             <div class="cert-share-actions">
-              <button type="button" class="btn-primary" onclick="window.alphaApp.downloadExamCert('${certDataUrl}', ${sess.levelId})">
-                Unduh PNG
-              </button>
-              <button type="button" class="btn-secondary" onclick="window.alphaApp.shareExamCert('${certDataUrl}', ${sess.levelId}, ${score})">
-                Bagikan gambar
-              </button>
+              <button type="button" class="btn-primary" onclick="window.alphaApp.downloadExamCert('${certDataUrl}', ${sess.levelId})">Unduh PNG</button>
+              <button type="button" class="btn-secondary" onclick="window.alphaApp.shareExamCert('${certDataUrl}', ${sess.levelId}, ${score})">Bagikan gambar</button>
             </div>
-          </div>
-        ` : ''}
-
+          </div>` : ''}
         <div style="margin-top: 1.25rem; text-align: left;">
-          <h4 style="font-size: 0.92rem; color: var(--text-brand); margin-bottom: 0.7rem;">Pembahasan jawaban</h4>
-          <div style="display: flex; flex-direction: column; gap: 0.65rem;">
+          <h4 style="margin-bottom: 0.65rem;">Pembahasan jawaban</h4>
+          <div style="display: flex; flex-direction: column; gap: 0.6rem;">
             ${sess.questions.map((q, idx) => {
               const uAns = sess.userAnswers[idx];
-              const isCor = q.type === 'mcq' ? uAns === q.answer : (
-                (uAns || '').toString().toLowerCase().trim().replace(/\s+/g, '') === (q.answer || '').toString().toLowerCase().trim().replace(/\s+/g, '')
-              );
-              return `
-                <div class="review-card ${isCor ? 'correct' : 'incorrect'}">
-                  <p style="font-size: 0.92rem; font-weight: 700; margin-bottom: 0.25rem;">${idx + 1}. ${q.question}</p>
-                  <p style="font-size: 0.84rem; font-weight: 700; color: ${isCor ? 'var(--ink-mint)' : 'var(--ink-danger)'};">
-                    Jawaban Anda: ${q.type === 'mcq' && uAns !== null ? `${['A','B','C','D'][uAns]}. ${q.options[uAns]}` : (uAns || 'Kosong')} (${isCor ? 'Benar' : 'Salah'})
-                  </p>
-                  <p style="font-size: 0.84rem; color: var(--text-muted); margin-top: 0.2rem;">Pembahasan: ${q.explanation}</p>
-                </div>
-              `;
+              const isCor = q.type === 'mcq' ? uAns === q.answer : (uAns || '').toString().toLowerCase().trim() === (q.answer || '').toString().toLowerCase().trim();
+              return `<div class="review-card ${isCor ? 'correct' : 'incorrect'}">
+                <p style="font-weight: 700; font-size: 0.92rem;">${idx + 1}. ${q.question}</p>
+                <p style="font-size: 0.84rem; font-weight: 700; color: ${isCor ? 'var(--ink-mint)' : 'var(--ink-danger)'};">${isCor ? 'Benar' : 'Salah'} — ${q.explanation}</p>
+              </div>`;
             }).join('')}
           </div>
         </div>
-
-        <div style="margin-top: 1.75rem;">
-          <button type="button" class="btn-primary" onclick="window.alphaApp.closeSessionModal()">
-            Kembali ke daftar level
-          </button>
+        <div style="margin-top: 1.5rem;">
+          <button type="button" class="btn-primary" onclick="window.alphaApp.closeSessionModal()">Tutup</button>
         </div>
       </div>
     `;
-
-    // Hide footer during result view
-    const modalFooter = document.getElementById('modalSessionFooter');
-    if (modalFooter) modalFooter.style.display = 'none';
+    document.getElementById('modalSessionFooter').style.display = 'none';
   }
 
-  downloadExamCert(dataUrl, levelId) {
-    this.cert.downloadImage(dataUrl, `alphamath-level-${levelId}-sertifikat.png`);
-    this.audio.playClick();
-  }
-
-  shareExamCert(dataUrl, levelId, score) {
-    this.cert.shareImage(dataUrl, `Nilai Ujian AlphaMath Level ${levelId}`, `Saya lulus Ujian Matematika Level ${levelId} dengan skor ${score}/100 di AlphaMath!`);
-    this.audio.playClick();
-  }
+  downloadExamCert(url, id) { this.cert.downloadImage(url, `alphamath-level-${id}.png`); this.audio.playClick(); }
+  shareExamCert(url, id, score) { this.cert.shareImage(url, `Hasil Ujian AlphaMath Level ${id}`, `Skor saya ${score}/100 di AlphaMath.`); this.audio.playClick(); }
 
   closeSessionModal() {
     this.stopExamTimer();
     this.activeSession = null;
-    const modal = document.getElementById('sessionModal');
-    if (modal) modal.style.display = 'none';
-
-    // Restore modal body and footer template
-    this.resetModalTemplate();
+    document.getElementById('sessionModal').style.display = 'none';
+    document.getElementById('modalSessionFooter').style.display = 'flex';
+    document.getElementById('modalSessionBody').innerHTML = `
+      <div id="modalExamTimerBar" class="exam-timer-bar" style="display: none;">
+        <div class="timer-left"><span>Sisa waktu ujian</span></div>
+        <span id="modalTimerValue" class="timer-value">05:00</span>
+      </div>
+      <div class="formula-drawer"><h4>Rumus level ini</h4><ul id="modalFormulaList" class="formula-list"></ul></div>
+      <div class="question-container">
+        <span id="questionCounterText" class="question-counter">Soal 1</span>
+        <p id="questionPromptText" class="question-prompt"></p>
+        <div id="questionAnswerContainer"></div>
+      </div>
+    `;
   }
 
-  resetModalTemplate() {
-    const modalBody = document.getElementById('modalSessionBody');
-    const modalFooter = document.getElementById('modalSessionFooter');
-    if (modalFooter) modalFooter.style.display = 'flex';
-
-    if (modalBody) {
-      modalBody.innerHTML = `
-        <div id="modalExamTimerBar" class="exam-timer-bar" style="display: none;">
-          <div class="timer-left">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-            <span>Sisa waktu ujian</span>
-          </div>
-          <span id="modalTimerValue" class="timer-value">05:00</span>
-        </div>
-
-        <div class="formula-drawer">
-          <h4>Rumus level ini</h4>
-          <ul id="modalFormulaList" class="formula-list"></ul>
-        </div>
-
-        <div class="question-container">
-          <span id="questionCounterText" class="question-counter">Soal 1 dari 5</span>
-          <p id="questionPromptText" class="question-prompt">Pertanyaan sedang dimuat...</p>
-          <div id="questionAnswerContainer"></div>
-        </div>
-      `;
-    }
-  }
-
-  // --- DAILY QUIZ CONTROLLER ---
   startDailyResetCountdown() {
-    const updateCountdown = () => {
+    const update = () => {
       const now = new Date();
       const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
       const diff = tomorrow - now;
-
-      const hrs = Math.floor(diff / (1000 * 60 * 60));
-      const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-      const secs = Math.floor((diff % (1000 * 60)) / 1000);
-
-      const str = `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      const hrs = Math.floor(diff / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
       const el = document.getElementById('dailyResetCountdownVal');
-      if (el) el.textContent = str;
+      if (el) el.textContent = `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
     };
-
-    updateCountdown();
-    this.dailyCountdownInterval = setInterval(updateCountdown, 1000);
+    update();
+    this.dailyCountdownInterval = setInterval(update, 1000);
   }
 
-  renderDailyQuizView() {
-    const container = document.getElementById('dailyQuizContent');
-    if (!container) return;
-
-    const dq = this.storage.data.dailyQuiz;
-    const today = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-
-    if (dq.completed) {
-      container.innerHTML = `
-        <div class="content-panel" style="text-align: center; padding: 2.5rem 1.5rem;">
-          <div style="width: 68px; height: 68px; border-radius: 50%; background-color: var(--surface-mint); border: 2px solid var(--ink-mint); color: var(--ink-mint); display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem auto;">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          </div>
-          <h3 style="font-size: 1.35rem; margin-bottom: 0.35rem;">Kuis hari ini sudah selesai</h3>
-          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.25rem;">${today}</p>
-          <div style="display: inline-block; background-color: var(--surface-yellow); color: var(--ink-yellow); border-radius: var(--radius-md); padding: 0.9rem 2rem; margin-bottom: 1.25rem;">
-            <span style="display: block; font-size: 0.78rem; font-weight: 700;">Skor Anda</span>
-            <span style="font-family: var(--font-display); font-size: 2.2rem; font-weight: 700;">${dq.score} / 100</span>
-            <span style="display: block; font-size: 0.85rem; font-weight: 700;">+${dq.expEarned} EXP</span>
-          </div>
-          <p style="font-size: 0.85rem; color: var(--text-muted);">Kuis berikutnya terbuka otomatis pada pukul 00:00.</p>
-        </div>
-      `;
-    } else {
-      container.innerHTML = `
-        <div class="content-panel">
-          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 1rem;">
-            <div>
-              <h3 style="font-size: 1.3rem;">Kuis ${today}</h3>
-              <p style="font-size: 0.86rem; color: var(--text-muted);">5 soal campuran pilihan ganda dan isian singkat.</p>
-            </div>
-            <div style="background-color: var(--surface-yellow); color: var(--ink-yellow); padding: 0.5rem 0.95rem; border-radius: var(--radius-sm); text-align: center;">
-              <span style="font-size: 0.72rem; font-weight: 700; display: block;">Hadiah EXP</span>
-              <strong style="font-family: var(--font-display); font-size: 1.05rem;">Hingga 150 EXP</strong>
-            </div>
-          </div>
-          <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1.35rem; line-height: 1.6;">
-            Selesaikan kuis harian untuk menjaga streak belajar dan menambah poin pada papan peringkat harian.
-          </p>
-          <button type="button" class="btn-primary" onclick="window.alphaApp.startDailyQuizSession()">
-            Mulai kuis harian
-          </button>
-        </div>
-      `;
-    }
-  }
-
-  startDailyQuizSession() {
-    const questions = [
-      { type: "mcq", question: "Berapakah hasil dari 125 + 375 ÷ 25?", options: ["20", "140", "150", "200"], answer: 1, explanation: "375 ÷ 25 = 15; 125 + 15 = 140" },
-      { type: "essay", question: "Hitunglah nilai x jika 3x - 12 = 24:", answer: "12", acceptedAnswers: ["12", "x=12"], explanation: "3x = 36 → x = 12" },
-      { type: "mcq", question: "Sebuah segitiga siku-siku memiliki sisi 5 cm dan 12 cm. Berapakah sisi miringnya?", options: ["13 cm", "15 cm", "17 cm", "20 cm"], answer: 0, explanation: "c = √(5² + 12²) = √(25 + 144) = √169 = 13 cm" },
-      { type: "essay", question: "Berapakah nilai dari 2³ × 5² =", answer: "200", acceptedAnswers: ["200"], explanation: "8 × 25 = 200" },
-      { type: "mcq", question: "Berapakah turunan pertama f'(x) dari f(x) = 4x² + 7x di x = 2?", options: ["15", "23", "25", "30"], answer: 1, explanation: "f'(x) = 8x + 7. Untuk x = 2: 8(2) + 7 = 16 + 7 = 23" }
-    ];
-
-    this.activeSession = {
-      levelId: 0,
-      levelTitle: "Kuis Matematika Harian",
-      tier: "Harian",
-      grade: "Tantangan Harian",
-      mode: "daily-quiz",
-      questions: questions,
-      currentIndex: 0,
-      userAnswers: new Array(questions.length).fill(null),
-      startTime: Date.now(),
-      durationSeconds: 300,
-      formula: ["Operasi hitung campuran", "Teorema Pythagoras", "Turunan dasar kalkulus"]
-    };
-
-    this.openSessionModal();
-  }
-
-  // --- LEADERBOARD CONTROLLER ---
+  // --- LEADERBOARD & HISTORY ---
   renderLeaderboardTable(period = 'daily') {
     const container = document.getElementById('leaderboardTableBody');
     if (!container) return;
-
-    const list = this.storage.getLeaderboard(period);
-    let html = '';
-
-    list.forEach(item => {
-      const frameTier = this.storage.getAvatarFrameTier(item.level);
-      const isTop3 = item.rank <= 3;
-      const rankClass = isTop3 ? `rank-${item.rank}` : '';
-
-      html += `
+    container.innerHTML = this.storage.getLeaderboard(period).map(item => {
+      const frame = this.storage.getAvatarFrameTier(item.level);
+      const rankCls = item.rank <= 3 ? `rank-${item.rank}` : '';
+      return `
         <tr class="leaderboard-row ${item.isUser ? 'user-row' : ''}">
-          <td class="rank-col">
-            <span class="rank-pill ${rankClass}">${item.rank}</span>
-          </td>
-          <td>
-            <div style="display: flex; align-items: center; gap: 0.75rem;">
-              <div class="avatar-frame-container ${frameTier.className}" style="width: 36px; height: 36px;">
-                <div class="avatar-inner-icon" style="width: 26px; height: 26px; font-size: 0.82rem;">
-                  ${this.getAvatarSymbol(item.avatar)}
-                </div>
-              </div>
-              <div>
-                <span style="font-weight: 700;">
-                  ${item.name}
-                </span>
-                <span style="display: block; font-size: 0.76rem; color: ${item.isUser ? 'var(--ink-yellow)' : 'var(--text-muted)'};">${frameTier.name}</span>
-              </div>
-            </div>
-          </td>
-          <td style="font-weight: 700; font-variant-numeric: tabular-nums;">Lv.${item.level}</td>
-          <td style="text-align: right; font-weight: 800; font-variant-numeric: tabular-nums;">
-            ${item.points.toLocaleString('id-ID')} Poin
-          </td>
-        </tr>
-      `;
-    });
-
-    container.innerHTML = html;
+          <td class="rank-col"><span class="rank-pill ${rankCls}">${item.rank}</span></td>
+          <td><div style="display:flex;align-items:center;gap:0.7rem;">
+            <div class="avatar-frame-container ${frame.className}" style="width:36px;height:36px;"><div class="avatar-inner-icon" style="width:26px;height:26px;font-size:0.82rem;">${this.getAvatarSymbol(item.avatar)}</div></div>
+            <div><span style="font-weight:700;">${item.name}</span><span style="display:block;font-size:0.76rem;color:${item.isUser ? 'var(--ink-yellow)' : 'var(--text-muted)'};">${frame.name}</span></div>
+          </div></td>
+          <td style="font-weight:700;">Lv.${item.level}</td>
+          <td style="text-align:right;font-weight:800;">${item.points.toLocaleString('id-ID')} Poin</td>
+        </tr>`;
+    }).join('');
   }
 
-  // --- SCORE HISTORY CONTROLLER ---
   renderScoreHistoryView() {
     const container = document.getElementById('historyTableBody');
     if (!container) return;
-
     const history = this.storage.getScoreHistory();
-
     if (history.length === 0) {
-      container.innerHTML = `
-        <tr>
-          <td colspan="5" style="text-align: center; padding: 3rem 1rem; color: var(--text-muted);">
-            Belum ada riwayat pengerjaan latihan atau ujian. Selesaikan level pertama untuk mencatat nilai!
-          </td>
-        </tr>
-      `;
+      container.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:2.5rem 1rem;color:var(--text-muted);">Belum ada riwayat nilai.</td></tr>`;
       return;
     }
-
-    let html = '';
-    history.forEach(item => {
-      const dateStr = new Date(item.date).toLocaleString('id-ID', {
-        day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
-      });
-
-      const typeBadgeClass = item.type === 'Latihan' ? 'type-latihan' : (item.type === 'Ujian' ? 'type-ujian' : 'type-kuis');
-      const lvlTitle = item.levelId > 0 ? `Level ${item.levelId}` : 'Kuis Harian';
-
-      html += `
-        <tr>
-          <td style="color: var(--text-muted); font-size: 0.82rem; font-variant-numeric: tabular-nums;">${dateStr}</td>
-          <td><span class="badge-history-type ${typeBadgeClass}">${item.type}</span></td>
-          <td style="font-weight: 700;">${lvlTitle}</td>
-          <td>
-            <span style="font-weight: 800; font-variant-numeric: tabular-nums; color: ${item.passed ? 'var(--ink-mint)' : 'var(--ink-danger)'};">
-              ${item.score}/100
-            </span>
-          </td>
-          <td style="color: var(--text-brand); font-weight: 700; font-variant-numeric: tabular-nums;">+${item.expEarned} EXP</td>
-        </tr>
-      `;
-    });
-
-    container.innerHTML = html;
+    container.innerHTML = history.map(item => {
+      const d = new Date(item.date).toLocaleString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+      const cls = item.type === 'Latihan' ? 'type-latihan' : (item.type === 'Ujian' ? 'type-ujian' : 'type-kuis');
+      return `<tr>
+        <td style="color:var(--text-muted);font-size:0.82rem;">${d}</td>
+        <td><span class="badge-history-type ${cls}">${item.type}</span></td>
+        <td style="font-weight:700;">${item.levelId > 0 ? `Level ${item.levelId}` : item.type}</td>
+        <td><strong style="color:${item.passed ? 'var(--ink-mint)' : 'var(--ink-danger)'};">${item.score}/100</strong></td>
+        <td style="font-weight:700;">+${item.expEarned} EXP</td>
+      </tr>`;
+    }).join('');
   }
 
-  // --- PROFILE & AVATAR FRAMES MODAL/VIEW ---
-  openProfileModal() {
-    this.switchTab('profile');
-  }
-
+  // --- PROFILE ---
   renderProfileView() {
     const prof = this.storage.data.profile;
     const frameTier = this.storage.getAvatarFrameTier(prof.level);
     const nextReq = this.storage.getExpForNextLevel(prof.level);
 
-    const frameEl = document.getElementById('profileAvatarFrame');
-    const symbolEl = document.getElementById('profileAvatarSymbol');
-    const nameInput = document.getElementById('profileNameInput');
-    const lvlText = document.getElementById('profileLevelText');
-    const tierNameEl = document.getElementById('profileTierName');
-    const tierDescEl = document.getElementById('profileTierDesc');
-    const expBarEl = document.getElementById('profileExpBarFill');
-    const expProgressText = document.getElementById('profileExpProgressText');
+    document.getElementById('profileAvatarFrame').className = `avatar-frame-container avatar-frame-large ${frameTier.className}`;
+    document.getElementById('profileAvatarSymbol').textContent = this.getAvatarSymbol(prof.avatarIcon);
+    document.getElementById('profileNameInput').value = prof.name;
+    document.getElementById('profileDailyTargetSelect').value = String(this.storage.data.dailyTarget.targetExp || 200);
+    document.getElementById('profileLevelText').textContent = `Level ${prof.level} / 50`;
+    document.getElementById('profileTierName').textContent = frameTier.name;
+    document.getElementById('profileTierDesc').textContent = frameTier.description;
 
-    if (frameEl) frameEl.className = `avatar-frame-container avatar-frame-large ${frameTier.className}`;
-    if (symbolEl) symbolEl.textContent = this.getAvatarSymbol(prof.avatarIcon);
-    if (nameInput) nameInput.value = prof.name;
-    if (lvlText) lvlText.textContent = `Level ${prof.level} / 50`;
-    if (tierNameEl) tierNameEl.textContent = frameTier.name;
-    if (tierDescEl) tierDescEl.textContent = frameTier.description;
-
+    const bar = document.getElementById('profileExpBarFill');
+    const txt = document.getElementById('profileExpProgressText');
     if (prof.level >= 50) {
-      if (expBarEl) expBarEl.style.transform = 'scaleX(1)';
-      if (expProgressText) expProgressText.textContent = 'Level maksimal (50 / 50)';
+      bar.style.transform = 'scaleX(1)';
+      txt.textContent = 'Level maksimal (50 / 50)';
     } else {
-      const pct = Math.min(1, Math.max(0, prof.currentExp / nextReq));
-      if (expBarEl) expBarEl.style.transform = `scaleX(${pct})`;
-      if (expProgressText) expProgressText.textContent = `${prof.currentExp} / ${nextReq} EXP ke Level ${prof.level + 1}`;
+      bar.style.transform = `scaleX(${Math.min(1, prof.currentExp / nextReq)})`;
+      txt.textContent = `${prof.currentExp} / ${nextReq} EXP ke Level ${prof.level + 1}`;
     }
 
-    // Render Avatar Frame Gallery (All 11 tiers)
-    this.renderAvatarFrameGallery(prof.level);
-  }
-
-  renderAvatarFrameGallery(userLevel) {
-    const container = document.getElementById('frameTiersGallery');
-    if (!container) return;
-
     const tiers = [
-      { tier: 1, name: "Bronze Initiate", className: "frame-tier-1", range: "Level 1 - 4" },
-      { tier: 2, name: "Silver Apprentice", className: "frame-tier-2", range: "Level 5 - 9" },
-      { tier: 3, name: "Golden Scholar", className: "frame-tier-3", range: "Level 10 - 14" },
-      { tier: 4, name: "Emerald Alchemist", className: "frame-tier-4", range: "Level 15 - 19" },
-      { tier: 5, name: "Sapphire Tactician", className: "frame-tier-5", range: "Level 20 - 24" },
-      { tier: 6, name: "Amethyst Magister", className: "frame-tier-6", range: "Level 25 - 29" },
-      { tier: 7, name: "Ruby Grandmaster", className: "frame-tier-7", range: "Level 30 - 34" },
-      { tier: 8, name: "Obsidian Archon", className: "frame-tier-8", range: "Level 35 - 39" },
-      { tier: 9, name: "Diamond Polymath", className: "frame-tier-9", range: "Level 40 - 44" },
-      { tier: 10, name: "Celestial Sage", className: "frame-tier-10", range: "Level 45 - 49" },
-      { tier: 11, name: "Mythic Transcendent", className: "frame-tier-mythic", range: "Level 50 (MAX)" }
+      { tier: 1, name: "Bronze Initiate", className: "frame-tier-1", range: "Level 1–4" },
+      { tier: 2, name: "Silver Apprentice", className: "frame-tier-2", range: "Level 5–9" },
+      { tier: 3, name: "Golden Scholar", className: "frame-tier-3", range: "Level 10–14" },
+      { tier: 4, name: "Emerald Alchemist", className: "frame-tier-4", range: "Level 15–19" },
+      { tier: 5, name: "Sapphire Tactician", className: "frame-tier-5", range: "Level 20–24" },
+      { tier: 6, name: "Amethyst Magister", className: "frame-tier-6", range: "Level 25–29" },
+      { tier: 7, name: "Ruby Grandmaster", className: "frame-tier-7", range: "Level 30–34" },
+      { tier: 8, name: "Obsidian Archon", className: "frame-tier-8", range: "Level 35–39" },
+      { tier: 9, name: "Diamond Polymath", className: "frame-tier-9", range: "Level 40–44" },
+      { tier: 10, name: "Celestial Sage", className: "frame-tier-10", range: "Level 45–49" },
+      { tier: 11, name: "Mythic Transcendent", className: "frame-tier-mythic", range: "Level 50" }
     ];
 
-    let html = '';
-    tiers.forEach(t => {
-      const isCurrent = (t.tier === 11 && userLevel >= 50) || (userLevel >= (t.tier - 1) * 5 + 1 && userLevel <= t.tier * 5);
-      const isUnlocked = (t.tier === 11 && userLevel >= 50) || (userLevel >= (t.tier - 1) * 5 + 1);
-
-      html += `
-        <div class="frame-gallery-card ${isCurrent ? 'current' : ''}">
-          ${isCurrent ? '<span class="frame-active-tag">Aktif</span>' : ''}
-          <div class="avatar-frame-container ${t.className}" style="margin: 0.35rem auto 0.5rem auto;">
-            <div class="avatar-inner-icon" style="font-size: 0.9rem;">Σ</div>
-          </div>
-          <span style="display: block; font-size: 0.8rem; font-weight: 700; color: ${isUnlocked ? 'var(--text-main)' : 'var(--text-muted)'};">${t.name}</span>
-          <span style="font-size: 0.74rem; color: var(--text-muted);">${t.range}</span>
-        </div>
-      `;
-    });
-
-    container.innerHTML = html;
+    document.getElementById('frameTiersGallery').innerHTML = tiers.map(t => {
+      const isCurrent = (t.tier === 11 && prof.level >= 50) || (prof.level >= (t.tier - 1) * 5 + 1 && prof.level <= t.tier * 5);
+      return `<div class="frame-gallery-card ${isCurrent ? 'current' : ''}">
+        ${isCurrent ? '<span class="frame-active-tag">Aktif</span>' : ''}
+        <div class="avatar-frame-container ${t.className}" style="margin:0.35rem auto 0.5rem auto;"><div class="avatar-inner-icon" style="font-size:0.9rem;">Σ</div></div>
+        <span style="display:block;font-size:0.8rem;font-weight:700;">${t.name}</span>
+        <span style="font-size:0.74rem;color:var(--text-muted);">${t.range}</span>
+      </div>`;
+    }).join('');
   }
 
   saveProfileChanges() {
-    const nameInput = document.getElementById('profileNameInput');
-    const targetSelect = document.getElementById('profileDailyTargetSelect');
-
-    if (nameInput && nameInput.value.trim()) {
-      this.storage.updateProfileName(nameInput.value.trim());
-    }
-    if (targetSelect) {
-      this.storage.updateDailyTargetExp(targetSelect.value);
-    }
-
+    this.storage.updateProfileName(document.getElementById('profileNameInput').value);
+    this.storage.updateDailyTargetExp(document.getElementById('profileDailyTargetSelect').value);
     this.renderHeader();
     this.renderDailyTracker();
     this.audio.playCorrect();
-    alert("Profil dan pengaturan berhasil disimpan!");
+    alert('Profil tersimpan.');
   }
 
   selectAvatarSymbol(symbol) {
@@ -1037,23 +1162,23 @@ class AlphaApp {
     this.audio.playClick();
   }
 
-  getAvatarSymbol(iconKey) {
-    const map = {
-      'sigma': 'Σ',
-      'pi': 'π',
-      'infinity': '∞',
-      'delta': 'Δ',
-      'theta': 'θ',
-      'lambda': 'λ',
-      'omega': 'Ω',
-      'alpha': 'α',
-      'integral': '∫'
-    };
-    return map[iconKey] || 'Σ';
+  confirmResetData() {
+    if (confirm('Hapus semua progres, riwayat nilai, bookmark, dan catatan lokal di browser ini?')) {
+      this.storage.resetAllData();
+      location.reload();
+    }
+  }
+
+  getAvatarSymbol(k) {
+    const m = { sigma: 'Σ', pi: 'π', infinity: '∞', delta: 'Δ', theta: 'θ', lambda: 'λ', omega: 'Ω', alpha: 'α', integral: '∫' };
+    return m[k] || 'Σ';
+  }
+
+  escapeHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 }
 
-// Instantiate and initialize on DOM ready
 document.addEventListener('DOMContentLoaded', () => {
   window.alphaApp = new AlphaApp();
   window.alphaApp.init();

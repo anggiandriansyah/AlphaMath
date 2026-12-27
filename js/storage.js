@@ -1,7 +1,8 @@
 /**
  * ALPHAMATH STATE & PROGRESSION MANAGER
- * Handles localStorage persistence, 50-Level User RPG System,
- * Avatar Frames, Daily EXP Target & Streak, Leaderboards, and Score History.
+ * Handles localStorage persistence, Onboarding, 50-Level User RPG System,
+ * Avatar Frames, Daily EXP Target & Streak, Bookmarks, Study Planner,
+ * Achievements, Accessibility preferences, Leaderboards, and Score History.
  */
 
 class AlphaStorage {
@@ -12,12 +13,18 @@ class AlphaStorage {
 
   getDefaultData() {
     return {
+      onboardingCompleted: false,
+      preferences: {
+        tier: 'SD',
+        fontSize: 'normal', // 'normal' | 'large'
+        theme: localStorage.getItem('ALPHAMATH_THEME') || 'light'
+      },
       profile: {
         name: 'Matematikawan Alpha',
-        level: 1, // 1 - 50 max
+        level: 1,
         currentExp: 0,
         totalExp: 0,
-        avatarIcon: 'sigma', // avatar symbol
+        avatarIcon: 'sigma',
         joinedDate: new Date().toISOString()
       },
       dailyTarget: {
@@ -27,20 +34,30 @@ class AlphaStorage {
         streakDays: 1,
         targetReached: false
       },
-      // Level progress map: { [levelId]: { unlocked, practiceScore, practiceAttempts, examScore, examCompleted } }
       levelProgress: {
-        1: { unlocked: true, practiceScore: 0, practiceAttempts: 0, examScore: null, examCompleted: false }
+        1: { unlocked: true, practiceScore: 0, practiceAttempts: 0, examScore: null, examCompleted: false, studied: false }
       },
-      // Score History entries: [{ id, date, type, levelId, title, score, expEarned, timeSpent }]
+      lastVisitedLevelId: 1,
+      bookmarks: [], // array of levelIds
+      plannerTasks: [
+        { id: 't1', text: 'Selesaikan 1 latihan level hari ini', done: false },
+        { id: 't2', text: 'Kerjakan Kuis Harian', done: false },
+        { id: 't3', text: 'Tinjau 1 rumus di Formula Book', done: false }
+      ],
+      notes: {}, // { [levelId]: string }
+      gameStats: {
+        played: 0,
+        speedBest: 0,
+        formulaBest: 0,
+        tfBest: 0
+      },
       scoreHistory: [],
-      // Daily Quiz: { dateKey, completed, score, expEarned }
       dailyQuiz: {
         dateKey: new Date().toISOString().split('T')[0],
         completed: false,
         score: null,
         expEarned: 0
       },
-      // Leaderboard offline state / simulated peers
       leaderboardUserPoints: {
         daily: 0,
         weekly: 0,
@@ -49,12 +66,29 @@ class AlphaStorage {
     };
   }
 
+  ensureDefaults(parsed) {
+    const def = this.getDefaultData();
+    if (typeof parsed.onboardingCompleted !== 'boolean') parsed.onboardingCompleted = false;
+    parsed.preferences = { ...def.preferences, ...(parsed.preferences || {}) };
+    parsed.profile = { ...def.profile, ...(parsed.profile || {}) };
+    parsed.dailyTarget = { ...def.dailyTarget, ...(parsed.dailyTarget || {}) };
+    parsed.levelProgress = parsed.levelProgress || def.levelProgress;
+    if (!parsed.lastVisitedLevelId) parsed.lastVisitedLevelId = 1;
+    if (!Array.isArray(parsed.bookmarks)) parsed.bookmarks = [];
+    if (!Array.isArray(parsed.plannerTasks)) parsed.plannerTasks = def.plannerTasks;
+    if (!parsed.notes || typeof parsed.notes !== 'object') parsed.notes = {};
+    parsed.gameStats = { ...def.gameStats, ...(parsed.gameStats || {}) };
+    if (!Array.isArray(parsed.scoreHistory)) parsed.scoreHistory = [];
+    parsed.dailyQuiz = { ...def.dailyQuiz, ...(parsed.dailyQuiz || {}) };
+    parsed.leaderboardUserPoints = { ...def.leaderboardUserPoints, ...(parsed.leaderboardUserPoints || {}) };
+    return parsed;
+  }
+
   loadData() {
     try {
       const raw = localStorage.getItem(this.STORAGE_KEY);
       if (raw) {
-        const parsed = JSON.parse(raw);
-        // Ensure today's date check for daily reset
+        const parsed = this.ensureDefaults(JSON.parse(raw));
         this.verifyDailyReset(parsed);
         return parsed;
       }
@@ -74,14 +108,18 @@ class AlphaStorage {
     }
   }
 
+  resetAllData() {
+    localStorage.removeItem(this.STORAGE_KEY);
+    this.data = this.getDefaultData();
+    this.saveData(this.data);
+  }
+
   verifyDailyReset(data) {
     const today = new Date().toISOString().split('T')[0];
     if (data.dailyTarget.lastActiveDate !== today) {
-      // Check if yesterday was active for streak
       const last = new Date(data.dailyTarget.lastActiveDate);
       const now = new Date(today);
-      const diffTime = Math.abs(now - last);
-      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+      const diffDays = Math.ceil(Math.abs(now - last) / (1000 * 60 * 60 * 24));
 
       if (diffDays === 1 && data.dailyTarget.targetReached) {
         data.dailyTarget.streakDays += 1;
@@ -92,11 +130,8 @@ class AlphaStorage {
       data.dailyTarget.todayExp = 0;
       data.dailyTarget.targetReached = false;
       data.dailyTarget.lastActiveDate = today;
-
-      // Reset daily points on leaderboard
       data.leaderboardUserPoints.daily = 0;
 
-      // Reset Daily quiz if new day
       if (data.dailyQuiz.dateKey !== today) {
         data.dailyQuiz = {
           dateKey: today,
@@ -108,16 +143,12 @@ class AlphaStorage {
     }
   }
 
-  // --- USER PROFILE & LEVEL PROGRESSION (LEVEL 1 TO 50) ---
-
-  // EXP required to advance from `level` to `level + 1`
+  // --- USER PROFILE & LEVEL PROGRESSION (1 TO 50) ---
   getExpForNextLevel(level) {
     if (level >= 50) return 0;
-    // Progressive curve: Level 1 requires 100 EXP, Level 50 requires ~3000 EXP
     return Math.floor(100 + (level - 1) * 60);
   }
 
-  // Calculate tier of avatar frame based on level (every 5 levels)
   getAvatarFrameTier(level) {
     const safeLevel = Math.max(1, Math.min(50, level));
     if (safeLevel >= 50) {
@@ -125,41 +156,34 @@ class AlphaStorage {
         tier: 11,
         name: "Mythic Alpha Transcendent",
         className: "frame-tier-mythic",
-        color: "#f59e0b",
-        glow: "rgba(245, 158, 11, 0.4)",
-        minLevel: 50,
-        maxLevel: 50,
-        description: "Puncak keagungan matematikawan Alpha tertinggi!"
+        description: "Puncak tingkat bingkai AlphaMath di Level 50."
       };
     }
-    const tierIndex = Math.floor((safeLevel - 1) / 5) + 1; // 1 to 10
+    const tierIndex = Math.floor((safeLevel - 1) / 5) + 1;
     const tiers = [
-      { tier: 1, name: "Bronze Initiate", className: "frame-tier-1", color: "#b45309", glow: "rgba(180, 83, 9, 0.2)", minLevel: 1, maxLevel: 4, description: "Bingkai perunggu pembelajar mula." },
-      { tier: 2, name: "Silver Apprentice", className: "frame-tier-2", color: "#94a3b8", glow: "rgba(148, 163, 184, 0.25)", minLevel: 5, maxLevel: 9, description: "Bingkai perak murid berbakat." },
-      { tier: 3, name: "Golden Scholar", className: "frame-tier-3", color: "#eab308", glow: "rgba(234, 179, 8, 0.3)", minLevel: 10, maxLevel: 14, description: "Bingkai emas cendekiawan tekun." },
-      { tier: 4, name: "Emerald Alchemist", className: "frame-tier-4", color: "#10b981", glow: "rgba(16, 185, 129, 0.3)", minLevel: 15, maxLevel: 19, description: "Bingkai zamrud formula presisi." },
-      { tier: 5, name: "Sapphire Tactician", className: "frame-tier-5", color: "#0ea5e9", glow: "rgba(14, 165, 233, 0.3)", minLevel: 20, maxLevel: 24, description: "Bingkai safir analisis logika." },
-      { tier: 6, name: "Amethyst Magister", className: "frame-tier-6", color: "#a855f7", glow: "rgba(168, 85, 247, 0.3)", minLevel: 25, maxLevel: 29, description: "Bingkai ametis magister perhitungan." },
-      { tier: 7, name: "Ruby Grandmaster", className: "frame-tier-7", color: "#f43f5e", glow: "rgba(244, 63, 94, 0.35)", minLevel: 30, maxLevel: 34, description: "Bingkai delima master matematika." },
-      { tier: 8, name: "Obsidian Archon", className: "frame-tier-8", color: "#64748b", glow: "rgba(100, 116, 139, 0.4)", minLevel: 35, maxLevel: 39, description: "Bingkai obsidian ketahanan logika." },
-      { tier: 9, name: "Diamond Polymath", className: "frame-tier-9", color: "#38bdf8", glow: "rgba(56, 189, 248, 0.45)", minLevel: 40, maxLevel: 44, description: "Bingkai intan prisma kejeniusan." },
-      { tier: 10, name: "Celestial Sage", className: "frame-tier-10", color: "#fbbf24", glow: "rgba(251, 191, 36, 0.5)", minLevel: 45, maxLevel: 49, description: "Bingkai bintang kosmik sang mahaguru." }
+      { tier: 1, name: "Bronze Initiate", className: "frame-tier-1", description: "Bingkai perunggu awal." },
+      { tier: 2, name: "Silver Apprentice", className: "frame-tier-2", description: "Bingkai perak tingkat dua." },
+      { tier: 3, name: "Golden Scholar", className: "frame-tier-3", description: "Bingkai emas pembelajar tekun." },
+      { tier: 4, name: "Emerald Alchemist", className: "frame-tier-4", description: "Bingkai zamrud pengolah rumus." },
+      { tier: 5, name: "Sapphire Tactician", className: "frame-tier-5", description: "Bingkai safir analis logika." },
+      { tier: 6, name: "Amethyst Magister", className: "frame-tier-6", description: "Bingkai ametis tingkat menengah." },
+      { tier: 7, name: "Ruby Grandmaster", className: "frame-tier-7", description: "Bingkai delima penjelajah tingkat tinggi." },
+      { tier: 8, name: "Obsidian Archon", className: "frame-tier-8", description: "Bingkai obsidian ketahanan belajar." },
+      { tier: 9, name: "Diamond Polymath", className: "frame-tier-9", description: "Bingkai intan lintas jenjang." },
+      { tier: 10, name: "Celestial Sage", className: "frame-tier-10", description: "Bingkai puncak sebelum Level 50." }
     ];
     return tiers[tierIndex - 1] || tiers[0];
   }
 
-  // Add EXP, handle Level Ups (Max 50) and daily targets
   addExp(amount) {
     const prof = this.data.profile;
     prof.totalExp += amount;
     this.data.dailyTarget.todayExp += amount;
 
-    // Check daily target
     if (this.data.dailyTarget.todayExp >= this.data.dailyTarget.targetExp) {
       this.data.dailyTarget.targetReached = true;
     }
 
-    // Update leaderboard points
     this.data.leaderboardUserPoints.daily += amount;
     this.data.leaderboardUserPoints.weekly += amount;
     this.data.leaderboardUserPoints.allTime += amount;
@@ -192,8 +216,7 @@ class AlphaStorage {
     };
   }
 
-  // --- LEVEL PROGRESSION SYSTEM (1 - 160) ---
-
+  // --- LEVEL PROGRESSION (1 - 160) ---
   getLevelState(levelId) {
     const id = parseInt(levelId, 10);
     if (!this.data.levelProgress[id]) {
@@ -202,26 +225,40 @@ class AlphaStorage {
         practiceScore: 0,
         practiceAttempts: 0,
         examScore: null,
-        examCompleted: false
+        examCompleted: false,
+        studied: false
       };
     }
     return this.data.levelProgress[id];
   }
 
-  // Save practice attempt (can be taken repeatedly)
-  recordPracticeResult(levelId, score, expEarned, durationSeconds) {
+  markLevelStudied(levelId) {
     const state = this.getLevelState(levelId);
-    state.practiceAttempts += 1;
-    if (score > state.practiceScore) {
-      state.practiceScore = score;
+    if (!state.studied) {
+      state.studied = true;
+      this.addExp(10);
     }
+    this.data.lastVisitedLevelId = parseInt(levelId, 10);
+    this.saveData();
+    return state;
+  }
+
+  setLastVisitedLevel(levelId) {
+    this.data.lastVisitedLevelId = parseInt(levelId, 10);
+    this.saveData();
+  }
+
+  recordPracticeResult(levelId, score, expEarned, durationSeconds) {
+    const id = parseInt(levelId, 10);
+    const state = this.getLevelState(id);
+    state.practiceAttempts += 1;
+    if (score > state.practiceScore) state.practiceScore = score;
+    this.data.lastVisitedLevelId = id;
 
     const expResult = this.addExp(expEarned);
-
-    // Add to score history
     this.addScoreHistory({
       type: 'Latihan',
-      levelId: parseInt(levelId, 10),
+      levelId: id,
       score,
       expEarned,
       durationSeconds,
@@ -232,16 +269,13 @@ class AlphaStorage {
     return { state, expResult };
   }
 
-  // Save exam result (only once per level, unlocks next level if passed)
   recordExamResult(levelId, score, expEarned, durationSeconds) {
     const id = parseInt(levelId, 10);
     const state = this.getLevelState(id);
-    
-    // Exam can only be recorded once
     state.examScore = score;
     state.examCompleted = true;
+    this.data.lastVisitedLevelId = id;
 
-    // Check if passed (score >= 70) to unlock next level
     let unlockedNext = false;
     if (score >= 70 && id < 160) {
       const nextState = this.getLevelState(id + 1);
@@ -250,8 +284,6 @@ class AlphaStorage {
     }
 
     const expResult = this.addExp(expEarned);
-
-    // Add to score history
     this.addScoreHistory({
       type: 'Ujian',
       levelId: id,
@@ -265,14 +297,12 @@ class AlphaStorage {
     return { state, expResult, unlockedNext };
   }
 
-  // Record Daily Quiz
   recordDailyQuizResult(score, expEarned, durationSeconds) {
     this.data.dailyQuiz.completed = true;
     this.data.dailyQuiz.score = score;
     this.data.dailyQuiz.expEarned = expEarned;
 
     const expResult = this.addExp(expEarned);
-
     this.addScoreHistory({
       type: 'Kuis Harian',
       levelId: 0,
@@ -286,9 +316,31 @@ class AlphaStorage {
     return { dailyQuiz: this.data.dailyQuiz, expResult };
   }
 
-  // Add entry to Score History log
+  recordGameResult(gameKey, score, expEarned) {
+    this.data.gameStats.played += 1;
+    if (gameKey === 'speed' && score > this.data.gameStats.speedBest) {
+      this.data.gameStats.speedBest = score;
+    } else if (gameKey === 'formula' && score > this.data.gameStats.formulaBest) {
+      this.data.gameStats.formulaBest = score;
+    } else if (gameKey === 'tf' && score > this.data.gameStats.tfBest) {
+      this.data.gameStats.tfBest = score;
+    }
+
+    const expResult = this.addExp(expEarned);
+    this.addScoreHistory({
+      type: 'Mini Game',
+      levelId: 0,
+      score: Math.min(100, score),
+      expEarned,
+      durationSeconds: 0,
+      passed: score >= 50
+    });
+    this.saveData();
+    return expResult;
+  }
+
   addScoreHistory(entry) {
-    const item = {
+    this.data.scoreHistory.unshift({
       id: Date.now() + '-' + Math.random().toString(36).substr(2, 5),
       date: new Date().toISOString(),
       type: entry.type,
@@ -297,25 +349,93 @@ class AlphaStorage {
       expEarned: entry.expEarned,
       durationSeconds: entry.durationSeconds || 0,
       passed: entry.passed
-    };
-    this.data.scoreHistory.unshift(item); // prepend newest
-    // Cap history at 150 items
-    if (this.data.scoreHistory.length > 150) {
-      this.data.scoreHistory.pop();
-    }
+    });
+    if (this.data.scoreHistory.length > 150) this.data.scoreHistory.pop();
   }
 
   getScoreHistory() {
     return this.data.scoreHistory;
   }
 
-  // --- LEADERBOARDS (Daily, Weekly, All-Time) ---
+  // --- BOOKMARKS & NOTES ---
+  toggleBookmark(levelId) {
+    const id = parseInt(levelId, 10);
+    const idx = this.data.bookmarks.indexOf(id);
+    let saved = false;
+    if (idx === -1) {
+      this.data.bookmarks.push(id);
+      saved = true;
+    } else {
+      this.data.bookmarks.splice(idx, 1);
+      saved = false;
+    }
+    this.saveData();
+    return saved;
+  }
+
+  isBookmarked(levelId) {
+    return this.data.bookmarks.includes(parseInt(levelId, 10));
+  }
+
+  saveNote(levelId, text) {
+    this.data.notes[parseInt(levelId, 10)] = text;
+    this.saveData();
+  }
+
+  getNote(levelId) {
+    return this.data.notes[parseInt(levelId, 10)] || '';
+  }
+
+  // --- STUDY PLANNER ---
+  addPlannerTask(text) {
+    const clean = (text || '').trim().slice(0, 80);
+    if (!clean) return;
+    this.data.plannerTasks.push({
+      id: 't-' + Date.now(),
+      text: clean,
+      done: false
+    });
+    this.saveData();
+  }
+
+  togglePlannerTask(id) {
+    const task = this.data.plannerTasks.find(t => t.id === id);
+    if (task) {
+      task.done = !task.done;
+      this.saveData();
+    }
+  }
+
+  deletePlannerTask(id) {
+    this.data.plannerTasks = this.data.plannerTasks.filter(t => t.id !== id);
+    this.saveData();
+  }
+
+  // --- ACHIEVEMENTS (from PDF §10) ---
+  getAchievements() {
+    const progValues = Object.values(this.data.levelProgress || {});
+    const totalAttempts = progValues.reduce((s, p) => s + (p.practiceAttempts || 0), 0);
+    const examsPassed = progValues.filter(p => p.examCompleted && p.examScore >= 70).length;
+    const highQuiz = this.data.scoreHistory.some(h => h.score >= 90);
+    const sdDone = Object.entries(this.data.levelProgress || {}).filter(([id, p]) => Number(id) <= 40 && p.examCompleted && p.examScore >= 70).length;
+    const smpDone = Object.entries(this.data.levelProgress || {}).filter(([id, p]) => Number(id) >= 41 && Number(id) <= 80 && p.examCompleted && p.examScore >= 70).length;
+
+    return [
+      { id: 'first-step', name: 'First Step', desc: 'Selesaikan 1 sesi latihan pertama.', unlocked: totalAttempts >= 1 },
+      { id: 'math-beginner', name: 'Math Beginner', desc: 'Lulus ujian 3 level matematika.', unlocked: examsPassed >= 3 },
+      { id: 'algebra-master', name: 'Algebra Master', desc: 'Lulus 1 level jenjang SMP (Level 41–80).', unlocked: smpDone >= 1 },
+      { id: 'geometry-hero', name: 'Geometry Hero', desc: 'Tandai selesai atau lulus 5 materi SD.', unlocked: sdDone >= 5 },
+      { id: 'quiz-champion', name: 'Quiz Champion', desc: 'Raih nilai minimal 90 pada latihan, ujian, atau kuis.', unlocked: highQuiz },
+      { id: 'math-legend', name: 'Math Legend', desc: 'Capai total 1.000 EXP atau Level 10 pengguna.', unlocked: this.data.profile.totalExp >= 1000 || this.data.profile.level >= 10 }
+    ];
+  }
+
+  // --- LEADERBOARDS ---
   getLeaderboard(period = 'daily') {
-    const userPts = period === 'daily' 
-      ? this.data.leaderboardUserPoints.daily 
+    const userPts = period === 'daily'
+      ? this.data.leaderboardUserPoints.daily
       : (period === 'weekly' ? this.data.leaderboardUserPoints.weekly : this.data.leaderboardUserPoints.allTime);
 
-    // Realistic simulated competitors
     const baseCompetitors = [
       { name: "Eulerian_Mind", level: 48, avatar: "pi", daily: 420, weekly: 2850, allTime: 18450 },
       { name: "AdaLovelace99", level: 45, avatar: "integral", daily: 380, weekly: 2420, allTime: 16200 },
@@ -329,10 +449,6 @@ class AlphaStorage {
       { name: "FibonacciSpiral", level: 18, avatar: "alpha", daily: 90, weekly: 670, allTime: 4600 }
     ];
 
-    const currentUserName = this.data.profile.name || "Kamu";
-    const currentUserLevel = this.data.profile.level;
-    const currentUserAvatar = this.data.profile.avatarIcon;
-
     const list = baseCompetitors.map(c => ({
       name: c.name,
       level: c.level,
@@ -341,26 +457,32 @@ class AlphaStorage {
       isUser: false
     }));
 
-    // Add user into leaderboard
     list.push({
-      name: `${currentUserName} (Kamu)`,
-      level: currentUserLevel,
-      avatar: currentUserAvatar,
+      name: `${this.data.profile.name || "Kamu"} (Kamu)`,
+      level: this.data.profile.level,
+      avatar: this.data.profile.avatarIcon,
       points: userPts,
       isUser: true
     });
 
-    // Sort descending by points
     list.sort((a, b) => b.points - a.points);
-
-    // Attach ranks
-    return list.map((item, idx) => ({
-      ...item,
-      rank: idx + 1
-    }));
+    return list.map((item, idx) => ({ ...item, rank: idx + 1 }));
   }
 
-  // Update User Profile
+  // --- PREFERENCES ---
+  completeOnboarding(name, tier, targetExp) {
+    if (name && name.trim()) this.data.profile.name = name.trim().slice(0, 24);
+    if (tier) this.data.preferences.tier = tier;
+    if (targetExp) this.data.dailyTarget.targetExp = parseInt(targetExp, 10) || 200;
+    this.data.onboardingCompleted = true;
+    this.saveData();
+  }
+
+  setFontSize(size) {
+    this.data.preferences.fontSize = size === 'large' ? 'large' : 'normal';
+    this.saveData();
+  }
+
   updateProfileName(name) {
     if (name && name.trim()) {
       this.data.profile.name = name.trim().slice(0, 24);
@@ -382,5 +504,4 @@ class AlphaStorage {
   }
 }
 
-// Global storage singleton
 window.alphaStorage = new AlphaStorage();

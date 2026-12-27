@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="light">
+<html lang="id" data-theme="light" data-font-size="normal">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,7 +15,7 @@
     <!-- Header Bar -->
     <header class="site-header">
       <div class="header-inner">
-        <button type="button" class="brand-wrapper" onclick="window.alphaApp.switchTab('levels')" aria-label="AlphaMath, kembali ke daftar level">
+        <button type="button" class="brand-wrapper" onclick="window.alphaApp.switchTab('home')" aria-label="AlphaMath, kembali ke Home">
           <img src="assets/alphamath-logo.svg" alt="Logo AlphaMath" class="brand-logo-img" width="42" height="42">
           <span class="brand-text-group">
             <span class="brand-name">AlphaMath</span>
@@ -44,7 +44,7 @@
             <span class="audio-label">Musik: Mati</span>
           </button>
 
-          <button type="button" id="headerUserChip" class="user-chip" aria-label="Buka profil dan bingkai avatar">
+          <button type="button" id="headerUserChip" class="user-chip" aria-label="Buka profil dan pengaturan">
             <span id="chipAvatarFrame" class="avatar-frame-container frame-tier-1">
               <span id="chipUserAvatar" class="avatar-inner-icon">Σ</span>
             </span>
@@ -57,24 +57,24 @@
       </div>
     </header>
 
-    <!-- 5-Item Navigation (Bottom bar on mobile) -->
+    <!-- 5-Item Main Navigation (PDF §3: Home, Belajar, AI Tutor, Game, Profil) -->
     <nav class="nav-tabs-bar" aria-label="Navigasi utama">
       <div class="nav-tabs-inner">
-        <button type="button" class="nav-tab-btn active" data-tab="levels">
+        <button type="button" class="nav-tab-btn active" data-tab="home">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 10v10h14V10"></path></svg>
+          <span>Home</span>
+        </button>
+        <button type="button" class="nav-tab-btn" data-tab="levels">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
           <span>Belajar</span>
         </button>
-        <button type="button" class="nav-tab-btn" data-tab="daily-quiz">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-          <span>Kuis Harian</span>
+        <button type="button" class="nav-tab-btn" data-tab="tutor">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          <span>AI Tutor</span>
         </button>
-        <button type="button" class="nav-tab-btn" data-tab="leaderboard">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.45 1-1 1H7c-.55 0-1-.45-1-1v-2.34"></path><path d="M18 14.66V17c0 .55-.45 1-1 1h-2c-.55 0-1-.45-1-1v-2.34"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>
-          <span>Peringkat</span>
-        </button>
-        <button type="button" class="nav-tab-btn" data-tab="history">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-6M6 20V10M18 20V4"></path></svg>
-          <span>Riwayat</span>
+        <button type="button" class="nav-tab-btn" data-tab="game">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="4"></rect><line x1="6" y1="12" x2="10" y2="12"></line><line x1="8" y1="10" x2="8" y2="14"></line><circle cx="15.5" cy="11" r="1"></circle><circle cx="17.5" cy="13" r="1"></circle></svg>
+          <span>Game</span>
         </button>
         <button type="button" class="nav-tab-btn" data-tab="profile">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
@@ -83,9 +83,8 @@
       </div>
     </nav>
 
-    <!-- Main Content Area -->
     <main class="main-content">
-      <!-- Daily EXP Target & Streak Card -->
+      <!-- Daily EXP Target & Streak Summary -->
       <section class="daily-tracker-card" aria-label="Target belajar harian">
         <div class="tracker-left">
           <div class="streak-badge">
@@ -93,8 +92,8 @@
             <div class="streak-label">Hari streak</div>
           </div>
           <div class="target-info">
-            <h1>Belajar matematika, satu langkah kecil setiap hari.</h1>
-            <p id="trackerStatusText">Kerjakan latihan atau kuis untuk menambah EXP hari ini.</p>
+            <h1 id="homeGreeting">Halo! Siap belajar hari ini?</h1>
+            <p id="trackerStatusText">Belajar matematika, satu langkah kecil setiap hari.</p>
           </div>
         </div>
 
@@ -112,115 +111,204 @@
         </div>
       </section>
 
-      <!-- VIEW 1: LEVELS (1 - 160) -->
-      <section id="view-levels" class="view-section">
+      <!-- VIEW 1: HOME DASHBOARD (PDF §5) -->
+      <section id="view-home" class="view-section">
+        <div class="stat-summary-row" id="homeStatsRow"></div>
+
+        <div class="home-grid">
+          <div id="homeContinueCard" class="home-continue-card"></div>
+
+          <div class="content-panel" style="padding: 1.25rem;">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.25rem;">
+              <h3 style="font-size: 1.08rem;">Study Planner</h3>
+              <span style="font-size: 0.78rem; color: var(--text-muted);" id="plannerCounter">0/0 selesai</span>
+            </div>
+            <ul id="plannerList" class="planner-list"></ul>
+            <form class="tutor-form" onsubmit="window.alphaApp.handleAddPlannerTask(event)">
+              <input type="text" id="plannerNewInput" class="essay-input" placeholder="Tambah target belajar..." maxlength="80" style="min-height: 40px; padding: 0.45rem 0.75rem; font-size: 0.88rem;">
+              <button type="submit" class="btn-secondary" style="min-height: 40px; padding: 0.45rem 0.9rem;">Tambah</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="section-heading-row" style="margin-bottom: 0.75rem;">
+          <h2>Akses cepat</h2>
+          <p>Loncat langsung ke fitur utama MVP.</p>
+        </div>
+
+        <div class="home-quick-grid">
+          <button type="button" class="quick-tile" onclick="window.alphaApp.openDailyQuizFromHome()">
+            <strong>Kuis Harian</strong>
+            <span id="homeDailyQuizStatus">Reset pukul 00:00</span>
+          </button>
+          <button type="button" class="quick-tile" onclick="window.alphaApp.openLearnSubtab('formulas')">
+            <strong>Formula Book</strong>
+            <span>Ringkasan rumus SD–Kuliah</span>
+          </button>
+          <button type="button" class="quick-tile" onclick="window.alphaApp.openLearnSubtab('bookmarks')">
+            <strong>Bookmark</strong>
+            <span id="homeBookmarkCount">0 materi tersimpan</span>
+          </button>
+          <button type="button" class="quick-tile" onclick="window.alphaApp.switchTab('tutor')">
+            <strong>AI Tutor</strong>
+            <span>Bantuan langkah demi langkah</span>
+          </button>
+          <button type="button" class="quick-tile" onclick="window.alphaApp.openProfileSubtab('achievements')">
+            <strong>Achievement</strong>
+            <span id="homeBadgeCount">0/6 badge terbuka</span>
+          </button>
+        </div>
+
+        <div id="homeDailyQuizPanel"></div>
+      </section>
+
+      <!-- VIEW 2: BELAJAR (160 Levels, Formula Book, Bookmarks) -->
+      <section id="view-levels" class="view-section" style="display: none;">
         <div class="section-heading-row">
-          <h2>Daftar 160 Level</h2>
+          <h2>Area Pembelajaran</h2>
           <p>Capai nilai latihan minimal 75 untuk membuka ujian level.</p>
         </div>
 
-        <div class="tier-tabs-wrap">
-          <div class="tier-pills" role="group" aria-label="Filter jenjang pendidikan">
-            <button type="button" class="tier-pill active" data-tier="ALL">Semua (160)</button>
-            <button type="button" class="tier-pill" data-tier="SD">SD (1–40)</button>
-            <button type="button" class="tier-pill" data-tier="SMP">SMP (41–80)</button>
-            <button type="button" class="tier-pill" data-tier="SMA">SMA/SMK (81–120)</button>
-            <button type="button" class="tier-pill" data-tier="Kuliah">Kuliah (121–160)</button>
-          </div>
-
-          <div>
-            <input type="search" id="levelSearchInput" class="search-box" aria-label="Cari materi atau nomor level" placeholder="Cari topik atau level...">
-          </div>
+        <div class="subtabs-row" role="tablist" aria-label="Bagian area belajar">
+          <button type="button" class="subtab-btn active" data-learn-tab="levels">160 Level</button>
+          <button type="button" class="subtab-btn" data-learn-tab="formulas">Formula Book</button>
+          <button type="button" class="subtab-btn" data-learn-tab="bookmarks">Bookmark</button>
         </div>
 
-        <div id="levelsGridContainer" class="level-grid"></div>
-      </section>
-
-      <!-- VIEW 2: DAILY QUIZ -->
-      <section id="view-daily-quiz" class="view-section" style="display: none;">
-        <div class="section-heading-row" style="margin-bottom: 1.15rem;">
-          <div>
-            <h2>Kuis Harian</h2>
-            <p>Diperbarui setiap pukul 00:00 waktu lokal.</p>
-          </div>
-          <div class="countdown-chip">
-            <span>Reset dalam</span>
-            <span id="dailyResetCountdownVal">--:--:--</span>
-          </div>
-        </div>
-        <div id="dailyQuizContent"></div>
-      </section>
-
-      <!-- VIEW 3: LEADERBOARD -->
-      <section id="view-leaderboard" class="view-section" style="display: none;">
-        <div class="section-heading-row" style="margin-bottom: 1.15rem;">
-          <div>
-            <h2>Papan Peringkat</h2>
-            <p>Menampilkan nama tampilan, level pengguna, dan total poin.</p>
-          </div>
-        </div>
-
-        <div class="leaderboard-wrap">
-          <div class="leaderboard-tabs" role="tablist">
-            <button type="button" class="lb-tab-btn active" data-period="daily">Harian</button>
-            <button type="button" class="lb-tab-btn" data-period="weekly">Mingguan</button>
-            <button type="button" class="lb-tab-btn" data-period="allTime">Umum</button>
-          </div>
-          <table class="leaderboard-table">
-            <thead>
-              <tr>
-                <th style="width: 72px;">Rank</th>
-                <th>Nama & Gelar</th>
-                <th style="width: 100px;">Level</th>
-                <th style="text-align: right; width: 140px;">Poin</th>
-              </tr>
-            </thead>
-            <tbody id="leaderboardTableBody"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- VIEW 4: SCORE HISTORY -->
-      <section id="view-history" class="view-section" style="display: none;">
-        <div class="section-heading-row" style="margin-bottom: 1.15rem;">
-          <div>
-            <h2>Riwayat Nilai</h2>
-            <p>Catatan semua latihan, ujian level, dan kuis harian Anda.</p>
-          </div>
-        </div>
-
-        <div class="history-wrap">
-          <table class="history-table">
-            <thead>
-              <tr>
-                <th style="width: 170px;">Waktu</th>
-                <th style="width: 120px;">Jenis</th>
-                <th>Materi</th>
-                <th style="width: 110px;">Nilai</th>
-                <th style="width: 120px;">EXP</th>
-              </tr>
-            </thead>
-            <tbody id="historyTableBody"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- VIEW 5: USER PROFILE & AVATAR FRAMES (LEVEL 1 TO 50) -->
-      <section id="view-profile" class="view-section" style="display: none;">
-        <div class="content-panel" style="margin-bottom: 1.5rem;">
-          <div style="display: flex; flex-wrap: wrap; gap: 1.75rem; align-items: center;">
-            <div id="profileAvatarFrame" class="avatar-frame-container avatar-frame-large frame-tier-1">
-              <div id="profileAvatarSymbol" class="avatar-inner-icon">Σ</div>
+        <div id="learn-panel-levels">
+          <div class="tier-tabs-wrap">
+            <div class="tier-pills" role="group" aria-label="Filter jenjang pendidikan">
+              <button type="button" class="tier-pill active" data-tier="ALL">Semua (160)</button>
+              <button type="button" class="tier-pill" data-tier="SD">SD (1–40)</button>
+              <button type="button" class="tier-pill" data-tier="SMP">SMP (41–80)</button>
+              <button type="button" class="tier-pill" data-tier="SMA">SMA/SMK (81–120)</button>
+              <button type="button" class="tier-pill" data-tier="Kuliah">Kuliah (121–160)</button>
             </div>
+            <div>
+              <input type="search" id="levelSearchInput" class="search-box" aria-label="Cari materi atau nomor level" placeholder="Cari topik atau level...">
+            </div>
+          </div>
+          <div id="levelsGridContainer" class="level-grid"></div>
+        </div>
 
-            <div style="flex: 1; min-width: 240px;">
-              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; margin-bottom: 0.35rem;">
-                <h2 id="profileTierName" style="font-size: 1.4rem;">Bronze Initiate</h2>
-                <span id="profileLevelText" class="level-badge badge-sma">Level 1 / 50</span>
+        <div id="learn-panel-formulas" style="display: none;">
+          <div class="tier-tabs-wrap">
+            <div class="tier-pills" id="formulaTierPills">
+              <button type="button" class="tier-pill active" data-ftier="ALL">Semua</button>
+              <button type="button" class="tier-pill" data-ftier="SD">SD</button>
+              <button type="button" class="tier-pill" data-ftier="SMP">SMP</button>
+              <button type="button" class="tier-pill" data-ftier="SMA">SMA</button>
+              <button type="button" class="tier-pill" data-ftier="Kuliah">Kuliah</button>
+            </div>
+          </div>
+          <div id="formulaBookGrid" class="formula-grid"></div>
+        </div>
+
+        <div id="learn-panel-bookmarks" style="display: none;">
+          <div id="bookmarksGrid" class="level-grid"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: ALPHA AI TUTOR (PDF §7 & §14) -->
+      <section id="view-tutor" class="view-section" style="display: none;">
+        <div class="section-heading-row" style="margin-bottom: 1rem;">
+          <div>
+            <h2>Alpha AI Tutor</h2>
+            <p>Menjelaskan langkah pengerjaan sesuai jenjang dan mengakui batas kemampuannya.</p>
+          </div>
+          <select id="tutorTierSelect" class="essay-input" aria-label="Pilih jenjang penjelasan" style="width: auto; min-height: 40px; padding: 0.4rem 0.75rem;">
+            <option value="SD">SD</option>
+            <option value="SMP">SMP</option>
+            <option value="SMA">SMA/SMK</option>
+            <option value="Kuliah">Kuliah</option>
+          </select>
+        </div>
+
+        <div class="tutor-shell">
+          <div style="display: flex; flex-wrap: wrap; gap: 0.45rem;">
+            <button type="button" class="tier-pill" onclick="window.alphaApp.askTutorPreset('2x + 6 = 14')">2x + 6 = 14</button>
+            <button type="button" class="tier-pill" onclick="window.alphaApp.askTutorPreset('pythagoras 6 8')">pythagoras 6 8</button>
+            <button type="button" class="tier-pill" onclick="window.alphaApp.askTutorPreset('turunan 3x^2 + 5x')">turunan 3x^2 + 5x</button>
+            <button type="button" class="tier-pill" onclick="window.alphaApp.askTutorPreset('rumus lingkaran')">rumus lingkaran</button>
+          </div>
+
+          <div id="tutorMessages" class="tutor-messages" aria-live="polite">
+            <div class="tutor-msg bot">
+              <strong>Halo, saya pendamping belajar AlphaMath.</strong>
+              <p>Tulis soal seperti <code>2x + 6 = 14</code>, <code>pythagoras 6 8</code>, <code>turunan 3x^2 + 5x</code>, atau nama rumus (misalnya <code>rumus lingkaran</code>).</p>
+            </div>
+          </div>
+
+          <form class="tutor-form" onsubmit="window.alphaApp.handleTutorSubmit(event)">
+            <input type="text" id="tutorInput" class="essay-input" aria-label="Tulis soal atau rumus" placeholder="Ketik soal atau cari rumus...">
+            <button type="submit" class="btn-primary">Tanyakan</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- VIEW 4: GAME CENTER & LEADERBOARD (PDF §9) -->
+      <section id="view-game" class="view-section" style="display: none;">
+        <div class="section-heading-row" style="margin-bottom: 1rem;">
+          <div>
+            <h2>Game Center & Kompetisi</h2>
+            <p>Mini game singkat berhadiah EXP serta papan peringkat.</p>
+          </div>
+        </div>
+
+        <div class="subtabs-row" role="tablist">
+          <button type="button" class="subtab-btn active" data-game-tab="play">Mini Games</button>
+          <button type="button" class="subtab-btn" data-game-tab="leaderboard">Leaderboard</button>
+        </div>
+
+        <div id="game-panel-play">
+          <div class="game-grid" id="gameCardsGrid"></div>
+          <div id="activeGameStage" style="display: none;"></div>
+        </div>
+
+        <div id="game-panel-leaderboard" style="display: none;">
+          <div class="leaderboard-wrap">
+            <div class="leaderboard-tabs" role="tablist">
+              <button type="button" class="lb-tab-btn active" data-period="daily">Harian</button>
+              <button type="button" class="lb-tab-btn" data-period="weekly">Mingguan</button>
+              <button type="button" class="lb-tab-btn" data-period="allTime">Umum</button>
+            </div>
+            <table class="leaderboard-table">
+              <thead>
+                <tr>
+                  <th style="width: 72px;">Rank</th>
+                  <th>Nama & Gelar</th>
+                  <th style="width: 100px;">Level</th>
+                  <th style="text-align: right; width: 140px;">Poin</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboardTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: PROFIL, ACHIEVEMENT, RIWAYAT, PENGATURAN & PRIVASI -->
+      <section id="view-profile" class="view-section" style="display: none;">
+        <div class="subtabs-row" role="tablist">
+          <button type="button" class="subtab-btn active" data-profile-tab="account">Akun & Bingkai</button>
+          <button type="button" class="subtab-btn" data-profile-tab="achievements">Achievement</button>
+          <button type="button" class="subtab-btn" data-profile-tab="history">Riwayat Nilai</button>
+          <button type="button" class="subtab-btn" data-profile-tab="settings">Aksesibilitas & Privasi</button>
+        </div>
+
+        <!-- Account & Frames -->
+        <div id="profile-panel-account">
+          <div class="content-panel" style="margin-bottom: 1.35rem;">
+            <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center;">
+              <div id="profileAvatarFrame" class="avatar-frame-container avatar-frame-large frame-tier-1">
+                <div id="profileAvatarSymbol" class="avatar-inner-icon">Σ</div>
               </div>
-              <p id="profileTierDesc" style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">Bingkai perunggu awal.</p>
-
-              <div style="margin-bottom: 0.4rem;">
+              <div style="flex: 1; min-width: 240px;">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; margin-bottom: 0.3rem;">
+                  <h2 id="profileTierName" style="font-size: 1.35rem;">Bronze Initiate</h2>
+                  <span id="profileLevelText" class="level-badge badge-sma">Level 1 / 50</span>
+                </div>
+                <p id="profileTierDesc" style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.85rem;">Bingkai perunggu awal.</p>
                 <div class="progress-header">
                   <span>Progres level</span>
                   <span id="profileExpProgressText" style="color: var(--text-brand);">0 / 100 EXP</span>
@@ -228,54 +316,157 @@
                 <div class="progress-bar-bg">
                   <div id="profileExpBarFill" class="progress-bar-fill" style="transform: scaleX(0);"></div>
                 </div>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.4rem;">Bingkai avatar berubah setiap kenaikan 5 level sampai Level 50.</p>
               </div>
-              <p style="font-size: 0.8rem; color: var(--text-muted);">Bingkai avatar berganti setiap kenaikan 5 level sampai Level 50.</p>
+            </div>
+
+            <div style="margin-top: 1.5rem; border-top: 1px solid var(--border-subtle); padding-top: 1.25rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem;">
+              <div>
+                <label for="profileNameInput" class="essay-label">Nama tampilan</label>
+                <input type="text" id="profileNameInput" class="essay-input" maxlength="24" value="Matematikawan Alpha">
+              </div>
+              <div>
+                <label for="profileDailyTargetSelect" class="essay-label">Target EXP harian</label>
+                <select id="profileDailyTargetSelect" class="essay-input">
+                  <option value="100">100 EXP (Santai)</option>
+                  <option value="200" selected>200 EXP (Standar)</option>
+                  <option value="300">300 EXP (Rutin)</option>
+                  <option value="500">500 EXP (Padat)</option>
+                </select>
+              </div>
+              <div>
+                <span class="essay-label">Simbol avatar</span>
+                <div style="display: flex; gap: 0.35rem; flex-wrap: wrap;">
+                  <button type="button" class="tier-pill" onclick="window.alphaApp.selectAvatarSymbol('sigma')" aria-label="Simbol Sigma">Σ</button>
+                  <button type="button" class="tier-pill" onclick="window.alphaApp.selectAvatarSymbol('pi')" aria-label="Simbol Pi">π</button>
+                  <button type="button" class="tier-pill" onclick="window.alphaApp.selectAvatarSymbol('infinity')" aria-label="Simbol Tak Hingga">∞</button>
+                  <button type="button" class="tier-pill" onclick="window.alphaApp.selectAvatarSymbol('delta')" aria-label="Simbol Delta">Δ</button>
+                  <button type="button" class="tier-pill" onclick="window.alphaApp.selectAvatarSymbol('theta')" aria-label="Simbol Theta">θ</button>
+                  <button type="button" class="tier-pill" onclick="window.alphaApp.selectAvatarSymbol('lambda')" aria-label="Simbol Lambda">λ</button>
+                  <button type="button" class="tier-pill" onclick="window.alphaApp.selectAvatarSymbol('omega')" aria-label="Simbol Omega">Ω</button>
+                  <button type="button" class="tier-pill" onclick="window.alphaApp.selectAvatarSymbol('integral')" aria-label="Simbol Integral">∫</button>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top: 1.15rem; display: flex; flex-wrap: wrap; gap: 0.65rem;">
+              <button type="button" class="btn-primary" onclick="window.alphaApp.saveProfileChanges()">Simpan profil</button>
+              <button type="button" class="btn-secondary" onclick="window.alphaApp.openOnboardingModal()">Buka panduan awal</button>
             </div>
           </div>
 
-          <div style="margin-top: 1.75rem; border-top: 1px solid var(--border-subtle); padding-top: 1.35rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
+          <div class="section-heading-row" style="margin-bottom: 0.75rem;">
+            <h3>Koleksi Bingkai Avatar</h3>
+            <p>11 tingkat bingkai dari Level 1 sampai Level 50.</p>
+          </div>
+          <div id="frameTiersGallery" class="frame-gallery-grid"></div>
+        </div>
+
+        <!-- Achievements -->
+        <div id="profile-panel-achievements" style="display: none;">
+          <div class="section-heading-row" style="margin-bottom: 0.9rem;">
+            <h3>Achievement</h3>
+            <p>Badge pencapaian yang terbuka dari aktivitas belajar nyata.</p>
+          </div>
+          <div id="achievementsGrid" class="badge-grid"></div>
+        </div>
+
+        <!-- Score History -->
+        <div id="profile-panel-history" style="display: none;">
+          <div class="history-wrap">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th style="width: 170px;">Waktu</th>
+                  <th style="width: 120px;">Jenis</th>
+                  <th>Materi</th>
+                  <th style="width: 110px;">Nilai</th>
+                  <th style="width: 120px;">EXP</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Accessibility & Privacy Settings (PDF §14) -->
+        <div id="profile-panel-settings" style="display: none;">
+          <div class="content-panel" style="display: flex; flex-direction: column; gap: 1.25rem;">
             <div>
-              <label for="profileNameInput" class="essay-label">Nama tampilan</label>
-              <input type="text" id="profileNameInput" class="essay-input" maxlength="24" value="Matematikawan Alpha">
+              <h3 style="margin-bottom: 0.35rem;">Ukuran Teks (Aksesibilitas)</h3>
+              <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.75rem;">Pilih ukuran teks yang paling nyaman dibaca di layar Anda.</p>
+              <div style="display: flex; gap: 0.5rem;">
+                <button type="button" class="tier-pill" id="btnFontNormal" onclick="window.alphaApp.setFontSize('normal')">Normal</button>
+                <button type="button" class="tier-pill" id="btnFontLarge" onclick="window.alphaApp.setFontSize('large')">Besar</button>
+              </div>
             </div>
 
+            <div class="privacy-box">
+              <h3 style="font-size: 1rem;">Privasi & Data Anda</h3>
+              <p>AlphaMath hanya menyimpan nama tampilan, progres 160 level, catatan, bookmark, dan riwayat nilai di penyimpanan lokal browser (<code>localStorage</code>) perangkat Anda.</p>
+              <p>Papan peringkat hanya menampilkan nama tampilan tanpa email atau data pribadi lainnya. Koneksi Supabase sudah disiapkan untuk sinkronisasi akun bila nanti diaktifkan.</p>
+              <div style="margin-top: 0.35rem;">
+                <button type="button" class="btn-secondary" onclick="window.alphaApp.confirmResetData()">Reset data lokal</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ONBOARDING MODAL (PDF §4) -->
+    <div id="onboardingModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="onboardingTitle" style="display: none;">
+      <div class="modal-box" style="max-width: 520px;">
+        <div class="modal-body" style="padding: 1.75rem;">
+          <img src="assets/alphamath-logo.svg" alt="Logo Alpha Owl" class="onboarding-logo">
+          <h2 id="onboardingTitle" style="text-align: center; font-size: 1.45rem; margin-bottom: 0.25rem;">Selamat datang di AlphaMath</h2>
+          <p style="text-align: center; font-size: 0.92rem; color: var(--text-muted); margin-bottom: 1.35rem;">Learn Math, Unlock Your Future! Atur profil singkat sebelum mulai.</p>
+
+          <form onsubmit="window.alphaApp.submitOnboarding(event)" style="display: flex; flex-direction: column; gap: 0.95rem;">
             <div>
-              <label for="profileDailyTargetSelect" class="essay-label">Target EXP harian</label>
-              <select id="profileDailyTargetSelect" class="essay-input">
+              <label for="onboardName" class="essay-label">Nama tampilan</label>
+              <input type="text" id="onboardName" class="essay-input" maxlength="24" placeholder="Contoh: Raka" value="Matematikawan Alpha">
+            </div>
+            <div>
+              <label for="onboardTier" class="essay-label">Jenjang utama</label>
+              <select id="onboardTier" class="essay-input">
+                <option value="SD">SD Kelas 1–6</option>
+                <option value="SMP">SMP Kelas 7–9</option>
+                <option value="SMA">SMA/SMK Kelas 10–12</option>
+                <option value="Kuliah">Perguruan Tinggi</option>
+              </select>
+            </div>
+            <div>
+              <label for="onboardTarget" class="essay-label">Target belajar harian</label>
+              <select id="onboardTarget" class="essay-input">
                 <option value="100">100 EXP (Santai)</option>
                 <option value="200" selected>200 EXP (Standar)</option>
                 <option value="300">300 EXP (Rutin)</option>
                 <option value="500">500 EXP (Padat)</option>
               </select>
             </div>
-
-            <div>
-              <span class="essay-label">Simbol avatar</span>
-              <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
-                <button type="button" class="tier-pill" onclick="window.alphaApp.selectAvatarSymbol('sigma')" aria-label="Simbol Sigma">Σ</button>
-                <button type="button" class="tier-pill" onclick="window.alphaApp.selectAvatarSymbol('pi')" aria-label="Simbol Pi">π</button>
-                <button type="button" class="tier-pill" onclick="window.alphaApp.selectAvatarSymbol('infinity')" aria-label="Simbol Tak Hingga">∞</button>
-                <button type="button" class="tier-pill" onclick="window.alphaApp.selectAvatarSymbol('delta')" aria-label="Simbol Delta">Δ</button>
-                <button type="button" class="tier-pill" onclick="window.alphaApp.selectAvatarSymbol('theta')" aria-label="Simbol Theta">θ</button>
-                <button type="button" class="tier-pill" onclick="window.alphaApp.selectAvatarSymbol('lambda')" aria-label="Simbol Lambda">λ</button>
-                <button type="button" class="tier-pill" onclick="window.alphaApp.selectAvatarSymbol('omega')" aria-label="Simbol Omega">Ω</button>
-                <button type="button" class="tier-pill" onclick="window.alphaApp.selectAvatarSymbol('integral')" aria-label="Simbol Integral">∫</button>
-              </div>
-            </div>
-          </div>
-
-          <div style="margin-top: 1.25rem;">
-            <button type="button" class="btn-primary" onclick="window.alphaApp.saveProfileChanges()">Simpan profil</button>
-          </div>
+            <button type="submit" class="btn-primary" style="width: 100%; margin-top: 0.35rem;">Mulai belajar</button>
+          </form>
         </div>
+      </div>
+    </div>
 
-        <div class="section-heading-row" style="margin-bottom: 0.75rem;">
-          <h3>Koleksi Bingkai Avatar</h3>
-          <p>11 tingkat bingkai dari Level 1 sampai Level 50.</p>
+    <!-- DETAIL MATERI MODAL (PDF §6 #07) -->
+    <div id="detailModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="detailTitle" style="display: none;">
+      <div class="modal-box" style="max-width: 680px;">
+        <div class="modal-header">
+          <div class="modal-title-wrap">
+            <span id="detailBadge" class="level-badge badge-sd">SD • Level 1</span>
+            <h2 id="detailTitle">Detail Materi</h2>
+          </div>
+          <button type="button" class="modal-close-btn" onclick="window.alphaApp.closeDetailModal()" aria-label="Tutup detail materi">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
         </div>
-        <div id="frameTiersGallery" class="frame-gallery-grid"></div>
-      </section>
-    </main>
+        <div class="modal-body" id="detailModalBody"></div>
+        <div class="modal-footer" id="detailModalFooter"></div>
+      </div>
+    </div>
 
     <!-- PRACTICE & EXAM MODAL -->
     <div id="sessionModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalLevelTitle" style="display: none;">
@@ -313,16 +504,10 @@
         </div>
 
         <div id="modalSessionFooter" class="modal-footer">
-          <button type="button" id="btnPrevQuestion" class="btn-secondary" onclick="window.alphaApp.navigateQuestion(-1)" disabled>
-            Sebelumnya
-          </button>
+          <button type="button" id="btnPrevQuestion" class="btn-secondary" onclick="window.alphaApp.navigateQuestion(-1)" disabled>Sebelumnya</button>
           <div>
-            <button type="button" id="btnNextQuestion" class="btn-primary" onclick="window.alphaApp.navigateQuestion(1)">
-              Lanjut
-            </button>
-            <button type="button" id="btnSubmitSession" class="btn-primary" style="display: none;" onclick="window.alphaApp.submitSession()">
-              Kumpulkan jawaban
-            </button>
+            <button type="button" id="btnNextQuestion" class="btn-primary" onclick="window.alphaApp.navigateQuestion(1)">Lanjut</button>
+            <button type="button" id="btnSubmitSession" class="btn-primary" style="display: none;" onclick="window.alphaApp.submitSession()">Kumpulkan jawaban</button>
           </div>
         </div>
       </div>
@@ -334,6 +519,7 @@
   <script src="js/supabase-config.js"></script>
   <script src="js/audio.js"></script>
   <script src="js/storage.js"></script>
+  <script src="js/features.js"></script>
   <script src="js/certificate.js"></script>
   <script src="js/app.js"></script>
 </body>

@@ -804,22 +804,50 @@ class AlphaApp {
     this.sendTutorQuestion(q);
   }
 
-  sendTutorQuestion(text) {
+  async sendTutorQuestion(text) {
     const box = document.getElementById('tutorMessages');
     const tier = document.getElementById('tutorTierSelect').value;
-    const res = this.tutor.solve(text, tier);
 
     box.innerHTML += `<div class="tutor-msg user">${this.escapeHtml(text)}</div>`;
-    box.innerHTML += `
-      <div class="tutor-msg bot">
+    const loadingId = `tutor-loading-${Date.now()}`;
+    box.innerHTML += `<div class="tutor-msg bot" id="${loadingId}"><em>Alpha Owl sedang berpikir...</em></div>`;
+    box.scrollTop = box.scrollHeight;
+    this.audio.playClick();
+
+    // Try Gemini cloud tutor via /api/tutor when online
+    if (navigator.onLine) {
+      try {
+        const resp = await fetch('/api/tutor', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ question: text, tier })
+        });
+        if (resp.ok) {
+          const data = await resp.json();
+          if (data.reply) {
+            const el = document.getElementById(loadingId);
+            if (el) {
+              el.innerHTML = `<strong>Alpha Owl (${tier})</strong><p style="margin-top:0.35rem;white-space:pre-line;">${this.escapeHtml(data.reply)}</p>`;
+            }
+            box.scrollTop = box.scrollHeight;
+            return;
+          }
+        }
+      } catch (_) {}
+    }
+
+    // Seamless local fallback with expanded solver + funny non-math excuses
+    const res = this.tutor.solve(text, tier);
+    const el = document.getElementById(loadingId);
+    if (el) {
+      el.innerHTML = `
         <strong>${res.title}</strong>
         <ul>${res.steps.map(s => `<li>${this.escapeHtml(s)}</li>`).join('')}</ul>
         ${res.answer ? `<p style="margin-top: 0.45rem; font-weight: 800;">${this.escapeHtml(res.answer)}</p>` : ''}
         ${res.honestNote ? `<div class="tutor-honest-note">${res.honestNote}</div>` : ''}
-      </div>
-    `;
+      `;
+    }
     box.scrollTop = box.scrollHeight;
-    this.audio.playClick();
   }
 
   // --- GAME CENTER (PDF §9) ---

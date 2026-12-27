@@ -431,3 +431,83 @@ window.renderDuelCharSvg = function(charId = 'owl', size = 84, owlOutfit = 'none
     <path d="M84 126 Q100 138 116 126" fill="none" stroke="#2B3A2E" stroke-width="4.5" stroke-linecap="round"/>
   </svg>`;
 };
+
+/* --- ENHANCED LOCAL SOLVER + FUNNY NON-MATH EXCUSES --- */
+AlphaTutorEngine.prototype.funnyExcuses = [
+  'Waduh, bulu Alpha Owl langsung merinding! Otak burung hantu ini cuma diisi angka dan rumus—pertanyaan itu di luar jurusan matematika saya. Coba tanya pecahan, aljabar, atau Pythagoras deh.',
+  'Hoot hoot! Saya sudah bongkar Buku Rumus dari halaman 1 sampai 200, tapi tidak ketemu rumus untuk itu. Alpha Owl cuma jago matematika!',
+  'Aduh, kalau soal itu saya angkat sayap! Spesialisasi saya cuma berhitung, bukan jadi konsultan kehidupan. Lempar soal matematika sini, saya siap bantu!',
+  'Sistem Alpha Owl mendeteksi pertanyaan non-matematika. Chip di kepala saya hampir berasap! Tanya persamaan, persen, atau integral saja ya.'
+];
+
+AlphaTutorEngine.prototype.isClearlyNonMath = function(low) {
+  const mathSignals = /[0-9+\-*/=^√π∫∑]|rumus|hitung|luas|keliling|volume|sudut|segitiga|lingkaran|persegi|aljabar|persamaan|turunan|integral|limit|matriks|vektor|peluang|statistika|mean|median|modus|log|sin|cos|tan|persen|pecahan|pythagoras|faktorial|prima|fpb|kpk|deret|barisan|eigen|modulo|akar|pangkat/;
+  if (mathSignals.test(low)) return false;
+  const offTopic = /makan|masak|resep|pacar|cinta|jodoh|film|anime|bola|tidur|cuaca|hujan|lagu|musik|gosip|presiden|curhat|capek|lapar|ngantuk|kucing|anjing|game|roblox|minecraft|ff|ml/;
+  return offTopic.test(low) || low.split(/\s+/).length >= 3;
+};
+
+const _origSolve = AlphaTutorEngine.prototype.solve;
+AlphaTutorEngine.prototype.solve = function(rawInput, levelTier = 'SD') {
+  const q = (rawInput || '').trim();
+  const low = q.toLowerCase();
+
+  // Percentage: "20% dari 150"
+  const pctMatch = low.match(/(\d+(?:\.\d+)?)\s*%\s*(?:dari|x|\*)\s*(\d+(?:\.\d+)?)/);
+  if (pctMatch) {
+    const p = parseFloat(pctMatch[1]);
+    const total = parseFloat(pctMatch[2]);
+    const val = (p / 100) * total;
+    return {
+      title: 'Langkah Menghitung Persen',
+      steps: [
+        `Ubah ${p}% menjadi pecahan desimal: ${p} / 100 = ${p / 100}`,
+        `Kalikan dengan ${total}: ${p / 100} × ${total} = ${Number.isInteger(val) ? val : val.toFixed(2)}`
+      ],
+      answer: `Hasil = ${Number.isInteger(val) ? val : val.toFixed(2)}`,
+      honestNote: null
+    };
+  }
+
+  // Factorial: "5!"
+  const factMatch = low.replace(/\s+/g, '').match(/^(\d{1,2})!$/);
+  if (factMatch) {
+    const n = parseInt(factMatch[1], 10);
+    if (n <= 15) {
+      let prod = 1;
+      const seq = [];
+      for (let i = n; i >= 1; i--) { prod *= i; seq.push(i); }
+      return {
+        title: `Langkah Faktorial ${n}!`,
+        steps: [
+          `Kalikan semua bilangan bulat positif dari ${n} hingga 1`,
+          `${n}! = ${seq.length ? seq.join(' × ') : '1'}`
+        ],
+        answer: `${n}! = ${prod.toLocaleString('id-ID')}`,
+        honestNote: null
+      };
+    }
+  }
+
+  // Funny excuse for non-math questions
+  if (q && this.isClearlyNonMath(low)) {
+    const excuse = this.funnyExcuses[Math.floor(Math.random() * this.funnyExcuses.length)];
+    return {
+      title: 'Alpha Owl hanya bisa matematika',
+      steps: [excuse],
+      answer: null,
+      honestNote: null
+    };
+  }
+
+  // Fallback to existing solver
+  const baseRes = _origSolve.call(this, rawInput, levelTier);
+  if (baseRes.honestNote) {
+    baseRes.title = 'Hmm, soal ini bikin Owl garuk kepala!';
+    baseRes.steps = [
+      'Saya masih di mode tutor lokal (offline / belum ada API key AI cloud), jadi saya baru lancar menyelesaikan hitungan, persen, faktorial, persamaan linear, Pythagoras, turunan polinomial, dan pencarian rumus.',
+      'Coba pecah soalnya jadi angka yang lebih kecil, atau cek tab Formula Book ya!'
+    ];
+  }
+  return baseRes;
+};

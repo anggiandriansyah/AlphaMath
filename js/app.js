@@ -246,12 +246,19 @@ class AlphaApp {
       const el = document.getElementById('pwaStatusText');
       if (el) {
         el.textContent = navigator.onLine
-          ? 'Status koneksi: Online (data lokal tersimpan & siap dipakai offline).'
-          : 'Status koneksi: Offline (semua 160 level, game & tutor lokal tetap aktif).';
+          ? 'Status koneksi: Online (akun & leaderboard aktif).'
+          : 'Status koneksi: Offline (fitur belajar, latihan, game solo & vs COM tetap aktif).';
       }
     };
-    window.addEventListener('online', updateStatus);
-    window.addEventListener('offline', updateStatus);
+    window.addEventListener('online', () => {
+      updateStatus();
+      this.showToast('Koneksi kembali online.', 'success');
+      if (this.cloud && this.cloud.user) this.cloud.pushFullState(this.storage.data);
+    });
+    window.addEventListener('offline', () => {
+      updateStatus();
+      this.showToast('Mode offline aktif. Fitur lokal tetap berjalan.', 'error');
+    });
     updateStatus();
 
     this.deferredInstallPrompt = null;
@@ -583,6 +590,7 @@ class AlphaApp {
     if (dq.completed) {
       document.getElementById('homeDailyQuizPanel').scrollIntoView({ behavior: 'smooth' });
     } else {
+      if (!this.requireOnlineAuth('Kuis Harian')) return;
       this.startDailyQuizSession();
     }
   }
@@ -1480,13 +1488,17 @@ class AlphaApp {
 
   submitSession() {
     if (!this.activeSession) return;
+    const sess = this.activeSession;
+    const requiresOnlineSubmit = sess.mode === 'exam' || sess.mode === 'daily-quiz' || (sess.mode === 'duel' && !sess.vsCom);
+    if (requiresOnlineSubmit && !navigator.onLine) {
+      this.showToast('Koneksi terputus. Sambungkan internet untuk mengirim hasil.', 'error');
+      return;
+    }
     this.stopExamTimer();
     const essayEl = document.getElementById('essayAnswerInput');
-    if (essayEl && this.activeSession.questions[this.activeSession.currentIndex].type === 'essay') {
-      this.activeSession.userAnswers[this.activeSession.currentIndex] = essayEl.value.trim();
+    if (essayEl && sess.questions[sess.currentIndex].type === 'essay') {
+      sess.userAnswers[sess.currentIndex] = essayEl.value.trim();
     }
-
-    const sess = this.activeSession;
     let correctCount = 0;
     sess.questions.forEach((q, idx) => {
       const uAns = sess.userAnswers[idx];

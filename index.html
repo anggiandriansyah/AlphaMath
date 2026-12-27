@@ -315,15 +315,16 @@
 
         <div id="game-panel-play">
           <div class="duel-panel">
-            <div>
+            <div style="flex: 1; min-width: 240px;">
               <h3 style="font-size: 1.08rem;">Tantangan 1v1 (Kode Room 6 Digit)</h3>
-              <p style="font-size: 0.85rem;">Bagikan kode 6 digit ke teman. Kode yang sama menghasilkan 5 soal yang sama persis.</p>
+              <p style="font-size: 0.85rem;">Pilih karakter duelmu, lalu bagikan kode 6 digit ke teman. Kode sama = 5 soal sama persis.</p>
             </div>
             <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
               <input type="text" id="duelCodeInput" class="essay-input" maxlength="6" placeholder="Kode 6 digit" style="width: 140px; min-height: 40px; padding: 0.4rem 0.7rem; background: #FFFFFF; color: #241D08;">
               <button type="button" class="btn-secondary" style="background: #FFFFFF; color: #241D08; border-color: #241D08; min-height: 40px;" onclick="window.alphaApp.createDuelRoom()">Buat kode</button>
               <button type="button" class="btn-primary" style="background: #241D08; color: #F4D35E; border-color: #241D08; min-height: 40px;" onclick="window.alphaApp.startDuelRoom()">Mulai duel</button>
             </div>
+            <div id="duelCharPicker" class="duel-char-grid"></div>
           </div>
           <div class="game-grid" id="gameCardsGrid"></div>
           <div id="activeGameStage" style="display: none;"></div>

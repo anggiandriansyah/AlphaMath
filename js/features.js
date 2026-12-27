@@ -349,3 +349,85 @@ window.generateDuelQuestions = function(roomCode) {
   }
   return { code, questions };
 };
+
+/* --- DUEL 1V1 CHARACTERS (Matcha & Peach SVG Mascots) --- */
+window.ALPHAMATH_DUEL_CHARS = [
+  { id: 'owl', name: 'Alpha Owl', tag: 'Penjelajah', desc: 'Memakai outfit Alpha Owl pilihanmu.' },
+  { id: 'cat', name: 'Mochi Cat', tag: 'Cerdik', desc: 'Kucing krem berkacamata yang teliti.' },
+  { id: 'fox', name: 'Berry Fox', tag: 'Cepat', desc: 'Rubah lincah ber-bandana madu.' },
+  { id: 'frog', name: 'Matcha Frog', tag: 'Fokus', desc: 'Katak kalem pemakai ikat bintang.' }
+];
+
+window.renderDuelCharSvg = function(charId = 'owl', size = 84, owlOutfit = 'none') {
+  if (charId === 'owl') return window.renderAlphaOwlSvg(owlOutfit, size);
+
+  if (charId === 'cat') {
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="${size}" height="${size}" role="img" aria-label="Mochi Cat">
+      <rect x="12" y="12" width="176" height="176" rx="52" fill="#FDE7DF"/>
+      <rect x="12" y="12" width="176" height="176" rx="52" fill="none" stroke="#7A2D15" stroke-width="5"/>
+      <path d="M52 84 L44 38 Q46 30 56 36 L84 58 Z" fill="#FEFCF6" stroke="#2B3A2E" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M148 84 L156 38 Q154 30 144 36 L116 58 Z" fill="#FEFCF6" stroke="#2B3A2E" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M56 72 L52 46 L72 60 Z" fill="#FF8FA3"/>
+      <path d="M144 72 L148 46 L128 60 Z" fill="#FF8FA3"/>
+      <ellipse cx="100" cy="112" rx="58" ry="50" fill="#FEFCF6" stroke="#2B3A2E" stroke-width="5"/>
+      <circle cx="76" cy="102" r="16" fill="#DCEEF8" fill-opacity="0.65" stroke="#1D4A6B" stroke-width="4.5"/>
+      <circle cx="124" cy="102" r="16" fill="#DCEEF8" fill-opacity="0.65" stroke="#1D4A6B" stroke-width="4.5"/>
+      <line x1="92" y1="102" x2="108" y2="102" stroke="#1D4A6B" stroke-width="4.5"/>
+      <circle cx="76" cy="102" r="5.5" fill="#2B3A2E"/>
+      <circle cx="124" cy="102" r="5.5" fill="#2B3A2E"/>
+      <circle cx="74" cy="100" r="2" fill="#FFFFFF"/>
+      <circle cx="122" cy="100" r="2" fill="#FFFFFF"/>
+      <path d="M95 118 L105 118 L100 124 Z" fill="#FF8FA3" stroke="#2B3A2E" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M90 128 Q95 134 100 128 Q105 134 110 128" fill="none" stroke="#2B3A2E" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="34" y1="112" x2="54" y2="115" stroke="#2B3A2E" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="146" y1="115" x2="166" y2="112" stroke="#2B3A2E" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>`;
+  }
+
+  if (charId === 'fox') {
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="${size}" height="${size}" role="img" aria-label="Berry Fox">
+      <rect x="12" y="12" width="176" height="176" rx="52" fill="#DCEEF8"/>
+      <rect x="12" y="12" width="176" height="176" rx="52" fill="none" stroke="#1D4A6B" stroke-width="5"/>
+      <path d="M48 92 L38 36 L88 64 Z" fill="#B84A27" stroke="#2B3A2E" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M152 92 L162 36 L112 64 Z" fill="#B84A27" stroke="#2B3A2E" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M56 76 L50 48 L74 62 Z" fill="#FEFCF6"/>
+      <path d="M144 76 L150 48 L126 62 Z" fill="#FEFCF6"/>
+      <path d="M40 108 C40 68 160 68 160 108 C160 144 128 162 100 162 C72 162 40 144 40 108 Z" fill="#B84A27" stroke="#2B3A2E" stroke-width="5"/>
+      <path d="M46 118 Q100 132 100 160 Q68 158 46 118 Z" fill="#FEFCF6"/>
+      <path d="M154 118 Q100 132 100 160 Q132 158 154 118 Z" fill="#FEFCF6"/>
+      <!-- Honey headband -->
+      <path d="M48 80 Q100 68 152 80 L154 92 Q100 80 46 92 Z" fill="#F4D35E" stroke="#2B3A2E" stroke-width="3.5"/>
+      <circle cx="76" cy="108" r="7" fill="#2B3A2E"/>
+      <circle cx="124" cy="108" r="7" fill="#2B3A2E"/>
+      <circle cx="74" cy="106" r="2.5" fill="#FFFFFF"/>
+      <circle cx="122" cy="106" r="2.5" fill="#FFFFFF"/>
+      <ellipse cx="100" cy="134" rx="10" ry="7" fill="#2B3A2E"/>
+      <path d="M90 146 Q100 153 110 146" fill="none" stroke="#2B3A2E" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>`;
+  }
+
+  // Matcha Frog
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="${size}" height="${size}" role="img" aria-label="Matcha Frog">
+    <rect x="12" y="12" width="176" height="176" rx="52" fill="#F9E79F"/>
+    <rect x="12" y="12" width="176" height="176" rx="52" fill="none" stroke="#5C4308" stroke-width="5"/>
+    <!-- Frog eye bumps -->
+    <circle cx="68" cy="68" r="24" fill="#6BBF8A" stroke="#2B3A2E" stroke-width="5"/>
+    <circle cx="132" cy="68" r="24" fill="#6BBF8A" stroke="#2B3A2E" stroke-width="5"/>
+    <!-- Head/body -->
+    <ellipse cx="100" cy="116" rx="60" ry="48" fill="#6BBF8A" stroke="#2B3A2E" stroke-width="5"/>
+    <ellipse cx="100" cy="130" rx="40" ry="26" fill="#C9F0DA"/>
+    <!-- Big friendly eyes -->
+    <circle cx="68" cy="68" r="13" fill="#FEFCF6" stroke="#2B3A2E" stroke-width="3.5"/>
+    <circle cx="132" cy="68" r="13" fill="#FEFCF6" stroke="#2B3A2E" stroke-width="3.5"/>
+    <circle cx="70" cy="68" r="6" fill="#2B3A2E"/>
+    <circle cx="134" cy="68" r="6" fill="#2B3A2E"/>
+    <circle cx="68" cy="66" r="2.2" fill="#FFFFFF"/>
+    <circle cx="132" cy="66" r="2.2" fill="#FFFFFF"/>
+    <!-- Little star sticker on forehead -->
+    <path d="M100 76 L103 84 L111 86 L103 89 L100 97 L97 89 L89 86 L97 84 Z" fill="#F4D35E" stroke="#2B3A2E" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- Rosy cheeks & calm smile -->
+    <ellipse cx="62" cy="118" rx="9" ry="5.5" fill="#FF8FA3"/>
+    <ellipse cx="138" cy="118" rx="9" ry="5.5" fill="#FF8FA3"/>
+    <path d="M84 126 Q100 138 116 126" fill="none" stroke="#2B3A2E" stroke-width="4.5" stroke-linecap="round"/>
+  </svg>`;
+};

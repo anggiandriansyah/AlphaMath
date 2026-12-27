@@ -26,6 +26,7 @@ class AlphaStorage {
         totalExp: 0,
         avatarIcon: 'sigma',
         owlOutfit: 'none',
+        duelChar: 'owl',
         joinedDate: new Date().toISOString()
       },
       parentPin: '',
@@ -490,6 +491,11 @@ class AlphaStorage {
 
   setOwlOutfit(outfitId) {
     this.data.profile.owlOutfit = outfitId;
+    this.saveData();
+  }
+
+  setDuelChar(charId) {
+    this.data.profile.duelChar = charId;
     this.saveData();
   }
 

@@ -809,6 +809,7 @@ class AlphaApp {
 
   // --- GAME CENTER (PDF §9) ---
   renderGameCenter() {
+    this.renderDuelCharPicker();
     const stats = this.storage.data.gameStats;
     document.getElementById('gameCardsGrid').innerHTML = `
       <div class="game-card">
@@ -940,7 +941,27 @@ class AlphaApp {
     `).join('');
   }
 
-  // --- DUEL 1V1 (6-DIGIT ROOM CODE) ---
+  // --- DUEL 1V1 CHARACTER PICKER & VS ARENA ---
+  renderDuelCharPicker() {
+    const el = document.getElementById('duelCharPicker');
+    if (!el || !window.ALPHAMATH_DUEL_CHARS) return;
+    const chosen = this.storage.data.profile.duelChar || 'owl';
+    const outfit = this.storage.data.profile.owlOutfit || 'none';
+    el.innerHTML = window.ALPHAMATH_DUEL_CHARS.map(c => `
+      <button type="button" class="duel-char-card ${chosen === c.id ? 'selected' : ''}" onclick="window.alphaApp.selectDuelChar('${c.id}')">
+        ${window.renderDuelCharSvg(c.id, 62, outfit)}
+        <strong>${c.name}</strong>
+        <span>${chosen === c.id ? 'Dipilih' : c.tag}</span>
+      </button>
+    `).join('');
+  }
+
+  selectDuelChar(charId) {
+    this.storage.setDuelChar(charId);
+    this.renderDuelCharPicker();
+    this.audio.playClick();
+  }
+
   createDuelRoom() {
     const code = String(Math.floor(100000 + Math.random() * 900000));
     const input = document.getElementById('duelCodeInput');
@@ -957,18 +978,26 @@ class AlphaApp {
       if (input) input.value = code;
     }
     const { questions } = window.generateDuelQuestions(code);
+    const myCharId = this.storage.data.profile.duelChar || 'owl';
+    const rivals = window.ALPHAMATH_DUEL_CHARS.filter(c => c.id !== myCharId);
+    const rivalChar = rivals[Number(code) % rivals.length] || rivals[0];
+
     this.activeSession = {
       levelId: 0,
-      levelTitle: `Tantangan Duel Room ${code}`,
+      levelTitle: `Duel Room ${code}`,
       tier: 'Duel 1v1',
       grade: 'Kode sama = soal sama',
-      mode: 'daily-quiz',
+      mode: 'duel',
+      duelCode: code,
+      myCharId,
+      rivalCharId: rivalChar.id,
+      rivalCharName: rivalChar.name,
       questions,
       currentIndex: 0,
       userAnswers: new Array(questions.length).fill(null),
       startTime: Date.now(),
       durationSeconds: 180,
-      formula: [`Kode Room: ${code}`, 'Kerjakan 5 soal secepat & setepat mungkin, lalu bandingkan skor dengan temanmu.']
+      formula: [`Kode Room: ${code}`, 'Jawab cepat & tepat untuk unggul dari lawanmu.']
     };
     this.openSessionModal();
   }
@@ -1045,12 +1074,12 @@ class AlphaApp {
     const sess = this.activeSession;
     const isExam = sess.mode === 'exam';
 
-    document.getElementById('modalLevelBadge').textContent = `${sess.tier} • Level ${sess.levelId}`;
-    document.getElementById('modalSessionMode').textContent = isExam ? 'Ujian (ber-timer)' : (sess.mode === 'daily-quiz' ? 'Kuis Harian' : 'Latihan (tanpa timer)');
+    document.getElementById('modalLevelBadge').textContent = `${sess.tier} • ${sess.mode === 'duel' ? sess.duelCode : 'Level ' + sess.levelId}`;
+    document.getElementById('modalSessionMode').textContent = isExam ? 'Ujian (ber-timer)' : (sess.mode === 'duel' ? 'Duel 1v1' : (sess.mode === 'daily-quiz' ? 'Kuis Harian' : 'Latihan (tanpa timer)'));
     document.getElementById('modalLevelTitle').textContent = sess.levelTitle;
-    document.getElementById('modalExamTimerBar').style.display = isExam ? 'flex' : 'none';
+    document.getElementById('modalExamTimerBar').style.display = (isExam || sess.mode === 'duel') ? 'flex' : 'none';
 
-    if (isExam) {
+    if (isExam || sess.mode === 'duel') {
       this.timerSecondsRemaining = sess.durationSeconds;
       this.updateTimerDisplay();
       this.startExamTimer();
@@ -1058,7 +1087,35 @@ class AlphaApp {
       this.stopExamTimer();
     }
 
-    document.getElementById('modalFormulaList').innerHTML = sess.formula.map(f => `<li>${f}</li>`).join('');
+    const formulaBox = document.getElementById('modalFormulaList');
+    if (sess.mode === 'duel') {
+      formulaBox.innerHTML = '';
+      const drawer = formulaBox.closest('.formula-drawer');
+      if (drawer) {
+        const myOutfit = this.storage.data.profile.owlOutfit || 'none';
+        const myChar = window.ALPHAMATH_DUEL_CHARS.find(c => c.id === sess.myCharId) || window.ALPHAMATH_DUEL_CHARS[0];
+        drawer.outerHTML = `
+          <div id="duelVsBanner" class="duel-vs-banner">
+            <div class="duel-fighter">
+              <span class="duel-fighter-svg">${window.renderDuelCharSvg(myChar.id, 66, myOutfit)}</span>
+              <span class="duel-fighter-name">${this.escapeHtml(this.storage.data.profile.name)} (${myChar.name})</span>
+              <span class="duel-fighter-score" id="duelMyScore">0</span>
+            </div>
+            <div class="duel-vs-center">
+              <span class="duel-vs-pill">VS · Room ${sess.duelCode}</span>
+              <div class="duel-tug-bar"><div class="duel-tug-fill" id="duelTugFill" style="width: 100%; transform: scaleX(0.5);"></div></div>
+              <span style="font-size: 0.76rem; color: var(--text-muted); display: block; margin-top: 0.3rem;">Jawab benar untuk menggeser bar!</span>
+            </div>
+            <div class="duel-fighter">
+              <span class="duel-fighter-svg rival">${window.renderDuelCharSvg(sess.rivalCharId, 66, 'none')}</span>
+              <span class="duel-fighter-name">Lawan (${sess.rivalCharName})</span>
+              <span class="duel-fighter-score" id="duelRivalScore">0</span>
+            </div>
+          </div>`;
+      }
+    } else {
+      formulaBox.innerHTML = sess.formula.map(f => `<li>${f}</li>`).join('');
+    }
     this.renderCurrentQuestion();
     modal.style.display = 'flex';
   }
@@ -1125,6 +1182,20 @@ class AlphaApp {
   selectMcqOption(idx) {
     this.activeSession.userAnswers[this.activeSession.currentIndex] = idx;
     this.audio.playClick();
+    if (this.activeSession.mode === 'duel') {
+      const myCorrect = this.activeSession.questions.reduce((acc, q, i) => acc + (this.activeSession.userAnswers[i] === q.answer ? 20 : 0), 0);
+      const answeredCount = this.activeSession.userAnswers.filter(x => x !== null).length;
+      const rivalPts = Math.min(80, Math.round(answeredCount * 14));
+      const myEl = document.getElementById('duelMyScore');
+      const rvEl = document.getElementById('duelRivalScore');
+      const barEl = document.getElementById('duelTugFill');
+      if (myEl) myEl.textContent = String(myCorrect);
+      if (rvEl) rvEl.textContent = String(rivalPts);
+      if (barEl) {
+        const total = myCorrect + rivalPts;
+        barEl.style.transform = `scaleX(${total > 0 ? myCorrect / total : 0.5})`;
+      }
+    }
     this.renderCurrentQuestion();
   }
 
@@ -1209,8 +1280,25 @@ class AlphaApp {
       });
     }
 
+    const myOutfit = this.storage.data.profile.owlOutfit || 'none';
+    const duelBannerHtml = sess.mode === 'duel' ? `
+      <div class="duel-vs-banner" style="justify-content:center; gap: 1.75rem;">
+        <div class="duel-fighter">
+          ${window.renderDuelCharSvg(sess.myCharId, 76, myOutfit)}
+          <span class="duel-fighter-name">${this.escapeHtml(this.storage.data.profile.name)}</span>
+          <span class="duel-fighter-score">${score}</span>
+        </div>
+        <div class="duel-vs-pill">Room ${sess.duelCode}</div>
+        <div class="duel-fighter">
+          ${window.renderDuelCharSvg(sess.rivalCharId, 76, 'none')}
+          <span class="duel-fighter-name">${sess.rivalCharName}</span>
+          <span class="duel-fighter-score">Adu skor!</span>
+        </div>
+      </div>` : '';
+
     document.getElementById('modalSessionBody').innerHTML = `
       <div class="result-screen">
+        ${duelBannerHtml}
         <div class="result-score-gauge ${isPassed ? 'passed' : 'failed'}">
           <span class="gauge-val">${score}</span>
           <span class="gauge-label">Skor / 100</span>

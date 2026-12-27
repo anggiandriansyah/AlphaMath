@@ -315,8 +315,12 @@ class AlphaApp {
     document.querySelectorAll('[data-game-tab]').forEach(b => b.classList.toggle('active', b.dataset.gameTab === sub));
     document.getElementById('game-panel-play').style.display = sub === 'play' ? 'block' : 'none';
     document.getElementById('game-panel-leaderboard').style.display = sub === 'leaderboard' ? 'block' : 'none';
-    if (sub === 'leaderboard') this.renderLeaderboardTable('daily');
-    else this.renderGameCenter();
+    if (sub === 'leaderboard') {
+      if (!navigator.onLine) {
+        this.showToast('Leaderboard memerlukan koneksi internet.', 'error');
+      }
+      this.renderLeaderboardTable('daily');
+    } else this.renderGameCenter();
   }
 
   openProfileSubtab(sub) {
@@ -1047,7 +1051,21 @@ class AlphaApp {
     await this.copyDuelCode();
   }
 
+  requireOnlineAuth(featureName) {
+    if (!navigator.onLine) {
+      this.showToast(`${featureName} memerlukan koneksi internet.`, 'error');
+      return false;
+    }
+    if (!this.cloud || !this.cloud.user) {
+      this.showToast(`Masuk atau buat akun untuk membuka ${featureName}.`, 'error');
+      this.openOnboardingModal('login');
+      return false;
+    }
+    return true;
+  }
+
   createDuelRoom() {
+    if (!this.requireOnlineAuth('Duel Room 1v1')) return;
     const code = String(Math.floor(100000 + Math.random() * 900000));
     const input = document.getElementById('duelCodeInput');
     if (input) input.value = code;
@@ -1072,6 +1090,7 @@ class AlphaApp {
   }
 
   startDuelRoom(vsCom = false) {
+    if (!vsCom && !this.requireOnlineAuth('Duel Room 1v1')) return;
     const input = document.getElementById('duelCodeInput');
     const duelMode = this.selectedDuelMode || 'adu-cepat';
     const difficulty = this.selectedDuelDiff || 'easy';
@@ -1194,6 +1213,7 @@ class AlphaApp {
     const state = this.storage.getLevelState(level.id);
     if (!state.unlocked) { this.showToast('Level ini masih terkunci. Selesaikan ujian level sebelumnya.', 'error'); return; }
     if (mode === 'exam') {
+      if (!this.requireOnlineAuth('Ujian Level')) return;
       if (state.practiceScore < level.requiredPracticeScore) { this.showToast(`Capai nilai latihan minimal ${level.requiredPracticeScore} dulu.`, 'error'); return; }
       if (state.examCompleted) { this.showToast('Ujian level ini sudah selesai (1 kali).', 'error'); return; }
     }
@@ -1231,6 +1251,7 @@ class AlphaApp {
   }
 
   startDailyQuizSession() {
+    if (!this.requireOnlineAuth('Kuis Harian')) return;
     const questions = [
       { type: "mcq", question: "Berapakah hasil dari 125 + 375 ÷ 25?", options: ["20", "140", "150", "200"], answer: 1, explanation: "375 ÷ 25 = 15; 125 + 15 = 140" },
       { type: "essay", question: "Hitunglah nilai x jika 3x - 12 = 24:", answer: "12", acceptedAnswers: ["12", "x=12"], explanation: "3x = 36 → x = 12" },

@@ -520,8 +520,12 @@
 
             <div class="privacy-box">
               <h3 style="font-size: 1rem;">Privasi, Data & Mode Offline</h3>
-              <p>AlphaMath bisa dijalankan <strong>online maupun offline (PWA)</strong>. Seluruh 200 level, Formula Book, mini game, musik, dan progres tersimpan lokal di browser (<code>localStorage</code> & cache offline).</p>
+              <p>AlphaMath bisa dijalankan <strong>online maupun offline (PWA)</strong>. Progres tamu tersimpan di <code>localStorage</code>, sedangkan akun login tersinkron otomatis ke Supabase.</p>
               <p id="pwaStatusText">Status koneksi: memeriksa...</p>
+              <ul style="padding-left: 1.2rem; font-size: 0.84rem; display: flex; flex-direction: column; gap: 0.25rem;">
+                <li><strong>Tanpa login &amp; bisa offline:</strong> 200 Level materi, Latihan, Formula Book, AI Tutor lokal, Mini Games solo, Duel vs COM, Study Planner, catatan, dan bookmark.</li>
+                <li><strong>Perlu login &amp; internet:</strong> Ujian Level (1x), Kuis Harian, Duel Room 1v1 bersama teman, Leaderboard online, dan sinkronisasi akun lintas perangkat.</li>
+              </ul>
               <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.25rem;">
                 <button type="button" id="btnInstallPwa" class="btn-primary" style="display: none;" onclick="window.alphaApp.installPwa()">Pasang ke perangkat</button>
                 <button type="button" class="btn-secondary" onclick="window.alphaApp.downloadBackupJson()">Ekspor JSON</button>

@@ -1,7 +1,7 @@
 /**
  * AlphaMath Service Worker (Offline-First App Shell)
  */
-const CACHE_NAME = 'alphamath-pwa-v9';
+const CACHE_NAME = 'alphamath-pwa-v10';
 const APP_SHELL = [
   '/',
   '/index.html',
@@ -9,6 +9,7 @@ const APP_SHELL = [
   '/css/styles.css',
   '/js/vendor/supabase.min.js',
   '/data/curriculum.js',
+  '/data/duel-bank.js',
   '/js/supabase-config.js',
   '/js/cloud.js',
   '/js/audio.js',

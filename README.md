@@ -2,7 +2,7 @@
 
 Aplikasi belajar matematika online & offline (PWA) dari jenjang **SD hingga Kuliah + Olimpiade & Logika (200 level)** dengan identitas visual **Alpha Owl (Matcha & Peach)**.
 
-- **Live App**: https://alphamath-vert.vercel.app/
+- **Live App**: https://alphamath-edu.vercel.app/
 - **Repository**: https://github.com/anggiandriansyah/AlphaMath
 - **Tagline**: *Learn Math, Unlock Your Future!*
 

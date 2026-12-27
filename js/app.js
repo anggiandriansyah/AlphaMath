@@ -1053,36 +1053,120 @@ class AlphaApp {
     this.openDuelCodeModal(code);
   }
 
-  startDuelRoom() {
+  startDuelRoom(vsCom = false) {
     const input = document.getElementById('duelCodeInput');
+    const duelMode = document.getElementById('duelModeSelect')?.value || 'cerdas-cermat';
+    const difficulty = document.getElementById('duelDifficultySelect')?.value || 'easy';
     let code = (input?.value || '').replace(/\D/g, '').slice(0, 6);
-    if (code.length < 6) {
+    if (vsCom || code.length < 6) {
       code = String(Math.floor(100000 + Math.random() * 900000));
-      if (input) input.value = code;
+      if (!vsCom && input) input.value = code;
     }
-    const { questions } = window.generateDuelQuestions(code);
+
+    const qCount = duelMode === 'adu-cepat' ? 10 : 8;
+    const questions = window.pickDuelBankQuestions
+      ? window.pickDuelBankQuestions(difficulty, qCount, vsCom ? '' : `${code}-${difficulty}`)
+      : window.generateDuelQuestions(code).questions;
+
     const myCharId = this.storage.data.profile.duelChar || 'owl';
     const rivals = window.ALPHAMATH_DUEL_CHARS.filter(c => c.id !== myCharId);
     const rivalChar = rivals[Number(code) % rivals.length] || rivals[0];
 
+    const comSpeedMap = { easy: [6500, 9000, 0.55], medium: [4800, 7200, 0.68], hard: [3600, 5600, 0.80], expert: [2800, 4400, 0.88] };
+    const [comMin, comMax, comAcc] = comSpeedMap[difficulty] || comSpeedMap.easy;
+
     this.activeSession = {
       levelId: 0,
-      levelTitle: `Duel Room ${code}`,
-      tier: 'Duel 1v1',
-      grade: 'Kode sama = soal sama',
+      levelTitle: `${duelMode === 'cerdas-cermat' ? 'Cerdas Cermat' : 'Adu Cepat'} · ${difficulty.toUpperCase()}`,
+      tier: vsCom ? 'vs COM' : `Room ${code}`,
+      grade: difficulty,
       mode: 'duel',
+      duelMode,
+      difficulty,
+      vsCom,
       duelCode: code,
       myCharId,
       rivalCharId: rivalChar.id,
-      rivalCharName: rivalChar.name,
+      rivalCharName: vsCom ? `COM ${rivalChar.name}` : rivalChar.name,
+      myScore: 0,
+      rivalScore: 0,
+      comMin,
+      comMax,
+      comAcc,
       questions,
       currentIndex: 0,
       userAnswers: new Array(questions.length).fill(null),
       startTime: Date.now(),
-      durationSeconds: 180,
-      formula: [`Kode Room: ${code}`, 'Jawab cepat & tepat untuk unggul dari lawanmu.']
+      durationSeconds: duelMode === 'adu-cepat' ? 120 : 100,
+      formula: []
     };
     this.openSessionModal();
+  }
+
+  scheduleComTurn() {
+    this.clearComTurn();
+    const sess = this.activeSession;
+    if (!sess || sess.mode !== 'duel' || sess.duelMode !== 'cerdas-cermat') return;
+    const delay = Math.floor(sess.comMin + Math.random() * (sess.comMax - sess.comMin));
+    this.comTimer = setTimeout(() => {
+      if (!this.activeSession || this.activeSession.mode !== 'duel') return;
+      const isComCorrect = Math.random() < sess.comAcc;
+      if (isComCorrect) sess.rivalScore += 20;
+      this.updateDuelBannerNeutral(sess.myScore, sess.rivalScore, 'neutral');
+      // Auto-skip to next question because rival buzzed first!
+      this.advanceDuelQuestion(false);
+    }, delay);
+  }
+
+  clearComTurn() {
+    if (this.comTimer) {
+      clearTimeout(this.comTimer);
+      this.comTimer = null;
+    }
+  }
+
+  updateDuelBannerNeutral(myPts, rivalPts, state = 'neutral') {
+    const myEl = document.getElementById('duelMyScore');
+    const rvEl = document.getElementById('duelRivalScore');
+    const barEl = document.getElementById('duelTugFill');
+    const sMe = document.getElementById('duelSvgMe');
+    const sRv = document.getElementById('duelSvgRival');
+    const fMe = document.getElementById('duelFighterMe');
+    const fRv = document.getElementById('duelFighterRival');
+    const cap = document.getElementById('duelStatusCaption');
+
+    if (myEl) myEl.textContent = String(myPts);
+    if (rvEl) rvEl.textContent = String(rivalPts);
+    if (barEl) {
+      const total = myPts + rivalPts;
+      barEl.style.transform = `scaleX(${total > 0 ? myPts / total : 0.5})`;
+    }
+    if (sMe && sRv && fMe && fRv) {
+      fMe.classList.remove('show-panic');
+      fRv.classList.remove('show-panic');
+      sMe.classList.remove('anim-panic', 'anim-jump', 'anim-shake');
+      sRv.classList.remove('anim-panic', 'anim-jump', 'anim-shake');
+      if (state === 'neutral') {
+        void sMe.offsetWidth;
+        sMe.classList.add('anim-jump');
+        sRv.classList.add('anim-jump');
+        if (cap) cap.textContent = 'Soal terkunci! Lanjut berikutnya...';
+      }
+    }
+  }
+
+  advanceDuelQuestion() {
+    this.clearComTurn();
+    const sess = this.activeSession;
+    if (!sess) return;
+    if (sess.currentIndex >= sess.questions.length - 1) {
+      this.submitSession();
+      return;
+    }
+    sess.currentIndex += 1;
+    this.lastAnswerTimestamp = Date.now();
+    this.renderCurrentQuestion();
+    this.scheduleComTurn();
   }
 
   // --- PRACTICE / EXAM / DAILY QUIZ SESSION ---
@@ -1205,6 +1289,12 @@ class AlphaApp {
     } else {
       formulaBox.innerHTML = sess.formula.map(f => `<li>${f}</li>`).join('');
     }
+    if (sess.mode === 'duel') {
+      document.getElementById('modalSessionFooter').style.display = 'none';
+      this.scheduleComTurn();
+    } else {
+      document.getElementById('modalSessionFooter').style.display = 'flex';
+    }
     this.renderCurrentQuestion();
     modal.style.display = 'flex';
   }
@@ -1253,6 +1343,7 @@ class AlphaApp {
       clearInterval(this.timerInterval);
       this.timerInterval = null;
     }
+    this.clearComTurn();
     if (this.audio && this.audio.stopDuelMusic) {
       this.audio.stopDuelMusic();
     }
@@ -1299,51 +1390,26 @@ class AlphaApp {
   }
 
   selectMcqOption(idx) {
-    this.activeSession.userAnswers[this.activeSession.currentIndex] = idx;
+    const sess = this.activeSession;
+    if (!sess) return;
+    sess.userAnswers[sess.currentIndex] = idx;
     this.lastAnswerTimestamp = Date.now();
-    if (this.activeSession.mode === 'duel') {
-      const q = this.activeSession.questions[this.activeSession.currentIndex];
-      const isRight = idx === q.answer;
-      if (isRight) this.audio.playCorrect();
-      else this.audio.playIncorrect();
-
-      const myCorrect = this.activeSession.questions.reduce((acc, item, i) => acc + (this.activeSession.userAnswers[i] === item.answer ? 20 : 0), 0);
-      const answeredCount = this.activeSession.userAnswers.filter(x => x !== null).length;
-      const rivalPts = Math.min(80, Math.round(answeredCount * 14));
-      const myEl = document.getElementById('duelMyScore');
-      const rvEl = document.getElementById('duelRivalScore');
-      const barEl = document.getElementById('duelTugFill');
-      const sMe = document.getElementById('duelSvgMe');
-      const sRv = document.getElementById('duelSvgRival');
-      const fMe = document.getElementById('duelFighterMe');
-      const fRv = document.getElementById('duelFighterRival');
-      const cap = document.getElementById('duelStatusCaption');
-
-      if (myEl) myEl.textContent = String(myCorrect);
-      if (rvEl) rvEl.textContent = String(rivalPts);
-      if (barEl) {
-        const total = myCorrect + rivalPts;
-        barEl.style.transform = `scaleX(${total > 0 ? myCorrect / total : 0.5})`;
+    if (sess.mode === 'duel') {
+      this.clearComTurn();
+      const q = sess.questions[sess.currentIndex];
+      if (idx === q.answer) sess.myScore += 20;
+      // In Adu Cepat mode, COM simulates answering silently each round too
+      if (sess.duelMode === 'adu-cepat' && Math.random() < sess.comAcc) {
+        sess.rivalScore += 20;
       }
-      if (sMe && sRv && fMe && fRv) {
-        fMe.classList.remove('show-panic');
-        fRv.classList.remove('show-panic');
-        sMe.classList.remove('anim-panic', 'anim-jump', 'anim-shake');
-        sRv.classList.remove('anim-panic', 'anim-jump', 'anim-shake');
-        void sMe.offsetWidth;
-        if (isRight) {
-          sMe.classList.add('anim-jump');
-          sRv.classList.add('anim-shake');
-          if (cap) cap.textContent = 'Mantap! Karaktermu melompat senang!';
-        } else {
-          sMe.classList.add('anim-shake');
-          sRv.classList.add('anim-jump');
-          if (cap) cap.textContent = 'Ups, kurang tepat! Lawan memimpin.';
-        }
-      }
-    } else {
+      // Neutral hop animation (NO spoiler of right/wrong during duel!)
       this.audio.playClick();
+      this.updateDuelBannerNeutral(sess.myScore, sess.rivalScore, 'neutral');
+      // Immediately move to next question without Prev/Next buttons
+      setTimeout(() => this.advanceDuelQuestion(), 260);
+      return;
     }
+    this.audio.playClick();
     this.renderCurrentQuestion();
   }
 
@@ -1382,7 +1448,7 @@ class AlphaApp {
       }
     });
 
-    const score = Math.round((correctCount / sess.questions.length) * 100);
+    const score = sess.mode === 'duel' ? sess.myScore : Math.round((correctCount / sess.questions.length) * 100);
     const durationSeconds = Math.round((Date.now() - sess.startTime) / 1000);
     const expEarned = sess.mode === 'practice' ? Math.round(25 + (score / 100) * 35) : Math.round(60 + (score / 100) * 90);
 
@@ -1431,7 +1497,7 @@ class AlphaApp {
     }
 
     const myOutfit = this.storage.data.profile.owlOutfit || 'none';
-    const rivalFinal = 60;
+    const rivalFinal = sess.mode === 'duel' ? sess.rivalScore : 60;
     const isWin = score > rivalFinal;
     const isDraw = score === rivalFinal;
     const confettiDots = isWin

@@ -221,7 +221,7 @@ class AlphaCertificate {
     ctx.fillText("AlphaMath", w - 74, h - 76);
     ctx.fillStyle = "#4A5C4E";
     ctx.font = "600 13px 'Nunito Sans', 'Segoe UI', sans-serif";
-    ctx.fillText("alphamath-vert.vercel.app", w - 74, h - 56);
+    ctx.fillText("alphamath-edu.vercel.app", w - 74, h - 56);
 
     return this.canvas.toDataURL('image/png');
   }

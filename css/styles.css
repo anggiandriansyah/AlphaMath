@@ -2556,3 +2556,50 @@ html[data-font-size="large"] body {
   0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
   100% { transform: translateY(110px) rotate(220deg); opacity: 0.15; }
 }
+
+/* --- ICON-ONLY ACTION BUTTONS (Copy, Share, Play, Download) --- */
+.icon-action-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 0.35rem;
+}
+
+.btn-icon-action {
+  width: 54px;
+  height: 54px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-medium);
+  background-color: var(--bg-surface-elevated);
+  color: var(--text-brand);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+}
+
+.btn-icon-action:hover {
+  background-color: var(--surface-blue);
+  border-color: var(--ink-blue);
+  color: var(--ink-blue);
+  transform: translateY(-1px);
+}
+
+.btn-icon-action.primary {
+  background-color: var(--surface-primary);
+  border-color: var(--ink-mint);
+  color: var(--surface-primary-ink);
+}
+
+.btn-icon-action.primary:hover {
+  background-color: var(--surface-primary-hover);
+  color: var(--surface-primary-ink);
+}
+
+.btn-icon-action.copied {
+  background-color: var(--surface-mint);
+  border-color: var(--ink-mint);
+  color: var(--ink-mint);
+}

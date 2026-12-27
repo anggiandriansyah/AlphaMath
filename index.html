@@ -665,13 +665,20 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
         <div class="modal-body" style="padding: 1.5rem; text-align: center;">
-          <h2 id="duelCodeTitle" style="font-size: 1.3rem;">Kode Room Duel Siap</h2>
-          <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.25rem;">Bagikan kode ini ke teman agar dapat 5 soal yang sama persis.</p>
+          <h2 id="duelCodeTitle" style="font-size: 1.3rem;">Kode Room Duel</h2>
+          <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.2rem;">Kirim kode ini ke teman untuk 5 soal yang sama.</p>
           <div id="duelCodeModalValue" class="duel-code-display">000000</div>
-          <div style="display: flex; gap: 0.55rem; justify-content: center; flex-wrap: wrap;">
-            <button type="button" class="btn-secondary" id="btnCopyDuelCode" onclick="window.alphaApp.copyDuelCode()">Salin broadcast</button>
-            <button type="button" class="btn-secondary" onclick="window.alphaApp.shareDuelBroadcast()">Share sosmed</button>
-            <button type="button" class="btn-primary" onclick="window.alphaApp.closeDuelCodeModal(); window.alphaApp.startDuelRoom()">Mulai duel</button>
+          <div class="icon-action-row">
+            <button type="button" class="btn-icon-action" id="btnCopyDuelCode" onclick="window.alphaApp.copyDuelCode()" aria-label="Salin pesan duel" title="Salin">
+              <svg id="iconCopyDefault" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <svg id="iconCopyDone" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </button>
+            <button type="button" class="btn-icon-action" onclick="window.alphaApp.shareDuelBroadcast()" aria-label="Bagikan" title="Bagikan">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+            </button>
+            <button type="button" class="btn-icon-action primary" onclick="window.alphaApp.closeDuelCodeModal(); window.alphaApp.startDuelRoom()" aria-label="Mulai duel" title="Mulai">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+            </button>
           </div>
         </div>
       </div>

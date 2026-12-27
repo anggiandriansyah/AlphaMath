@@ -976,8 +976,12 @@ class AlphaApp {
     const modal = document.getElementById('duelCodeModal');
     const val = document.getElementById('duelCodeModalValue');
     const copyBtn = document.getElementById('btnCopyDuelCode');
+    const iDef = document.getElementById('iconCopyDefault');
+    const iDone = document.getElementById('iconCopyDone');
     if (val) val.textContent = code;
-    if (copyBtn) copyBtn.textContent = 'Salin kode';
+    if (copyBtn) copyBtn.classList.remove('copied');
+    if (iDef) iDef.style.display = 'block';
+    if (iDone) iDone.style.display = 'none';
     if (modal) modal.style.display = 'flex';
   }
 
@@ -1011,8 +1015,12 @@ class AlphaApp {
     try {
       await navigator.clipboard.writeText(msg);
       const copyBtn = document.getElementById('btnCopyDuelCode');
-      if (copyBtn) copyBtn.textContent = 'Tersalin!';
-      this.showToast('Pesan broadcast duel tersalin. Siap tempel ke chat!');
+      const iDef = document.getElementById('iconCopyDefault');
+      const iDone = document.getElementById('iconCopyDone');
+      if (copyBtn) copyBtn.classList.add('copied');
+      if (iDef) iDef.style.display = 'none';
+      if (iDone) iDone.style.display = 'block';
+      this.showToast('Pesan duel tersalin.');
     } catch (_) {
       this.showToast(`Kode room: ${code}`);
     }
@@ -1481,18 +1489,26 @@ class AlphaApp {
           <div class="cert-preview-wrap">
             <h4 style="margin-bottom: 0.7rem;">Kartu hasil duel</h4>
             <img src="${duelImgUrl}" alt="Kartu hasil duel AlphaMath" class="cert-preview-img" />
-            <div class="cert-share-actions">
-              <button type="button" class="btn-primary" onclick="window.alphaApp.downloadDuelImg('${duelImgUrl}', '${sess.duelCode}')">Simpan gambar</button>
-              <button type="button" class="btn-secondary" onclick="window.alphaApp.shareDuelImg('${duelImgUrl}', '${sess.duelCode}', ${score}, '${sess.rivalCharName}', ${rivalFinal})">Share sosmed</button>
+            <div class="icon-action-row">
+              <button type="button" class="btn-icon-action primary" onclick="window.alphaApp.downloadDuelImg('${duelImgUrl}', '${sess.duelCode}')" aria-label="Simpan gambar" title="Simpan gambar">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              </button>
+              <button type="button" class="btn-icon-action" onclick="window.alphaApp.shareDuelImg('${duelImgUrl}', '${sess.duelCode}', ${score}, '${sess.rivalCharName}', ${rivalFinal})" aria-label="Bagikan gambar" title="Bagikan">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+              </button>
             </div>
           </div>` : ''}
         ${certDataUrl ? `
           <div class="cert-preview-wrap">
             <h4 style="margin-bottom: 0.7rem;">Gambar hasil ujian</h4>
             <img src="${certDataUrl}" alt="Gambar hasil ujian AlphaMath" class="cert-preview-img" />
-            <div class="cert-share-actions">
-              <button type="button" class="btn-primary" onclick="window.alphaApp.downloadExamCert('${certDataUrl}', ${sess.levelId})">Unduh PNG</button>
-              <button type="button" class="btn-secondary" onclick="window.alphaApp.shareExamCert('${certDataUrl}', ${sess.levelId}, ${score})">Bagikan gambar</button>
+            <div class="icon-action-row">
+              <button type="button" class="btn-icon-action primary" onclick="window.alphaApp.downloadExamCert('${certDataUrl}', ${sess.levelId})" aria-label="Unduh PNG" title="Unduh PNG">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              </button>
+              <button type="button" class="btn-icon-action" onclick="window.alphaApp.shareExamCert('${certDataUrl}', ${sess.levelId}, ${score})" aria-label="Bagikan gambar" title="Bagikan">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+              </button>
             </div>
           </div>` : ''}
         <div style="margin-top: 1.25rem; text-align: left;">

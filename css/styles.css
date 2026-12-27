@@ -2603,3 +2603,49 @@ html[data-font-size="large"] body {
   border-color: var(--ink-mint);
   color: var(--ink-mint);
 }
+
+/* --- DUEL SEGMENTED PICKERS (Replaces native OS select popups) --- */
+.duel-controls-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: 100%;
+}
+
+.duel-picker-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.duel-seg-btn {
+  background-color: #FFFFFF;
+  color: #2B3A2E;
+  border: 2px solid rgba(36, 29, 8, 0.2);
+  border-radius: var(--radius-sm);
+  padding: 0.42rem 0.85rem;
+  min-height: 40px;
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.duel-seg-btn:hover {
+  border-color: #241D08;
+}
+
+.duel-seg-btn.active {
+  background-color: #241D08;
+  border-color: #241D08;
+  color: #F4D35E;
+}
+
+.duel-seg-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #5C4308;
+  min-width: 72px;
+}

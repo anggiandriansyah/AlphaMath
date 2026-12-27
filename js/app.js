@@ -17,6 +17,8 @@ class AlphaApp {
 
     this.currentTab = 'home';
     this.currentLbPeriod = 'daily';
+    this.selectedDuelMode = 'adu-cepat';
+    this.selectedDuelDiff = 'easy';
     this.selectedTier = 'ALL';
     this.selectedFormulaTier = 'ALL';
     this.searchQuery = '';
@@ -1053,10 +1055,26 @@ class AlphaApp {
     this.openDuelCodeModal(code);
   }
 
+  setDuelMode(mode) {
+    this.selectedDuelMode = mode;
+    document.querySelectorAll('[data-duel-mode]').forEach(b => {
+      b.classList.toggle('active', b.dataset.duelMode === mode);
+    });
+    this.audio.playClick();
+  }
+
+  setDuelDifficulty(diff) {
+    this.selectedDuelDiff = diff;
+    document.querySelectorAll('[data-duel-diff]').forEach(b => {
+      b.classList.toggle('active', b.dataset.duelDiff === diff);
+    });
+    this.audio.playClick();
+  }
+
   startDuelRoom(vsCom = false) {
     const input = document.getElementById('duelCodeInput');
-    const duelMode = document.getElementById('duelModeSelect')?.value || 'adu-cepat';
-    const difficulty = document.getElementById('duelDifficultySelect')?.value || 'easy';
+    const duelMode = this.selectedDuelMode || 'adu-cepat';
+    const difficulty = this.selectedDuelDiff || 'easy';
     let code = (input?.value || '').replace(/\D/g, '').slice(0, 6);
     if (vsCom || code.length < 6) {
       code = String(Math.floor(100000 + Math.random() * 900000));

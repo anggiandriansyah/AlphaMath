@@ -296,6 +296,7 @@ class AlphaApp {
     else if (tabName === 'tutor') {
       const sel = document.getElementById('tutorTierSelect');
       if (sel) sel.value = this.storage.data.preferences.tier || 'SD';
+      this.updateTutorQuotaUI();
     } else if (tabName === 'game') this.renderGameCenter();
     else if (tabName === 'profile') {
       this.renderProfileView();
@@ -804,6 +805,31 @@ class AlphaApp {
     this.sendTutorQuestion(q);
   }
 
+  getTutorQuota() {
+    const LIMIT = 20;
+    const today = new Date().toISOString().split('T')[0];
+    let q = { dateKey: today, used: 0 };
+    try {
+      const raw = JSON.parse(localStorage.getItem('ALPHAMATH_AI_QUOTA') || 'null');
+      if (raw && raw.dateKey === today) q = raw;
+    } catch (_) {}
+    return { ...q, limit: LIMIT, remaining: Math.max(0, LIMIT - q.used) };
+  }
+
+  consumeTutorQuota() {
+    const q = this.getTutorQuota();
+    const updated = { dateKey: q.dateKey, used: Math.min(q.limit, q.used + 1) };
+    localStorage.setItem('ALPHAMATH_AI_QUOTA', JSON.stringify(updated));
+    this.updateTutorQuotaUI();
+  }
+
+  updateTutorQuotaUI() {
+    const el = document.getElementById('tutorQuotaBadge');
+    if (!el) return;
+    const q = this.getTutorQuota();
+    el.textContent = `AI hari ini: ${q.remaining}/${q.limit}`;
+  }
+
   async sendTutorQuestion(text) {
     const box = document.getElementById('tutorMessages');
     const tier = document.getElementById('tutorTierSelect').value;
@@ -814,8 +840,9 @@ class AlphaApp {
     box.scrollTop = box.scrollHeight;
     this.audio.playClick();
 
-    // Try Gemini cloud tutor via /api/tutor when online
-    if (navigator.onLine) {
+    // Try Gemini cloud tutor via /api/tutor when online & daily quota remains
+    const quota = this.getTutorQuota();
+    if (navigator.onLine && quota.remaining > 0) {
       try {
         const resp = await fetch('/api/tutor', {
           method: 'POST',
@@ -825,6 +852,7 @@ class AlphaApp {
         if (resp.ok) {
           const data = await resp.json();
           if (data.reply) {
+            this.consumeTutorQuota();
             const el = document.getElementById(loadingId);
             if (el) {
               el.innerHTML = `<strong>Alpha Owl (${tier})</strong><p style="margin-top:0.35rem;white-space:pre-line;">${this.escapeHtml(data.reply)}</p>`;
@@ -840,11 +868,14 @@ class AlphaApp {
     const res = this.tutor.solve(text, tier);
     const el = document.getElementById(loadingId);
     if (el) {
+      const limitNote = quota.remaining === 0
+        ? `<div class="tutor-honest-note">Kuota AI cloud hari ini (20/20) sudah terpakai. Reset pukul 00:00 — mode lokal tetap aktif gratis!</div>`
+        : '';
       el.innerHTML = `
         <strong>${res.title}</strong>
         <ul>${res.steps.map(s => `<li>${this.escapeHtml(s)}</li>`).join('')}</ul>
         ${res.answer ? `<p style="margin-top: 0.45rem; font-weight: 800;">${this.escapeHtml(res.answer)}</p>` : ''}
-        ${res.honestNote ? `<div class="tutor-honest-note">${res.honestNote}</div>` : ''}
+        ${limitNote || (res.honestNote ? `<div class="tutor-honest-note">${res.honestNote}</div>` : '')}
       `;
     }
     box.scrollTop = box.scrollHeight;

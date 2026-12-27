@@ -1055,7 +1055,7 @@ class AlphaApp {
 
   startDuelRoom(vsCom = false) {
     const input = document.getElementById('duelCodeInput');
-    const duelMode = document.getElementById('duelModeSelect')?.value || 'cerdas-cermat';
+    const duelMode = document.getElementById('duelModeSelect')?.value || 'adu-cepat';
     const difficulty = document.getElementById('duelDifficultySelect')?.value || 'easy';
     let code = (input?.value || '').replace(/\D/g, '').slice(0, 6);
     if (vsCom || code.length < 6) {
@@ -1063,7 +1063,7 @@ class AlphaApp {
       if (!vsCom && input) input.value = code;
     }
 
-    const qCount = duelMode === 'adu-cepat' ? 10 : 8;
+    const qCount = duelMode === 'cerdas-cermat' ? 10 : 8;
     const questions = window.pickDuelBankQuestions
       ? window.pickDuelBankQuestions(difficulty, qCount, vsCom ? '' : `${code}-${difficulty}`)
       : window.generateDuelQuestions(code).questions;
@@ -1097,7 +1097,7 @@ class AlphaApp {
       currentIndex: 0,
       userAnswers: new Array(questions.length).fill(null),
       startTime: Date.now(),
-      durationSeconds: duelMode === 'adu-cepat' ? 120 : 100,
+      durationSeconds: duelMode === 'cerdas-cermat' ? 120 : 100,
       formula: []
     };
     this.openSessionModal();
@@ -1106,7 +1106,7 @@ class AlphaApp {
   scheduleComTurn() {
     this.clearComTurn();
     const sess = this.activeSession;
-    if (!sess || sess.mode !== 'duel' || sess.duelMode !== 'cerdas-cermat') return;
+    if (!sess || sess.mode !== 'duel' || sess.duelMode !== 'adu-cepat') return;
     const delay = Math.floor(sess.comMin + Math.random() * (sess.comMax - sess.comMin));
     this.comTimer = setTimeout(() => {
       if (!this.activeSession || this.activeSession.mode !== 'duel') return;
@@ -1401,20 +1401,19 @@ class AlphaApp {
       this.clearComTurn();
       const q = sess.questions[sess.currentIndex];
       const isRight = idx === q.answer;
-      if (sess.duelMode === 'adu-cepat') {
-        // Speed-based scoring: faster correct answer = higher points (8 to 20 pts per question)
+      if (sess.duelMode === 'cerdas-cermat') {
+        // Cerdas Cermat (10 Soal · Bonus Waktu): faster correct answer = higher points (8 to 20 pts per question)
         if (isRight) {
           const speedPts = Math.max(8, Math.round(20 - Math.max(0, elapsedSec - 1) * 1.2));
           sess.myScore += speedPts;
         }
-        // Rival answers independently with speed-based score too
         if (Math.random() < sess.comAcc) {
           const rivalSec = (sess.comMin + Math.random() * (sess.comMax - sess.comMin)) / 1000;
           const rivalPts = Math.max(8, Math.round(20 - Math.max(0, rivalSec - 1) * 1.2));
           sess.rivalScore += rivalPts;
         }
       } else {
-        // Cerdas Cermat (Rebutan): fixed 20 pts when you buzz in correctly
+        // Adu Cepat (Rebutan & Auto-Skip): fixed 20 pts when you buzz in correctly
         if (isRight) sess.myScore += 20;
       }
       // Neutral hop animation (NO spoiler of right/wrong during duel!)

@@ -189,8 +189,57 @@ class AlphaApp {
       if (e.key === 'Escape') {
         if (this.activeSession) this.closeSessionModal();
         this.closeDetailModal();
+        this.closeOnboardingModal();
       }
     });
+
+    // Click backdrop closes onboarding modal
+    const obModal = document.getElementById('onboardingModal');
+    if (obModal) {
+      obModal.addEventListener('click', (e) => {
+        if (e.target === obModal) this.closeOnboardingModal();
+      });
+    }
+
+    // PWA Service Worker & install prompt
+    this.setupPwa();
+  }
+
+  setupPwa() {
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch((err) => {
+        console.warn('Service worker registration skipped:', err);
+      });
+    }
+
+    const updateStatus = () => {
+      const el = document.getElementById('pwaStatusText');
+      if (el) {
+        el.textContent = navigator.onLine
+          ? 'Status koneksi: Online (data lokal tersimpan & siap dipakai offline).'
+          : 'Status koneksi: Offline (semua 160 level, game & tutor lokal tetap aktif).';
+      }
+    };
+    window.addEventListener('online', updateStatus);
+    window.addEventListener('offline', updateStatus);
+    updateStatus();
+
+    this.deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      this.deferredInstallPrompt = e;
+      const btn = document.getElementById('btnInstallPwa');
+      if (btn) btn.style.display = 'inline-flex';
+    });
+  }
+
+  async installPwa() {
+    if (!this.deferredInstallPrompt) return;
+    this.deferredInstallPrompt.prompt();
+    await this.deferredInstallPrompt.userChoice;
+    this.deferredInstallPrompt = null;
+    const btn = document.getElementById('btnInstallPwa');
+    if (btn) btn.style.display = 'none';
   }
 
   switchTab(tabName) {
@@ -261,6 +310,15 @@ class AlphaApp {
     document.getElementById('onboardTier').value = this.storage.data.preferences.tier || 'SD';
     document.getElementById('onboardTarget').value = String(this.storage.data.dailyTarget.targetExp || 200);
     modal.style.display = 'flex';
+  }
+
+  closeOnboardingModal() {
+    const modal = document.getElementById('onboardingModal');
+    if (!modal || modal.style.display === 'none') return;
+    this.storage.data.onboardingCompleted = true;
+    this.storage.saveData();
+    modal.style.display = 'none';
+    this.audio.playClick();
   }
 
   submitOnboarding(e) {

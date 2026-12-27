@@ -1,0 +1,25 @@
+{
+  "name": "AlphaMath — Learn Math, Unlock Your Future!",
+  "short_name": "AlphaMath",
+  "description": "Aplikasi belajar matematika SD sampai kuliah (160 level), kuis, mini game, rumus, dan tutor lokal. Bisa dipakai online maupun offline.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FEFCF6",
+  "theme_color": "#A8E0C0",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/assets/alphamath-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/alphamath-favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

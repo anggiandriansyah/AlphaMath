@@ -1,7 +1,6 @@
 /**
- * ALPHAMATH MASTER CURRICULUM (160 LEVELS)
- * Dari SD (Level 1-40), SMP (Level 41-80), SMA (Level 81-120), hingga Kuliah (Level 121-160)
- * Dilengkapi dengan rumus terstruktur, latihan bebas timer, dan ujian ber-timer.
+ * ALPHAMATH MASTER CURRICULUM (200 LEVELS)
+ * SD (1-40), SMP (41-80), SMA/SMK (81-120), Kuliah (121-160), Olimpiade & Logika (161-200)
  */
 
 window.ALPHAMATH_CURRICULUM = [
@@ -18882,6 +18881,4526 @@ window.ALPHAMATH_CURRICULUM = [
         ],
         "answer": 0,
         "explanation": "u · v = 0 → (1)(k) + (2)(-2) = 0 → k - 4 = 0 → k = 4"
+      }
+    ]
+  },
+  {
+    "id": 161,
+    "tier": "Olimpiade",
+    "grade": "Tantangan Alpha (SD–Kuliah)",
+    "title": "Pola Barisan Bertingkat & Selisih Kedua",
+    "summary": "Soal pengayaan logika, pola bilangan, dan pemecahan masalah kreatif untuk melatih penalaran matematika di luar rumus hafalan.",
+    "formula": [
+      "Gunakan strategi: cari pola kecil, uji kasus sederhana, lalu umumkan rumusnya.",
+      "Periksa kembali apakah jawaban masuk akal secara satuan dan batas nilai."
+    ],
+    "requiredPracticeScore": 75,
+    "examDurationSeconds": 420,
+    "practiceQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Tantangan #161] Jika pola bilangan bertambah 3 setiap langkah mulai dari 4, berapakah suku ke-5?",
+        "options": [
+          "16",
+          "19",
+          "13",
+          "18"
+        ],
+        "answer": 0,
+        "explanation": "U5 = 4 + (5-1)×3 = 16"
+      },
+      {
+        "type": "essay",
+        "question": "Berapakah sisa pembagian dari 35 dibagi 3?",
+        "answer": "2",
+        "acceptedAnswers": [
+          "2"
+        ],
+        "explanation": "33 habis dibagi 3, sisanya 2."
+      },
+      {
+        "type": "mcq",
+        "question": "Ada 5 orang saling berjabat tangan satu kali. Berapa total jabat tangan?",
+        "options": [
+          "10",
+          "20",
+          "5",
+          "7.5"
+        ],
+        "answer": 0,
+        "explanation": "C(k,2) = k(k-1)/2 = 10"
+      },
+      {
+        "type": "essay",
+        "question": "Jika x + 1/x = 3, berapakah nilai x² + 1/x²? (Petunjuk: kuadratkan kedua ruas)",
+        "answer": "7",
+        "acceptedAnswers": [
+          "7"
+        ],
+        "explanation": "(x + 1/x)² = x² + 2 + 1/x² → x² + 1/x² = 9 - 2 = 7"
+      }
+    ],
+    "examQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Ujian Olimpiade Lv.161] Suku ke-6 dari barisan aritmatika a = 5, b = 4 adalah...",
+        "options": [
+          "25",
+          "29",
+          "21",
+          "20"
+        ],
+        "answer": 0,
+        "explanation": "U6 = 5 + 5×4 = 25"
+      },
+      {
+        "type": "essay",
+        "question": "Tentukan hasil modulo: 31 mod 4 =",
+        "answer": "3",
+        "acceptedAnswers": [
+          "3"
+        ],
+        "explanation": "28 kelipatan 4, sehingga sisanya 3."
+      },
+      {
+        "type": "mcq",
+        "question": "Berapa banyak diagonal pada segi-6 beraturan?",
+        "options": [
+          "9",
+          "18",
+          "6",
+          "12"
+        ],
+        "answer": 0,
+        "explanation": "Diagonal segi-k = k(k-3)/2 = 9"
+      },
+      {
+        "type": "essay",
+        "question": "Dengan ketaksamaan AM-GM, untuk a = 4 dan b = 9, berapakah nilai minimum (a+b)/2 dibanding √(ab)? Tulis nilai √(ab):",
+        "answer": "6",
+        "acceptedAnswers": [
+          "6"
+        ],
+        "explanation": "√(4 × 9) = √36 = 6 ≤ (4+9)/2 = 6,5."
+      },
+      {
+        "type": "mcq",
+        "question": "Jika 2 bilangan positif berjumlah 20, berapakah hasil kali terbesar yang mungkin?",
+        "options": [
+          "100",
+          "96",
+          "84",
+          "75"
+        ],
+        "answer": 0,
+        "explanation": "Hasil kali maksimum tercapai saat kedua bilangan sama besar: 10 × 10 = 100."
+      }
+    ]
+  },
+  {
+    "id": 162,
+    "tier": "Olimpiade",
+    "grade": "Tantangan Alpha (SD–Kuliah)",
+    "title": "Deret Teleskopik Dasar",
+    "summary": "Soal pengayaan logika, pola bilangan, dan pemecahan masalah kreatif untuk melatih penalaran matematika di luar rumus hafalan.",
+    "formula": [
+      "Gunakan strategi: cari pola kecil, uji kasus sederhana, lalu umumkan rumusnya.",
+      "Periksa kembali apakah jawaban masuk akal secara satuan dan batas nilai."
+    ],
+    "requiredPracticeScore": 75,
+    "examDurationSeconds": 420,
+    "practiceQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Tantangan #162] Jika pola bilangan bertambah 4 setiap langkah mulai dari 5, berapakah suku ke-5?",
+        "options": [
+          "21",
+          "25",
+          "17",
+          "23"
+        ],
+        "answer": 0,
+        "explanation": "U5 = 5 + (5-1)×4 = 21"
+      },
+      {
+        "type": "essay",
+        "question": "Berapakah sisa pembagian dari 46 dibagi 4?",
+        "answer": "2",
+        "acceptedAnswers": [
+          "2"
+        ],
+        "explanation": "44 habis dibagi 4, sisanya 2."
+      },
+      {
+        "type": "mcq",
+        "question": "Ada 6 orang saling berjabat tangan satu kali. Berapa total jabat tangan?",
+        "options": [
+          "15",
+          "30",
+          "6",
+          "12"
+        ],
+        "answer": 0,
+        "explanation": "C(k,2) = k(k-1)/2 = 15"
+      },
+      {
+        "type": "essay",
+        "question": "Jika x + 1/x = 4, berapakah nilai x² + 1/x²? (Petunjuk: kuadratkan kedua ruas)",
+        "answer": "14",
+        "acceptedAnswers": [
+          "14"
+        ],
+        "explanation": "(x + 1/x)² = x² + 2 + 1/x² → x² + 1/x² = 16 - 2 = 14"
+      }
+    ],
+    "examQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Ujian Olimpiade Lv.162] Suku ke-6 dari barisan aritmatika a = 6, b = 5 adalah...",
+        "options": [
+          "31",
+          "36",
+          "26",
+          "26"
+        ],
+        "answer": 0,
+        "explanation": "U6 = 6 + 5×5 = 31"
+      },
+      {
+        "type": "essay",
+        "question": "Tentukan hasil modulo: 38 mod 5 =",
+        "answer": "3",
+        "acceptedAnswers": [
+          "3"
+        ],
+        "explanation": "35 kelipatan 5, sehingga sisanya 3."
+      },
+      {
+        "type": "mcq",
+        "question": "Berapa banyak diagonal pada segi-7 beraturan?",
+        "options": [
+          "14",
+          "28",
+          "7",
+          "17.5"
+        ],
+        "answer": 0,
+        "explanation": "Diagonal segi-k = k(k-3)/2 = 14"
+      },
+      {
+        "type": "essay",
+        "question": "Dengan ketaksamaan AM-GM, untuk a = 4 dan b = 9, berapakah nilai minimum (a+b)/2 dibanding √(ab)? Tulis nilai √(ab):",
+        "answer": "6",
+        "acceptedAnswers": [
+          "6"
+        ],
+        "explanation": "√(4 × 9) = √36 = 6 ≤ (4+9)/2 = 6,5."
+      },
+      {
+        "type": "mcq",
+        "question": "Jika 2 bilangan positif berjumlah 20, berapakah hasil kali terbesar yang mungkin?",
+        "options": [
+          "100",
+          "96",
+          "84",
+          "75"
+        ],
+        "answer": 0,
+        "explanation": "Hasil kali maksimum tercapai saat kedua bilangan sama besar: 10 × 10 = 100."
+      }
+    ]
+  },
+  {
+    "id": 163,
+    "tier": "Olimpiade",
+    "grade": "Tantangan Alpha (SD–Kuliah)",
+    "title": "Teori Bilangan: Sisa Bagi & Modulo",
+    "summary": "Soal pengayaan logika, pola bilangan, dan pemecahan masalah kreatif untuk melatih penalaran matematika di luar rumus hafalan.",
+    "formula": [
+      "Gunakan strategi: cari pola kecil, uji kasus sederhana, lalu umumkan rumusnya.",
+      "Periksa kembali apakah jawaban masuk akal secara satuan dan batas nilai."
+    ],
+    "requiredPracticeScore": 75,
+    "examDurationSeconds": 420,
+    "practiceQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Tantangan #163] Jika pola bilangan bertambah 5 setiap langkah mulai dari 6, berapakah suku ke-5?",
+        "options": [
+          "26",
+          "31",
+          "21",
+          "28"
+        ],
+        "answer": 0,
+        "explanation": "U5 = 6 + (5-1)×5 = 26"
+      },
+      {
+        "type": "essay",
+        "question": "Berapakah sisa pembagian dari 57 dibagi 5?",
+        "answer": "2",
+        "acceptedAnswers": [
+          "2"
+        ],
+        "explanation": "55 habis dibagi 5, sisanya 2."
+      },
+      {
+        "type": "mcq",
+        "question": "Ada 7 orang saling berjabat tangan satu kali. Berapa total jabat tangan?",
+        "options": [
+          "21",
+          "42",
+          "7",
+          "17.5"
+        ],
+        "answer": 0,
+        "explanation": "C(k,2) = k(k-1)/2 = 21"
+      },
+      {
+        "type": "essay",
+        "question": "Jika x + 1/x = 5, berapakah nilai x² + 1/x²? (Petunjuk: kuadratkan kedua ruas)",
+        "answer": "23",
+        "acceptedAnswers": [
+          "23"
+        ],
+        "explanation": "(x + 1/x)² = x² + 2 + 1/x² → x² + 1/x² = 25 - 2 = 23"
+      }
+    ],
+    "examQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Ujian Olimpiade Lv.163] Suku ke-6 dari barisan aritmatika a = 7, b = 6 adalah...",
+        "options": [
+          "37",
+          "43",
+          "31",
+          "32"
+        ],
+        "answer": 0,
+        "explanation": "U6 = 7 + 5×6 = 37"
+      },
+      {
+        "type": "essay",
+        "question": "Tentukan hasil modulo: 45 mod 6 =",
+        "answer": "3",
+        "acceptedAnswers": [
+          "3"
+        ],
+        "explanation": "42 kelipatan 6, sehingga sisanya 3."
+      },
+      {
+        "type": "mcq",
+        "question": "Berapa banyak diagonal pada segi-8 beraturan?",
+        "options": [
+          "20",
+          "40",
+          "8",
+          "24"
+        ],
+        "answer": 0,
+        "explanation": "Diagonal segi-k = k(k-3)/2 = 20"
+      },
+      {
+        "type": "essay",
+        "question": "Dengan ketaksamaan AM-GM, untuk a = 4 dan b = 9, berapakah nilai minimum (a+b)/2 dibanding √(ab)? Tulis nilai √(ab):",
+        "answer": "6",
+        "acceptedAnswers": [
+          "6"
+        ],
+        "explanation": "√(4 × 9) = √36 = 6 ≤ (4+9)/2 = 6,5."
+      },
+      {
+        "type": "mcq",
+        "question": "Jika 2 bilangan positif berjumlah 20, berapakah hasil kali terbesar yang mungkin?",
+        "options": [
+          "100",
+          "96",
+          "84",
+          "75"
+        ],
+        "answer": 0,
+        "explanation": "Hasil kali maksimum tercapai saat kedua bilangan sama besar: 10 × 10 = 100."
+      }
+    ]
+  },
+  {
+    "id": 164,
+    "tier": "Olimpiade",
+    "grade": "Tantangan Alpha (SD–Kuliah)",
+    "title": "Keterbagian Bilangan 3, 4, 6, 8, dan 9",
+    "summary": "Soal pengayaan logika, pola bilangan, dan pemecahan masalah kreatif untuk melatih penalaran matematika di luar rumus hafalan.",
+    "formula": [
+      "Gunakan strategi: cari pola kecil, uji kasus sederhana, lalu umumkan rumusnya.",
+      "Periksa kembali apakah jawaban masuk akal secara satuan dan batas nilai."
+    ],
+    "requiredPracticeScore": 75,
+    "examDurationSeconds": 420,
+    "practiceQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Tantangan #164] Jika pola bilangan bertambah 6 setiap langkah mulai dari 7, berapakah suku ke-5?",
+        "options": [
+          "31",
+          "37",
+          "25",
+          "33"
+        ],
+        "answer": 0,
+        "explanation": "U5 = 7 + (5-1)×6 = 31"
+      },
+      {
+        "type": "essay",
+        "question": "Berapakah sisa pembagian dari 68 dibagi 6?",
+        "answer": "2",
+        "acceptedAnswers": [
+          "2"
+        ],
+        "explanation": "66 habis dibagi 6, sisanya 2."
+      },
+      {
+        "type": "mcq",
+        "question": "Ada 8 orang saling berjabat tangan satu kali. Berapa total jabat tangan?",
+        "options": [
+          "28",
+          "56",
+          "8",
+          "24"
+        ],
+        "answer": 0,
+        "explanation": "C(k,2) = k(k-1)/2 = 28"
+      },
+      {
+        "type": "essay",
+        "question": "Jika x + 1/x = 6, berapakah nilai x² + 1/x²? (Petunjuk: kuadratkan kedua ruas)",
+        "answer": "34",
+        "acceptedAnswers": [
+          "34"
+        ],
+        "explanation": "(x + 1/x)² = x² + 2 + 1/x² → x² + 1/x² = 36 - 2 = 34"
+      }
+    ],
+    "examQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Ujian Olimpiade Lv.164] Suku ke-6 dari barisan aritmatika a = 8, b = 7 adalah...",
+        "options": [
+          "43",
+          "50",
+          "36",
+          "38"
+        ],
+        "answer": 0,
+        "explanation": "U6 = 8 + 5×7 = 43"
+      },
+      {
+        "type": "essay",
+        "question": "Tentukan hasil modulo: 52 mod 7 =",
+        "answer": "3",
+        "acceptedAnswers": [
+          "3"
+        ],
+        "explanation": "49 kelipatan 7, sehingga sisanya 3."
+      },
+      {
+        "type": "mcq",
+        "question": "Berapa banyak diagonal pada segi-9 beraturan?",
+        "options": [
+          "27",
+          "54",
+          "9",
+          "31.5"
+        ],
+        "answer": 0,
+        "explanation": "Diagonal segi-k = k(k-3)/2 = 27"
+      },
+      {
+        "type": "essay",
+        "question": "Dengan ketaksamaan AM-GM, untuk a = 4 dan b = 9, berapakah nilai minimum (a+b)/2 dibanding √(ab)? Tulis nilai √(ab):",
+        "answer": "6",
+        "acceptedAnswers": [
+          "6"
+        ],
+        "explanation": "√(4 × 9) = √36 = 6 ≤ (4+9)/2 = 6,5."
+      },
+      {
+        "type": "mcq",
+        "question": "Jika 2 bilangan positif berjumlah 20, berapakah hasil kali terbesar yang mungkin?",
+        "options": [
+          "100",
+          "96",
+          "84",
+          "75"
+        ],
+        "answer": 0,
+        "explanation": "Hasil kali maksimum tercapai saat kedua bilangan sama besar: 10 × 10 = 100."
+      }
+    ]
+  },
+  {
+    "id": 165,
+    "tier": "Olimpiade",
+    "grade": "Tantangan Alpha (SD–Kuliah)",
+    "title": "Digit Satuan dari Bilangan Berpangkat Besar",
+    "summary": "Soal pengayaan logika, pola bilangan, dan pemecahan masalah kreatif untuk melatih penalaran matematika di luar rumus hafalan.",
+    "formula": [
+      "Gunakan strategi: cari pola kecil, uji kasus sederhana, lalu umumkan rumusnya.",
+      "Periksa kembali apakah jawaban masuk akal secara satuan dan batas nilai."
+    ],
+    "requiredPracticeScore": 75,
+    "examDurationSeconds": 420,
+    "practiceQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Tantangan #165] Jika pola bilangan bertambah 7 setiap langkah mulai dari 8, berapakah suku ke-5?",
+        "options": [
+          "36",
+          "43",
+          "29",
+          "38"
+        ],
+        "answer": 0,
+        "explanation": "U5 = 8 + (5-1)×7 = 36"
+      },
+      {
+        "type": "essay",
+        "question": "Berapakah sisa pembagian dari 79 dibagi 7?",
+        "answer": "2",
+        "acceptedAnswers": [
+          "2"
+        ],
+        "explanation": "77 habis dibagi 7, sisanya 2."
+      },
+      {
+        "type": "mcq",
+        "question": "Ada 9 orang saling berjabat tangan satu kali. Berapa total jabat tangan?",
+        "options": [
+          "36",
+          "72",
+          "9",
+          "31.5"
+        ],
+        "answer": 0,
+        "explanation": "C(k,2) = k(k-1)/2 = 36"
+      },
+      {
+        "type": "essay",
+        "question": "Jika x + 1/x = 7, berapakah nilai x² + 1/x²? (Petunjuk: kuadratkan kedua ruas)",
+        "answer": "47",
+        "acceptedAnswers": [
+          "47"
+        ],
+        "explanation": "(x + 1/x)² = x² + 2 + 1/x² → x² + 1/x² = 49 - 2 = 47"
+      }
+    ],
+    "examQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Ujian Olimpiade Lv.165] Suku ke-6 dari barisan aritmatika a = 9, b = 8 adalah...",
+        "options": [
+          "49",
+          "57",
+          "41",
+          "44"
+        ],
+        "answer": 0,
+        "explanation": "U6 = 9 + 5×8 = 49"
+      },
+      {
+        "type": "essay",
+        "question": "Tentukan hasil modulo: 59 mod 8 =",
+        "answer": "3",
+        "acceptedAnswers": [
+          "3"
+        ],
+        "explanation": "56 kelipatan 8, sehingga sisanya 3."
+      },
+      {
+        "type": "mcq",
+        "question": "Berapa banyak diagonal pada segi-10 beraturan?",
+        "options": [
+          "35",
+          "70",
+          "10",
+          "40"
+        ],
+        "answer": 0,
+        "explanation": "Diagonal segi-k = k(k-3)/2 = 35"
+      },
+      {
+        "type": "essay",
+        "question": "Dengan ketaksamaan AM-GM, untuk a = 4 dan b = 9, berapakah nilai minimum (a+b)/2 dibanding √(ab)? Tulis nilai √(ab):",
+        "answer": "6",
+        "acceptedAnswers": [
+          "6"
+        ],
+        "explanation": "√(4 × 9) = √36 = 6 ≤ (4+9)/2 = 6,5."
+      },
+      {
+        "type": "mcq",
+        "question": "Jika 2 bilangan positif berjumlah 20, berapakah hasil kali terbesar yang mungkin?",
+        "options": [
+          "100",
+          "96",
+          "84",
+          "75"
+        ],
+        "answer": 0,
+        "explanation": "Hasil kali maksimum tercapai saat kedua bilangan sama besar: 10 × 10 = 100."
+      }
+    ]
+  },
+  {
+    "id": 166,
+    "tier": "Olimpiade",
+    "grade": "Tantangan Alpha (SD–Kuliah)",
+    "title": "Bilangan Prima & Teorema Dasar Aritmatika",
+    "summary": "Soal pengayaan logika, pola bilangan, dan pemecahan masalah kreatif untuk melatih penalaran matematika di luar rumus hafalan.",
+    "formula": [
+      "Gunakan strategi: cari pola kecil, uji kasus sederhana, lalu umumkan rumusnya.",
+      "Periksa kembali apakah jawaban masuk akal secara satuan dan batas nilai."
+    ],
+    "requiredPracticeScore": 75,
+    "examDurationSeconds": 420,
+    "practiceQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Tantangan #166] Jika pola bilangan bertambah 8 setiap langkah mulai dari 9, berapakah suku ke-5?",
+        "options": [
+          "41",
+          "49",
+          "33",
+          "43"
+        ],
+        "answer": 0,
+        "explanation": "U5 = 9 + (5-1)×8 = 41"
+      },
+      {
+        "type": "essay",
+        "question": "Berapakah sisa pembagian dari 90 dibagi 8?",
+        "answer": "2",
+        "acceptedAnswers": [
+          "2"
+        ],
+        "explanation": "88 habis dibagi 8, sisanya 2."
+      },
+      {
+        "type": "mcq",
+        "question": "Ada 10 orang saling berjabat tangan satu kali. Berapa total jabat tangan?",
+        "options": [
+          "45",
+          "90",
+          "10",
+          "40"
+        ],
+        "answer": 0,
+        "explanation": "C(k,2) = k(k-1)/2 = 45"
+      },
+      {
+        "type": "essay",
+        "question": "Jika x + 1/x = 8, berapakah nilai x² + 1/x²? (Petunjuk: kuadratkan kedua ruas)",
+        "answer": "62",
+        "acceptedAnswers": [
+          "62"
+        ],
+        "explanation": "(x + 1/x)² = x² + 2 + 1/x² → x² + 1/x² = 64 - 2 = 62"
+      }
+    ],
+    "examQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Ujian Olimpiade Lv.166] Suku ke-6 dari barisan aritmatika a = 10, b = 9 adalah...",
+        "options": [
+          "55",
+          "64",
+          "46",
+          "50"
+        ],
+        "answer": 0,
+        "explanation": "U6 = 10 + 5×9 = 55"
+      },
+      {
+        "type": "essay",
+        "question": "Tentukan hasil modulo: 66 mod 9 =",
+        "answer": "3",
+        "acceptedAnswers": [
+          "3"
+        ],
+        "explanation": "63 kelipatan 9, sehingga sisanya 3."
+      },
+      {
+        "type": "mcq",
+        "question": "Berapa banyak diagonal pada segi-11 beraturan?",
+        "options": [
+          "44",
+          "88",
+          "11",
+          "49.5"
+        ],
+        "answer": 0,
+        "explanation": "Diagonal segi-k = k(k-3)/2 = 44"
+      },
+      {
+        "type": "essay",
+        "question": "Dengan ketaksamaan AM-GM, untuk a = 4 dan b = 9, berapakah nilai minimum (a+b)/2 dibanding √(ab)? Tulis nilai √(ab):",
+        "answer": "6",
+        "acceptedAnswers": [
+          "6"
+        ],
+        "explanation": "√(4 × 9) = √36 = 6 ≤ (4+9)/2 = 6,5."
+      },
+      {
+        "type": "mcq",
+        "question": "Jika 2 bilangan positif berjumlah 20, berapakah hasil kali terbesar yang mungkin?",
+        "options": [
+          "100",
+          "96",
+          "84",
+          "75"
+        ],
+        "answer": 0,
+        "explanation": "Hasil kali maksimum tercapai saat kedua bilangan sama besar: 10 × 10 = 100."
+      }
+    ]
+  },
+  {
+    "id": 167,
+    "tier": "Olimpiade",
+    "grade": "Tantangan Alpha (SD–Kuliah)",
+    "title": "Banyak Faktor Positif Suatu Bilangan",
+    "summary": "Soal pengayaan logika, pola bilangan, dan pemecahan masalah kreatif untuk melatih penalaran matematika di luar rumus hafalan.",
+    "formula": [
+      "Gunakan strategi: cari pola kecil, uji kasus sederhana, lalu umumkan rumusnya.",
+      "Periksa kembali apakah jawaban masuk akal secara satuan dan batas nilai."
+    ],
+    "requiredPracticeScore": 75,
+    "examDurationSeconds": 420,
+    "practiceQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Tantangan #167] Jika pola bilangan bertambah 9 setiap langkah mulai dari 10, berapakah suku ke-5?",
+        "options": [
+          "46",
+          "55",
+          "37",
+          "48"
+        ],
+        "answer": 0,
+        "explanation": "U5 = 10 + (5-1)×9 = 46"
+      },
+      {
+        "type": "essay",
+        "question": "Berapakah sisa pembagian dari 101 dibagi 9?",
+        "answer": "2",
+        "acceptedAnswers": [
+          "2"
+        ],
+        "explanation": "99 habis dibagi 9, sisanya 2."
+      },
+      {
+        "type": "mcq",
+        "question": "Ada 11 orang saling berjabat tangan satu kali. Berapa total jabat tangan?",
+        "options": [
+          "55",
+          "110",
+          "11",
+          "49.5"
+        ],
+        "answer": 0,
+        "explanation": "C(k,2) = k(k-1)/2 = 55"
+      },
+      {
+        "type": "essay",
+        "question": "Jika x + 1/x = 9, berapakah nilai x² + 1/x²? (Petunjuk: kuadratkan kedua ruas)",
+        "answer": "79",
+        "acceptedAnswers": [
+          "79"
+        ],
+        "explanation": "(x + 1/x)² = x² + 2 + 1/x² → x² + 1/x² = 81 - 2 = 79"
+      }
+    ],
+    "examQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Ujian Olimpiade Lv.167] Suku ke-6 dari barisan aritmatika a = 11, b = 10 adalah...",
+        "options": [
+          "61",
+          "71",
+          "51",
+          "56"
+        ],
+        "answer": 0,
+        "explanation": "U6 = 11 + 5×10 = 61"
+      },
+      {
+        "type": "essay",
+        "question": "Tentukan hasil modulo: 73 mod 10 =",
+        "answer": "3",
+        "acceptedAnswers": [
+          "3"
+        ],
+        "explanation": "70 kelipatan 10, sehingga sisanya 3."
+      },
+      {
+        "type": "mcq",
+        "question": "Berapa banyak diagonal pada segi-12 beraturan?",
+        "options": [
+          "54",
+          "108",
+          "12",
+          "60"
+        ],
+        "answer": 0,
+        "explanation": "Diagonal segi-k = k(k-3)/2 = 54"
+      },
+      {
+        "type": "essay",
+        "question": "Dengan ketaksamaan AM-GM, untuk a = 4 dan b = 9, berapakah nilai minimum (a+b)/2 dibanding √(ab)? Tulis nilai √(ab):",
+        "answer": "6",
+        "acceptedAnswers": [
+          "6"
+        ],
+        "explanation": "√(4 × 9) = √36 = 6 ≤ (4+9)/2 = 6,5."
+      },
+      {
+        "type": "mcq",
+        "question": "Jika 2 bilangan positif berjumlah 20, berapakah hasil kali terbesar yang mungkin?",
+        "options": [
+          "100",
+          "96",
+          "84",
+          "75"
+        ],
+        "answer": 0,
+        "explanation": "Hasil kali maksimum tercapai saat kedua bilangan sama besar: 10 × 10 = 100."
+      }
+    ]
+  },
+  {
+    "id": 168,
+    "tier": "Olimpiade",
+    "grade": "Tantangan Alpha (SD–Kuliah)",
+    "title": "Persamaan Diophantine Linear Dasar",
+    "summary": "Soal pengayaan logika, pola bilangan, dan pemecahan masalah kreatif untuk melatih penalaran matematika di luar rumus hafalan.",
+    "formula": [
+      "Gunakan strategi: cari pola kecil, uji kasus sederhana, lalu umumkan rumusnya.",
+      "Periksa kembali apakah jawaban masuk akal secara satuan dan batas nilai."
+    ],
+    "requiredPracticeScore": 75,
+    "examDurationSeconds": 420,
+    "practiceQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Tantangan #168] Jika pola bilangan bertambah 10 setiap langkah mulai dari 4, berapakah suku ke-5?",
+        "options": [
+          "44",
+          "54",
+          "34",
+          "46"
+        ],
+        "answer": 0,
+        "explanation": "U5 = 4 + (5-1)×10 = 44"
+      },
+      {
+        "type": "essay",
+        "question": "Berapakah sisa pembagian dari 112 dibagi 10?",
+        "answer": "2",
+        "acceptedAnswers": [
+          "2"
+        ],
+        "explanation": "110 habis dibagi 10, sisanya 2."
+      },
+      {
+        "type": "mcq",
+        "question": "Ada 12 orang saling berjabat tangan satu kali. Berapa total jabat tangan?",
+        "options": [
+          "66",
+          "132",
+          "12",
+          "60"
+        ],
+        "answer": 0,
+        "explanation": "C(k,2) = k(k-1)/2 = 66"
+      },
+      {
+        "type": "essay",
+        "question": "Jika x + 1/x = 10, berapakah nilai x² + 1/x²? (Petunjuk: kuadratkan kedua ruas)",
+        "answer": "98",
+        "acceptedAnswers": [
+          "98"
+        ],
+        "explanation": "(x + 1/x)² = x² + 2 + 1/x² → x² + 1/x² = 100 - 2 = 98"
+      }
+    ],
+    "examQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Ujian Olimpiade Lv.168] Suku ke-6 dari barisan aritmatika a = 5, b = 11 adalah...",
+        "options": [
+          "60",
+          "71",
+          "49",
+          "55"
+        ],
+        "answer": 0,
+        "explanation": "U6 = 5 + 5×11 = 60"
+      },
+      {
+        "type": "essay",
+        "question": "Tentukan hasil modulo: 31 mod 4 =",
+        "answer": "3",
+        "acceptedAnswers": [
+          "3"
+        ],
+        "explanation": "28 kelipatan 4, sehingga sisanya 3."
+      },
+      {
+        "type": "mcq",
+        "question": "Berapa banyak diagonal pada segi-13 beraturan?",
+        "options": [
+          "65",
+          "130",
+          "13",
+          "71.5"
+        ],
+        "answer": 0,
+        "explanation": "Diagonal segi-k = k(k-3)/2 = 65"
+      },
+      {
+        "type": "essay",
+        "question": "Dengan ketaksamaan AM-GM, untuk a = 4 dan b = 9, berapakah nilai minimum (a+b)/2 dibanding √(ab)? Tulis nilai √(ab):",
+        "answer": "6",
+        "acceptedAnswers": [
+          "6"
+        ],
+        "explanation": "√(4 × 9) = √36 = 6 ≤ (4+9)/2 = 6,5."
+      },
+      {
+        "type": "mcq",
+        "question": "Jika 2 bilangan positif berjumlah 20, berapakah hasil kali terbesar yang mungkin?",
+        "options": [
+          "100",
+          "96",
+          "84",
+          "75"
+        ],
+        "answer": 0,
+        "explanation": "Hasil kali maksimum tercapai saat kedua bilangan sama besar: 10 × 10 = 100."
+      }
+    ]
+  },
+  {
+    "id": 169,
+    "tier": "Olimpiade",
+    "grade": "Tantangan Alpha (SD–Kuliah)",
+    "title": "Prinsip Sarang Merpati (Pigeonhole Principle)",
+    "summary": "Soal pengayaan logika, pola bilangan, dan pemecahan masalah kreatif untuk melatih penalaran matematika di luar rumus hafalan.",
+    "formula": [
+      "Gunakan strategi: cari pola kecil, uji kasus sederhana, lalu umumkan rumusnya.",
+      "Periksa kembali apakah jawaban masuk akal secara satuan dan batas nilai."
+    ],
+    "requiredPracticeScore": 75,
+    "examDurationSeconds": 420,
+    "practiceQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Tantangan #169] Jika pola bilangan bertambah 11 setiap langkah mulai dari 5, berapakah suku ke-5?",
+        "options": [
+          "49",
+          "60",
+          "38",
+          "51"
+        ],
+        "answer": 0,
+        "explanation": "U5 = 5 + (5-1)×11 = 49"
+      },
+      {
+        "type": "essay",
+        "question": "Berapakah sisa pembagian dari 123 dibagi 11?",
+        "answer": "2",
+        "acceptedAnswers": [
+          "2"
+        ],
+        "explanation": "121 habis dibagi 11, sisanya 2."
+      },
+      {
+        "type": "mcq",
+        "question": "Ada 13 orang saling berjabat tangan satu kali. Berapa total jabat tangan?",
+        "options": [
+          "78",
+          "156",
+          "13",
+          "71.5"
+        ],
+        "answer": 0,
+        "explanation": "C(k,2) = k(k-1)/2 = 78"
+      },
+      {
+        "type": "essay",
+        "question": "Jika x + 1/x = 11, berapakah nilai x² + 1/x²? (Petunjuk: kuadratkan kedua ruas)",
+        "answer": "119",
+        "acceptedAnswers": [
+          "119"
+        ],
+        "explanation": "(x + 1/x)² = x² + 2 + 1/x² → x² + 1/x² = 121 - 2 = 119"
+      }
+    ],
+    "examQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Ujian Olimpiade Lv.169] Suku ke-6 dari barisan aritmatika a = 6, b = 12 adalah...",
+        "options": [
+          "66",
+          "78",
+          "54",
+          "61"
+        ],
+        "answer": 0,
+        "explanation": "U6 = 6 + 5×12 = 66"
+      },
+      {
+        "type": "essay",
+        "question": "Tentukan hasil modulo: 38 mod 5 =",
+        "answer": "3",
+        "acceptedAnswers": [
+          "3"
+        ],
+        "explanation": "35 kelipatan 5, sehingga sisanya 3."
+      },
+      {
+        "type": "mcq",
+        "question": "Berapa banyak diagonal pada segi-14 beraturan?",
+        "options": [
+          "77",
+          "154",
+          "14",
+          "84"
+        ],
+        "answer": 0,
+        "explanation": "Diagonal segi-k = k(k-3)/2 = 77"
+      },
+      {
+        "type": "essay",
+        "question": "Dengan ketaksamaan AM-GM, untuk a = 4 dan b = 9, berapakah nilai minimum (a+b)/2 dibanding √(ab)? Tulis nilai √(ab):",
+        "answer": "6",
+        "acceptedAnswers": [
+          "6"
+        ],
+        "explanation": "√(4 × 9) = √36 = 6 ≤ (4+9)/2 = 6,5."
+      },
+      {
+        "type": "mcq",
+        "question": "Jika 2 bilangan positif berjumlah 20, berapakah hasil kali terbesar yang mungkin?",
+        "options": [
+          "100",
+          "96",
+          "84",
+          "75"
+        ],
+        "answer": 0,
+        "explanation": "Hasil kali maksimum tercapai saat kedua bilangan sama besar: 10 × 10 = 100."
+      }
+    ]
+  },
+  {
+    "id": 170,
+    "tier": "Olimpiade",
+    "grade": "Tantangan Alpha (SD–Kuliah)",
+    "title": "Prinsip Inklusi-Eksklusi Dua & Tiga Himpunan",
+    "summary": "Soal pengayaan logika, pola bilangan, dan pemecahan masalah kreatif untuk melatih penalaran matematika di luar rumus hafalan.",
+    "formula": [
+      "Gunakan strategi: cari pola kecil, uji kasus sederhana, lalu umumkan rumusnya.",
+      "Periksa kembali apakah jawaban masuk akal secara satuan dan batas nilai."
+    ],
+    "requiredPracticeScore": 75,
+    "examDurationSeconds": 420,
+    "practiceQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Tantangan #170] Jika pola bilangan bertambah 3 setiap langkah mulai dari 6, berapakah suku ke-5?",
+        "options": [
+          "18",
+          "21",
+          "15",
+          "20"
+        ],
+        "answer": 0,
+        "explanation": "U5 = 6 + (5-1)×3 = 18"
+      },
+      {
+        "type": "essay",
+        "question": "Berapakah sisa pembagian dari 35 dibagi 3?",
+        "answer": "2",
+        "acceptedAnswers": [
+          "2"
+        ],
+        "explanation": "33 habis dibagi 3, sisanya 2."
+      },
+      {
+        "type": "mcq",
+        "question": "Ada 5 orang saling berjabat tangan satu kali. Berapa total jabat tangan?",
+        "options": [
+          "10",
+          "20",
+          "5",
+          "7.5"
+        ],
+        "answer": 0,
+        "explanation": "C(k,2) = k(k-1)/2 = 10"
+      },
+      {
+        "type": "essay",
+        "question": "Jika x + 1/x = 3, berapakah nilai x² + 1/x²? (Petunjuk: kuadratkan kedua ruas)",
+        "answer": "7",
+        "acceptedAnswers": [
+          "7"
+        ],
+        "explanation": "(x + 1/x)² = x² + 2 + 1/x² → x² + 1/x² = 9 - 2 = 7"
+      }
+    ],
+    "examQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Ujian Olimpiade Lv.170] Suku ke-6 dari barisan aritmatika a = 7, b = 4 adalah...",
+        "options": [
+          "27",
+          "31",
+          "23",
+          "22"
+        ],
+        "answer": 0,
+        "explanation": "U6 = 7 + 5×4 = 27"
+      },
+      {
+        "type": "essay",
+        "question": "Tentukan hasil modulo: 45 mod 6 =",
+        "answer": "3",
+        "acceptedAnswers": [
+          "3"
+        ],
+        "explanation": "42 kelipatan 6, sehingga sisanya 3."
+      },
+      {
+        "type": "mcq",
+        "question": "Berapa banyak diagonal pada segi-6 beraturan?",
+        "options": [
+          "9",
+          "18",
+          "6",
+          "12"
+        ],
+        "answer": 0,
+        "explanation": "Diagonal segi-k = k(k-3)/2 = 9"
+      },
+      {
+        "type": "essay",
+        "question": "Dengan ketaksamaan AM-GM, untuk a = 4 dan b = 9, berapakah nilai minimum (a+b)/2 dibanding √(ab)? Tulis nilai √(ab):",
+        "answer": "6",
+        "acceptedAnswers": [
+          "6"
+        ],
+        "explanation": "√(4 × 9) = √36 = 6 ≤ (4+9)/2 = 6,5."
+      },
+      {
+        "type": "mcq",
+        "question": "Jika 2 bilangan positif berjumlah 20, berapakah hasil kali terbesar yang mungkin?",
+        "options": [
+          "100",
+          "96",
+          "84",
+          "75"
+        ],
+        "answer": 0,
+        "explanation": "Hasil kali maksimum tercapai saat kedua bilangan sama besar: 10 × 10 = 100."
+      }
+    ]
+  },
+  {
+    "id": 171,
+    "tier": "Olimpiade",
+    "grade": "Tantangan Alpha (SD–Kuliah)",
+    "title": "Kombinatorika: Masalah Jabat Tangan & Diagonal",
+    "summary": "Soal pengayaan logika, pola bilangan, dan pemecahan masalah kreatif untuk melatih penalaran matematika di luar rumus hafalan.",
+    "formula": [
+      "Gunakan strategi: cari pola kecil, uji kasus sederhana, lalu umumkan rumusnya.",
+      "Periksa kembali apakah jawaban masuk akal secara satuan dan batas nilai."
+    ],
+    "requiredPracticeScore": 75,
+    "examDurationSeconds": 420,
+    "practiceQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Tantangan #171] Jika pola bilangan bertambah 4 setiap langkah mulai dari 7, berapakah suku ke-5?",
+        "options": [
+          "23",
+          "27",
+          "19",
+          "25"
+        ],
+        "answer": 0,
+        "explanation": "U5 = 7 + (5-1)×4 = 23"
+      },
+      {
+        "type": "essay",
+        "question": "Berapakah sisa pembagian dari 46 dibagi 4?",
+        "answer": "2",
+        "acceptedAnswers": [
+          "2"
+        ],
+        "explanation": "44 habis dibagi 4, sisanya 2."
+      },
+      {
+        "type": "mcq",
+        "question": "Ada 6 orang saling berjabat tangan satu kali. Berapa total jabat tangan?",
+        "options": [
+          "15",
+          "30",
+          "6",
+          "12"
+        ],
+        "answer": 0,
+        "explanation": "C(k,2) = k(k-1)/2 = 15"
+      },
+      {
+        "type": "essay",
+        "question": "Jika x + 1/x = 4, berapakah nilai x² + 1/x²? (Petunjuk: kuadratkan kedua ruas)",
+        "answer": "14",
+        "acceptedAnswers": [
+          "14"
+        ],
+        "explanation": "(x + 1/x)² = x² + 2 + 1/x² → x² + 1/x² = 16 - 2 = 14"
+      }
+    ],
+    "examQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Ujian Olimpiade Lv.171] Suku ke-6 dari barisan aritmatika a = 8, b = 5 adalah...",
+        "options": [
+          "33",
+          "38",
+          "28",
+          "28"
+        ],
+        "answer": 0,
+        "explanation": "U6 = 8 + 5×5 = 33"
+      },
+      {
+        "type": "essay",
+        "question": "Tentukan hasil modulo: 52 mod 7 =",
+        "answer": "3",
+        "acceptedAnswers": [
+          "3"
+        ],
+        "explanation": "49 kelipatan 7, sehingga sisanya 3."
+      },
+      {
+        "type": "mcq",
+        "question": "Berapa banyak diagonal pada segi-7 beraturan?",
+        "options": [
+          "14",
+          "28",
+          "7",
+          "17.5"
+        ],
+        "answer": 0,
+        "explanation": "Diagonal segi-k = k(k-3)/2 = 14"
+      },
+      {
+        "type": "essay",
+        "question": "Dengan ketaksamaan AM-GM, untuk a = 4 dan b = 9, berapakah nilai minimum (a+b)/2 dibanding √(ab)? Tulis nilai √(ab):",
+        "answer": "6",
+        "acceptedAnswers": [
+          "6"
+        ],
+        "explanation": "√(4 × 9) = √36 = 6 ≤ (4+9)/2 = 6,5."
+      },
+      {
+        "type": "mcq",
+        "question": "Jika 2 bilangan positif berjumlah 20, berapakah hasil kali terbesar yang mungkin?",
+        "options": [
+          "100",
+          "96",
+          "84",
+          "75"
+        ],
+        "answer": 0,
+        "explanation": "Hasil kali maksimum tercapai saat kedua bilangan sama besar: 10 × 10 = 100."
+      }
+    ]
+  },
+  {
+    "id": 172,
+    "tier": "Olimpiade",
+    "grade": "Tantangan Alpha (SD–Kuliah)",
+    "title": "Peluang Bersyarat & Diagram Pohon",
+    "summary": "Soal pengayaan logika, pola bilangan, dan pemecahan masalah kreatif untuk melatih penalaran matematika di luar rumus hafalan.",
+    "formula": [
+      "Gunakan strategi: cari pola kecil, uji kasus sederhana, lalu umumkan rumusnya.",
+      "Periksa kembali apakah jawaban masuk akal secara satuan dan batas nilai."
+    ],
+    "requiredPracticeScore": 75,
+    "examDurationSeconds": 420,
+    "practiceQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Tantangan #172] Jika pola bilangan bertambah 5 setiap langkah mulai dari 8, berapakah suku ke-5?",
+        "options": [
+          "28",
+          "33",
+          "23",
+          "30"
+        ],
+        "answer": 0,
+        "explanation": "U5 = 8 + (5-1)×5 = 28"
+      },
+      {
+        "type": "essay",
+        "question": "Berapakah sisa pembagian dari 57 dibagi 5?",
+        "answer": "2",
+        "acceptedAnswers": [
+          "2"
+        ],
+        "explanation": "55 habis dibagi 5, sisanya 2."
+      },
+      {
+        "type": "mcq",
+        "question": "Ada 7 orang saling berjabat tangan satu kali. Berapa total jabat tangan?",
+        "options": [
+          "21",
+          "42",
+          "7",
+          "17.5"
+        ],
+        "answer": 0,
+        "explanation": "C(k,2) = k(k-1)/2 = 21"
+      },
+      {
+        "type": "essay",
+        "question": "Jika x + 1/x = 5, berapakah nilai x² + 1/x²? (Petunjuk: kuadratkan kedua ruas)",
+        "answer": "23",
+        "acceptedAnswers": [
+          "23"
+        ],
+        "explanation": "(x + 1/x)² = x² + 2 + 1/x² → x² + 1/x² = 25 - 2 = 23"
+      }
+    ],
+    "examQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Ujian Olimpiade Lv.172] Suku ke-6 dari barisan aritmatika a = 9, b = 6 adalah...",
+        "options": [
+          "39",
+          "45",
+          "33",
+          "34"
+        ],
+        "answer": 0,
+        "explanation": "U6 = 9 + 5×6 = 39"
+      },
+      {
+        "type": "essay",
+        "question": "Tentukan hasil modulo: 59 mod 8 =",
+        "answer": "3",
+        "acceptedAnswers": [
+          "3"
+        ],
+        "explanation": "56 kelipatan 8, sehingga sisanya 3."
+      },
+      {
+        "type": "mcq",
+        "question": "Berapa banyak diagonal pada segi-8 beraturan?",
+        "options": [
+          "20",
+          "40",
+          "8",
+          "24"
+        ],
+        "answer": 0,
+        "explanation": "Diagonal segi-k = k(k-3)/2 = 20"
+      },
+      {
+        "type": "essay",
+        "question": "Dengan ketaksamaan AM-GM, untuk a = 4 dan b = 9, berapakah nilai minimum (a+b)/2 dibanding √(ab)? Tulis nilai √(ab):",
+        "answer": "6",
+        "acceptedAnswers": [
+          "6"
+        ],
+        "explanation": "√(4 × 9) = √36 = 6 ≤ (4+9)/2 = 6,5."
+      },
+      {
+        "type": "mcq",
+        "question": "Jika 2 bilangan positif berjumlah 20, berapakah hasil kali terbesar yang mungkin?",
+        "options": [
+          "100",
+          "96",
+          "84",
+          "75"
+        ],
+        "answer": 0,
+        "explanation": "Hasil kali maksimum tercapai saat kedua bilangan sama besar: 10 × 10 = 100."
+      }
+    ]
+  },
+  {
+    "id": 173,
+    "tier": "Olimpiade",
+    "grade": "Tantangan Alpha (SD–Kuliah)",
+    "title": "Trik Aljabar: Identitas Kuadrat & Kubik",
+    "summary": "Soal pengayaan logika, pola bilangan, dan pemecahan masalah kreatif untuk melatih penalaran matematika di luar rumus hafalan.",
+    "formula": [
+      "Gunakan strategi: cari pola kecil, uji kasus sederhana, lalu umumkan rumusnya.",
+      "Periksa kembali apakah jawaban masuk akal secara satuan dan batas nilai."
+    ],
+    "requiredPracticeScore": 75,
+    "examDurationSeconds": 420,
+    "practiceQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Tantangan #173] Jika pola bilangan bertambah 6 setiap langkah mulai dari 9, berapakah suku ke-5?",
+        "options": [
+          "33",
+          "39",
+          "27",
+          "35"
+        ],
+        "answer": 0,
+        "explanation": "U5 = 9 + (5-1)×6 = 33"
+      },
+      {
+        "type": "essay",
+        "question": "Berapakah sisa pembagian dari 68 dibagi 6?",
+        "answer": "2",
+        "acceptedAnswers": [
+          "2"
+        ],
+        "explanation": "66 habis dibagi 6, sisanya 2."
+      },
+      {
+        "type": "mcq",
+        "question": "Ada 8 orang saling berjabat tangan satu kali. Berapa total jabat tangan?",
+        "options": [
+          "28",
+          "56",
+          "8",
+          "24"
+        ],
+        "answer": 0,
+        "explanation": "C(k,2) = k(k-1)/2 = 28"
+      },
+      {
+        "type": "essay",
+        "question": "Jika x + 1/x = 6, berapakah nilai x² + 1/x²? (Petunjuk: kuadratkan kedua ruas)",
+        "answer": "34",
+        "acceptedAnswers": [
+          "34"
+        ],
+        "explanation": "(x + 1/x)² = x² + 2 + 1/x² → x² + 1/x² = 36 - 2 = 34"
+      }
+    ],
+    "examQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Ujian Olimpiade Lv.173] Suku ke-6 dari barisan aritmatika a = 10, b = 7 adalah...",
+        "options": [
+          "45",
+          "52",
+          "38",
+          "40"
+        ],
+        "answer": 0,
+        "explanation": "U6 = 10 + 5×7 = 45"
+      },
+      {
+        "type": "essay",
+        "question": "Tentukan hasil modulo: 66 mod 9 =",
+        "answer": "3",
+        "acceptedAnswers": [
+          "3"
+        ],
+        "explanation": "63 kelipatan 9, sehingga sisanya 3."
+      },
+      {
+        "type": "mcq",
+        "question": "Berapa banyak diagonal pada segi-9 beraturan?",
+        "options": [
+          "27",
+          "54",
+          "9",
+          "31.5"
+        ],
+        "answer": 0,
+        "explanation": "Diagonal segi-k = k(k-3)/2 = 27"
+      },
+      {
+        "type": "essay",
+        "question": "Dengan ketaksamaan AM-GM, untuk a = 4 dan b = 9, berapakah nilai minimum (a+b)/2 dibanding √(ab)? Tulis nilai √(ab):",
+        "answer": "6",
+        "acceptedAnswers": [
+          "6"
+        ],
+        "explanation": "√(4 × 9) = √36 = 6 ≤ (4+9)/2 = 6,5."
+      },
+      {
+        "type": "mcq",
+        "question": "Jika 2 bilangan positif berjumlah 20, berapakah hasil kali terbesar yang mungkin?",
+        "options": [
+          "100",
+          "96",
+          "84",
+          "75"
+        ],
+        "answer": 0,
+        "explanation": "Hasil kali maksimum tercapai saat kedua bilangan sama besar: 10 × 10 = 100."
+      }
+    ]
+  },
+  {
+    "id": 174,
+    "tier": "Olimpiade",
+    "grade": "Tantangan Alpha (SD–Kuliah)",
+    "title": "Ketaksamaan AM-GM Dua Variabel",
+    "summary": "Soal pengayaan logika, pola bilangan, dan pemecahan masalah kreatif untuk melatih penalaran matematika di luar rumus hafalan.",
+    "formula": [
+      "Gunakan strategi: cari pola kecil, uji kasus sederhana, lalu umumkan rumusnya.",
+      "Periksa kembali apakah jawaban masuk akal secara satuan dan batas nilai."
+    ],
+    "requiredPracticeScore": 75,
+    "examDurationSeconds": 420,
+    "practiceQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Tantangan #174] Jika pola bilangan bertambah 7 setiap langkah mulai dari 10, berapakah suku ke-5?",
+        "options": [
+          "38",
+          "45",
+          "31",
+          "40"
+        ],
+        "answer": 0,
+        "explanation": "U5 = 10 + (5-1)×7 = 38"
+      },
+      {
+        "type": "essay",
+        "question": "Berapakah sisa pembagian dari 79 dibagi 7?",
+        "answer": "2",
+        "acceptedAnswers": [
+          "2"
+        ],
+        "explanation": "77 habis dibagi 7, sisanya 2."
+      },
+      {
+        "type": "mcq",
+        "question": "Ada 9 orang saling berjabat tangan satu kali. Berapa total jabat tangan?",
+        "options": [
+          "36",
+          "72",
+          "9",
+          "31.5"
+        ],
+        "answer": 0,
+        "explanation": "C(k,2) = k(k-1)/2 = 36"
+      },
+      {
+        "type": "essay",
+        "question": "Jika x + 1/x = 7, berapakah nilai x² + 1/x²? (Petunjuk: kuadratkan kedua ruas)",
+        "answer": "47",
+        "acceptedAnswers": [
+          "47"
+        ],
+        "explanation": "(x + 1/x)² = x² + 2 + 1/x² → x² + 1/x² = 49 - 2 = 47"
+      }
+    ],
+    "examQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Ujian Olimpiade Lv.174] Suku ke-6 dari barisan aritmatika a = 11, b = 8 adalah...",
+        "options": [
+          "51",
+          "59",
+          "43",
+          "46"
+        ],
+        "answer": 0,
+        "explanation": "U6 = 11 + 5×8 = 51"
+      },
+      {
+        "type": "essay",
+        "question": "Tentukan hasil modulo: 73 mod 10 =",
+        "answer": "3",
+        "acceptedAnswers": [
+          "3"
+        ],
+        "explanation": "70 kelipatan 10, sehingga sisanya 3."
+      },
+      {
+        "type": "mcq",
+        "question": "Berapa banyak diagonal pada segi-10 beraturan?",
+        "options": [
+          "35",
+          "70",
+          "10",
+          "40"
+        ],
+        "answer": 0,
+        "explanation": "Diagonal segi-k = k(k-3)/2 = 35"
+      },
+      {
+        "type": "essay",
+        "question": "Dengan ketaksamaan AM-GM, untuk a = 4 dan b = 9, berapakah nilai minimum (a+b)/2 dibanding √(ab)? Tulis nilai √(ab):",
+        "answer": "6",
+        "acceptedAnswers": [
+          "6"
+        ],
+        "explanation": "√(4 × 9) = √36 = 6 ≤ (4+9)/2 = 6,5."
+      },
+      {
+        "type": "mcq",
+        "question": "Jika 2 bilangan positif berjumlah 20, berapakah hasil kali terbesar yang mungkin?",
+        "options": [
+          "100",
+          "96",
+          "84",
+          "75"
+        ],
+        "answer": 0,
+        "explanation": "Hasil kali maksimum tercapai saat kedua bilangan sama besar: 10 × 10 = 100."
+      }
+    ]
+  },
+  {
+    "id": 175,
+    "tier": "Olimpiade",
+    "grade": "Tantangan Alpha (SD–Kuliah)",
+    "title": "Persamaan Berbentuk Akar Bersarang",
+    "summary": "Soal pengayaan logika, pola bilangan, dan pemecahan masalah kreatif untuk melatih penalaran matematika di luar rumus hafalan.",
+    "formula": [
+      "Gunakan strategi: cari pola kecil, uji kasus sederhana, lalu umumkan rumusnya.",
+      "Periksa kembali apakah jawaban masuk akal secara satuan dan batas nilai."
+    ],
+    "requiredPracticeScore": 75,
+    "examDurationSeconds": 420,
+    "practiceQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Tantangan #175] Jika pola bilangan bertambah 8 setiap langkah mulai dari 4, berapakah suku ke-5?",
+        "options": [
+          "36",
+          "44",
+          "28",
+          "38"
+        ],
+        "answer": 0,
+        "explanation": "U5 = 4 + (5-1)×8 = 36"
+      },
+      {
+        "type": "essay",
+        "question": "Berapakah sisa pembagian dari 90 dibagi 8?",
+        "answer": "2",
+        "acceptedAnswers": [
+          "2"
+        ],
+        "explanation": "88 habis dibagi 8, sisanya 2."
+      },
+      {
+        "type": "mcq",
+        "question": "Ada 10 orang saling berjabat tangan satu kali. Berapa total jabat tangan?",
+        "options": [
+          "45",
+          "90",
+          "10",
+          "40"
+        ],
+        "answer": 0,
+        "explanation": "C(k,2) = k(k-1)/2 = 45"
+      },
+      {
+        "type": "essay",
+        "question": "Jika x + 1/x = 8, berapakah nilai x² + 1/x²? (Petunjuk: kuadratkan kedua ruas)",
+        "answer": "62",
+        "acceptedAnswers": [
+          "62"
+        ],
+        "explanation": "(x + 1/x)² = x² + 2 + 1/x² → x² + 1/x² = 64 - 2 = 62"
+      }
+    ],
+    "examQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Ujian Olimpiade Lv.175] Suku ke-6 dari barisan aritmatika a = 5, b = 9 adalah...",
+        "options": [
+          "50",
+          "59",
+          "41",
+          "45"
+        ],
+        "answer": 0,
+        "explanation": "U6 = 5 + 5×9 = 50"
+      },
+      {
+        "type": "essay",
+        "question": "Tentukan hasil modulo: 31 mod 4 =",
+        "answer": "3",
+        "acceptedAnswers": [
+          "3"
+        ],
+        "explanation": "28 kelipatan 4, sehingga sisanya 3."
+      },
+      {
+        "type": "mcq",
+        "question": "Berapa banyak diagonal pada segi-11 beraturan?",
+        "options": [
+          "44",
+          "88",
+          "11",
+          "49.5"
+        ],
+        "answer": 0,
+        "explanation": "Diagonal segi-k = k(k-3)/2 = 44"
+      },
+      {
+        "type": "essay",
+        "question": "Dengan ketaksamaan AM-GM, untuk a = 4 dan b = 9, berapakah nilai minimum (a+b)/2 dibanding √(ab)? Tulis nilai √(ab):",
+        "answer": "6",
+        "acceptedAnswers": [
+          "6"
+        ],
+        "explanation": "√(4 × 9) = √36 = 6 ≤ (4+9)/2 = 6,5."
+      },
+      {
+        "type": "mcq",
+        "question": "Jika 2 bilangan positif berjumlah 20, berapakah hasil kali terbesar yang mungkin?",
+        "options": [
+          "100",
+          "96",
+          "84",
+          "75"
+        ],
+        "answer": 0,
+        "explanation": "Hasil kali maksimum tercapai saat kedua bilangan sama besar: 10 × 10 = 100."
+      }
+    ]
+  },
+  {
+    "id": 176,
+    "tier": "Olimpiade",
+    "grade": "Tantangan Alpha (SD–Kuliah)",
+    "title": "Fungsi Rekursif & Barisan Fibonacci",
+    "summary": "Soal pengayaan logika, pola bilangan, dan pemecahan masalah kreatif untuk melatih penalaran matematika di luar rumus hafalan.",
+    "formula": [
+      "Gunakan strategi: cari pola kecil, uji kasus sederhana, lalu umumkan rumusnya.",
+      "Periksa kembali apakah jawaban masuk akal secara satuan dan batas nilai."
+    ],
+    "requiredPracticeScore": 75,
+    "examDurationSeconds": 420,
+    "practiceQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Tantangan #176] Jika pola bilangan bertambah 9 setiap langkah mulai dari 5, berapakah suku ke-5?",
+        "options": [
+          "41",
+          "50",
+          "32",
+          "43"
+        ],
+        "answer": 0,
+        "explanation": "U5 = 5 + (5-1)×9 = 41"
+      },
+      {
+        "type": "essay",
+        "question": "Berapakah sisa pembagian dari 101 dibagi 9?",
+        "answer": "2",
+        "acceptedAnswers": [
+          "2"
+        ],
+        "explanation": "99 habis dibagi 9, sisanya 2."
+      },
+      {
+        "type": "mcq",
+        "question": "Ada 11 orang saling berjabat tangan satu kali. Berapa total jabat tangan?",
+        "options": [
+          "55",
+          "110",
+          "11",
+          "49.5"
+        ],
+        "answer": 0,
+        "explanation": "C(k,2) = k(k-1)/2 = 55"
+      },
+      {
+        "type": "essay",
+        "question": "Jika x + 1/x = 9, berapakah nilai x² + 1/x²? (Petunjuk: kuadratkan kedua ruas)",
+        "answer": "79",
+        "acceptedAnswers": [
+          "79"
+        ],
+        "explanation": "(x + 1/x)² = x² + 2 + 1/x² → x² + 1/x² = 81 - 2 = 79"
+      }
+    ],
+    "examQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Ujian Olimpiade Lv.176] Suku ke-6 dari barisan aritmatika a = 6, b = 10 adalah...",
+        "options": [
+          "56",
+          "66",
+          "46",
+          "51"
+        ],
+        "answer": 0,
+        "explanation": "U6 = 6 + 5×10 = 56"
+      },
+      {
+        "type": "essay",
+        "question": "Tentukan hasil modulo: 38 mod 5 =",
+        "answer": "3",
+        "acceptedAnswers": [
+          "3"
+        ],
+        "explanation": "35 kelipatan 5, sehingga sisanya 3."
+      },
+      {
+        "type": "mcq",
+        "question": "Berapa banyak diagonal pada segi-12 beraturan?",
+        "options": [
+          "54",
+          "108",
+          "12",
+          "60"
+        ],
+        "answer": 0,
+        "explanation": "Diagonal segi-k = k(k-3)/2 = 54"
+      },
+      {
+        "type": "essay",
+        "question": "Dengan ketaksamaan AM-GM, untuk a = 4 dan b = 9, berapakah nilai minimum (a+b)/2 dibanding √(ab)? Tulis nilai √(ab):",
+        "answer": "6",
+        "acceptedAnswers": [
+          "6"
+        ],
+        "explanation": "√(4 × 9) = √36 = 6 ≤ (4+9)/2 = 6,5."
+      },
+      {
+        "type": "mcq",
+        "question": "Jika 2 bilangan positif berjumlah 20, berapakah hasil kali terbesar yang mungkin?",
+        "options": [
+          "100",
+          "96",
+          "84",
+          "75"
+        ],
+        "answer": 0,
+        "explanation": "Hasil kali maksimum tercapai saat kedua bilangan sama besar: 10 × 10 = 100."
+      }
+    ]
+  },
+  {
+    "id": 177,
+    "tier": "Olimpiade",
+    "grade": "Tantangan Alpha (SD–Kuliah)",
+    "title": "Geometri Olimpiade: Sudut dalam Bintang & Poligon",
+    "summary": "Soal pengayaan logika, pola bilangan, dan pemecahan masalah kreatif untuk melatih penalaran matematika di luar rumus hafalan.",
+    "formula": [
+      "Gunakan strategi: cari pola kecil, uji kasus sederhana, lalu umumkan rumusnya.",
+      "Periksa kembali apakah jawaban masuk akal secara satuan dan batas nilai."
+    ],
+    "requiredPracticeScore": 75,
+    "examDurationSeconds": 420,
+    "practiceQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Tantangan #177] Jika pola bilangan bertambah 10 setiap langkah mulai dari 6, berapakah suku ke-5?",
+        "options": [
+          "46",
+          "56",
+          "36",
+          "48"
+        ],
+        "answer": 0,
+        "explanation": "U5 = 6 + (5-1)×10 = 46"
+      },
+      {
+        "type": "essay",
+        "question": "Berapakah sisa pembagian dari 112 dibagi 10?",
+        "answer": "2",
+        "acceptedAnswers": [
+          "2"
+        ],
+        "explanation": "110 habis dibagi 10, sisanya 2."
+      },
+      {
+        "type": "mcq",
+        "question": "Ada 12 orang saling berjabat tangan satu kali. Berapa total jabat tangan?",
+        "options": [
+          "66",
+          "132",
+          "12",
+          "60"
+        ],
+        "answer": 0,
+        "explanation": "C(k,2) = k(k-1)/2 = 66"
+      },
+      {
+        "type": "essay",
+        "question": "Jika x + 1/x = 10, berapakah nilai x² + 1/x²? (Petunjuk: kuadratkan kedua ruas)",
+        "answer": "98",
+        "acceptedAnswers": [
+          "98"
+        ],
+        "explanation": "(x + 1/x)² = x² + 2 + 1/x² → x² + 1/x² = 100 - 2 = 98"
+      }
+    ],
+    "examQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Ujian Olimpiade Lv.177] Suku ke-6 dari barisan aritmatika a = 7, b = 11 adalah...",
+        "options": [
+          "62",
+          "73",
+          "51",
+          "57"
+        ],
+        "answer": 0,
+        "explanation": "U6 = 7 + 5×11 = 62"
+      },
+      {
+        "type": "essay",
+        "question": "Tentukan hasil modulo: 45 mod 6 =",
+        "answer": "3",
+        "acceptedAnswers": [
+          "3"
+        ],
+        "explanation": "42 kelipatan 6, sehingga sisanya 3."
+      },
+      {
+        "type": "mcq",
+        "question": "Berapa banyak diagonal pada segi-13 beraturan?",
+        "options": [
+          "65",
+          "130",
+          "13",
+          "71.5"
+        ],
+        "answer": 0,
+        "explanation": "Diagonal segi-k = k(k-3)/2 = 65"
+      },
+      {
+        "type": "essay",
+        "question": "Dengan ketaksamaan AM-GM, untuk a = 4 dan b = 9, berapakah nilai minimum (a+b)/2 dibanding √(ab)? Tulis nilai √(ab):",
+        "answer": "6",
+        "acceptedAnswers": [
+          "6"
+        ],
+        "explanation": "√(4 × 9) = √36 = 6 ≤ (4+9)/2 = 6,5."
+      },
+      {
+        "type": "mcq",
+        "question": "Jika 2 bilangan positif berjumlah 20, berapakah hasil kali terbesar yang mungkin?",
+        "options": [
+          "100",
+          "96",
+          "84",
+          "75"
+        ],
+        "answer": 0,
+        "explanation": "Hasil kali maksimum tercapai saat kedua bilangan sama besar: 10 × 10 = 100."
+      }
+    ]
+  },
+  {
+    "id": 178,
+    "tier": "Olimpiade",
+    "grade": "Tantangan Alpha (SD–Kuliah)",
+    "title": "Luas Bangun Tak Beraturan (Metode Potong-Gabung)",
+    "summary": "Soal pengayaan logika, pola bilangan, dan pemecahan masalah kreatif untuk melatih penalaran matematika di luar rumus hafalan.",
+    "formula": [
+      "Gunakan strategi: cari pola kecil, uji kasus sederhana, lalu umumkan rumusnya.",
+      "Periksa kembali apakah jawaban masuk akal secara satuan dan batas nilai."
+    ],
+    "requiredPracticeScore": 75,
+    "examDurationSeconds": 420,
+    "practiceQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Tantangan #178] Jika pola bilangan bertambah 11 setiap langkah mulai dari 7, berapakah suku ke-5?",
+        "options": [
+          "51",
+          "62",
+          "40",
+          "53"
+        ],
+        "answer": 0,
+        "explanation": "U5 = 7 + (5-1)×11 = 51"
+      },
+      {
+        "type": "essay",
+        "question": "Berapakah sisa pembagian dari 123 dibagi 11?",
+        "answer": "2",
+        "acceptedAnswers": [
+          "2"
+        ],
+        "explanation": "121 habis dibagi 11, sisanya 2."
+      },
+      {
+        "type": "mcq",
+        "question": "Ada 13 orang saling berjabat tangan satu kali. Berapa total jabat tangan?",
+        "options": [
+          "78",
+          "156",
+          "13",
+          "71.5"
+        ],
+        "answer": 0,
+        "explanation": "C(k,2) = k(k-1)/2 = 78"
+      },
+      {
+        "type": "essay",
+        "question": "Jika x + 1/x = 11, berapakah nilai x² + 1/x²? (Petunjuk: kuadratkan kedua ruas)",
+        "answer": "119",
+        "acceptedAnswers": [
+          "119"
+        ],
+        "explanation": "(x + 1/x)² = x² + 2 + 1/x² → x² + 1/x² = 121 - 2 = 119"
+      }
+    ],
+    "examQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Ujian Olimpiade Lv.178] Suku ke-6 dari barisan aritmatika a = 8, b = 12 adalah...",
+        "options": [
+          "68",
+          "80",
+          "56",
+          "63"
+        ],
+        "answer": 0,
+        "explanation": "U6 = 8 + 5×12 = 68"
+      },
+      {
+        "type": "essay",
+        "question": "Tentukan hasil modulo: 52 mod 7 =",
+        "answer": "3",
+        "acceptedAnswers": [
+          "3"
+        ],
+        "explanation": "49 kelipatan 7, sehingga sisanya 3."
+      },
+      {
+        "type": "mcq",
+        "question": "Berapa banyak diagonal pada segi-14 beraturan?",
+        "options": [
+          "77",
+          "154",
+          "14",
+          "84"
+        ],
+        "answer": 0,
+        "explanation": "Diagonal segi-k = k(k-3)/2 = 77"
+      },
+      {
+        "type": "essay",
+        "question": "Dengan ketaksamaan AM-GM, untuk a = 4 dan b = 9, berapakah nilai minimum (a+b)/2 dibanding √(ab)? Tulis nilai √(ab):",
+        "answer": "6",
+        "acceptedAnswers": [
+          "6"
+        ],
+        "explanation": "√(4 × 9) = √36 = 6 ≤ (4+9)/2 = 6,5."
+      },
+      {
+        "type": "mcq",
+        "question": "Jika 2 bilangan positif berjumlah 20, berapakah hasil kali terbesar yang mungkin?",
+        "options": [
+          "100",
+          "96",
+          "84",
+          "75"
+        ],
+        "answer": 0,
+        "explanation": "Hasil kali maksimum tercapai saat kedua bilangan sama besar: 10 × 10 = 100."
+      }
+    ]
+  },
+  {
+    "id": 179,
+    "tier": "Olimpiade",
+    "grade": "Tantangan Alpha (SD–Kuliah)",
+    "title": "Perbandingan Luas Segitiga dengan Tinggi Sama",
+    "summary": "Soal pengayaan logika, pola bilangan, dan pemecahan masalah kreatif untuk melatih penalaran matematika di luar rumus hafalan.",
+    "formula": [
+      "Gunakan strategi: cari pola kecil, uji kasus sederhana, lalu umumkan rumusnya.",
+      "Periksa kembali apakah jawaban masuk akal secara satuan dan batas nilai."
+    ],
+    "requiredPracticeScore": 75,
+    "examDurationSeconds": 420,
+    "practiceQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Tantangan #179] Jika pola bilangan bertambah 3 setiap langkah mulai dari 8, berapakah suku ke-5?",
+        "options": [
+          "20",
+          "23",
+          "17",
+          "22"
+        ],
+        "answer": 0,
+        "explanation": "U5 = 8 + (5-1)×3 = 20"
+      },
+      {
+        "type": "essay",
+        "question": "Berapakah sisa pembagian dari 35 dibagi 3?",
+        "answer": "2",
+        "acceptedAnswers": [
+          "2"
+        ],
+        "explanation": "33 habis dibagi 3, sisanya 2."
+      },
+      {
+        "type": "mcq",
+        "question": "Ada 5 orang saling berjabat tangan satu kali. Berapa total jabat tangan?",
+        "options": [
+          "10",
+          "20",
+          "5",
+          "7.5"
+        ],
+        "answer": 0,
+        "explanation": "C(k,2) = k(k-1)/2 = 10"
+      },
+      {
+        "type": "essay",
+        "question": "Jika x + 1/x = 3, berapakah nilai x² + 1/x²? (Petunjuk: kuadratkan kedua ruas)",
+        "answer": "7",
+        "acceptedAnswers": [
+          "7"
+        ],
+        "explanation": "(x + 1/x)² = x² + 2 + 1/x² → x² + 1/x² = 9 - 2 = 7"
+      }
+    ],
+    "examQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Ujian Olimpiade Lv.179] Suku ke-6 dari barisan aritmatika a = 9, b = 4 adalah...",
+        "options": [
+          "29",
+          "33",
+          "25",
+          "24"
+        ],
+        "answer": 0,
+        "explanation": "U6 = 9 + 5×4 = 29"
+      },
+      {
+        "type": "essay",
+        "question": "Tentukan hasil modulo: 59 mod 8 =",
+        "answer": "3",
+        "acceptedAnswers": [
+          "3"
+        ],
+        "explanation": "56 kelipatan 8, sehingga sisanya 3."
+      },
+      {
+        "type": "mcq",
+        "question": "Berapa banyak diagonal pada segi-6 beraturan?",
+        "options": [
+          "9",
+          "18",
+          "6",
+          "12"
+        ],
+        "answer": 0,
+        "explanation": "Diagonal segi-k = k(k-3)/2 = 9"
+      },
+      {
+        "type": "essay",
+        "question": "Dengan ketaksamaan AM-GM, untuk a = 4 dan b = 9, berapakah nilai minimum (a+b)/2 dibanding √(ab)? Tulis nilai √(ab):",
+        "answer": "6",
+        "acceptedAnswers": [
+          "6"
+        ],
+        "explanation": "√(4 × 9) = √36 = 6 ≤ (4+9)/2 = 6,5."
+      },
+      {
+        "type": "mcq",
+        "question": "Jika 2 bilangan positif berjumlah 20, berapakah hasil kali terbesar yang mungkin?",
+        "options": [
+          "100",
+          "96",
+          "84",
+          "75"
+        ],
+        "answer": 0,
+        "explanation": "Hasil kali maksimum tercapai saat kedua bilangan sama besar: 10 × 10 = 100."
+      }
+    ]
+  },
+  {
+    "id": 180,
+    "tier": "Olimpiade",
+    "grade": "Tantangan Alpha (SD–Kuliah)",
+    "title": "Teorema Menelaus & Ceva Pengantar",
+    "summary": "Soal pengayaan logika, pola bilangan, dan pemecahan masalah kreatif untuk melatih penalaran matematika di luar rumus hafalan.",
+    "formula": [
+      "Gunakan strategi: cari pola kecil, uji kasus sederhana, lalu umumkan rumusnya.",
+      "Periksa kembali apakah jawaban masuk akal secara satuan dan batas nilai."
+    ],
+    "requiredPracticeScore": 75,
+    "examDurationSeconds": 420,
+    "practiceQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Tantangan #180] Jika pola bilangan bertambah 4 setiap langkah mulai dari 9, berapakah suku ke-5?",
+        "options": [
+          "25",
+          "29",
+          "21",
+          "27"
+        ],
+        "answer": 0,
+        "explanation": "U5 = 9 + (5-1)×4 = 25"
+      },
+      {
+        "type": "essay",
+        "question": "Berapakah sisa pembagian dari 46 dibagi 4?",
+        "answer": "2",
+        "acceptedAnswers": [
+          "2"
+        ],
+        "explanation": "44 habis dibagi 4, sisanya 2."
+      },
+      {
+        "type": "mcq",
+        "question": "Ada 6 orang saling berjabat tangan satu kali. Berapa total jabat tangan?",
+        "options": [
+          "15",
+          "30",
+          "6",
+          "12"
+        ],
+        "answer": 0,
+        "explanation": "C(k,2) = k(k-1)/2 = 15"
+      },
+      {
+        "type": "essay",
+        "question": "Jika x + 1/x = 4, berapakah nilai x² + 1/x²? (Petunjuk: kuadratkan kedua ruas)",
+        "answer": "14",
+        "acceptedAnswers": [
+          "14"
+        ],
+        "explanation": "(x + 1/x)² = x² + 2 + 1/x² → x² + 1/x² = 16 - 2 = 14"
+      }
+    ],
+    "examQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Ujian Olimpiade Lv.180] Suku ke-6 dari barisan aritmatika a = 10, b = 5 adalah...",
+        "options": [
+          "35",
+          "40",
+          "30",
+          "30"
+        ],
+        "answer": 0,
+        "explanation": "U6 = 10 + 5×5 = 35"
+      },
+      {
+        "type": "essay",
+        "question": "Tentukan hasil modulo: 66 mod 9 =",
+        "answer": "3",
+        "acceptedAnswers": [
+          "3"
+        ],
+        "explanation": "63 kelipatan 9, sehingga sisanya 3."
+      },
+      {
+        "type": "mcq",
+        "question": "Berapa banyak diagonal pada segi-7 beraturan?",
+        "options": [
+          "14",
+          "28",
+          "7",
+          "17.5"
+        ],
+        "answer": 0,
+        "explanation": "Diagonal segi-k = k(k-3)/2 = 14"
+      },
+      {
+        "type": "essay",
+        "question": "Dengan ketaksamaan AM-GM, untuk a = 4 dan b = 9, berapakah nilai minimum (a+b)/2 dibanding √(ab)? Tulis nilai √(ab):",
+        "answer": "6",
+        "acceptedAnswers": [
+          "6"
+        ],
+        "explanation": "√(4 × 9) = √36 = 6 ≤ (4+9)/2 = 6,5."
+      },
+      {
+        "type": "mcq",
+        "question": "Jika 2 bilangan positif berjumlah 20, berapakah hasil kali terbesar yang mungkin?",
+        "options": [
+          "100",
+          "96",
+          "84",
+          "75"
+        ],
+        "answer": 0,
+        "explanation": "Hasil kali maksimum tercapai saat kedua bilangan sama besar: 10 × 10 = 100."
+      }
+    ]
+  },
+  {
+    "id": 181,
+    "tier": "Olimpiade",
+    "grade": "Tantangan Alpha (SD–Kuliah)",
+    "title": "Lingkaran & Tali Busur Berpotongan",
+    "summary": "Soal pengayaan logika, pola bilangan, dan pemecahan masalah kreatif untuk melatih penalaran matematika di luar rumus hafalan.",
+    "formula": [
+      "Gunakan strategi: cari pola kecil, uji kasus sederhana, lalu umumkan rumusnya.",
+      "Periksa kembali apakah jawaban masuk akal secara satuan dan batas nilai."
+    ],
+    "requiredPracticeScore": 75,
+    "examDurationSeconds": 420,
+    "practiceQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Tantangan #181] Jika pola bilangan bertambah 5 setiap langkah mulai dari 10, berapakah suku ke-5?",
+        "options": [
+          "30",
+          "35",
+          "25",
+          "32"
+        ],
+        "answer": 0,
+        "explanation": "U5 = 10 + (5-1)×5 = 30"
+      },
+      {
+        "type": "essay",
+        "question": "Berapakah sisa pembagian dari 57 dibagi 5?",
+        "answer": "2",
+        "acceptedAnswers": [
+          "2"
+        ],
+        "explanation": "55 habis dibagi 5, sisanya 2."
+      },
+      {
+        "type": "mcq",
+        "question": "Ada 7 orang saling berjabat tangan satu kali. Berapa total jabat tangan?",
+        "options": [
+          "21",
+          "42",
+          "7",
+          "17.5"
+        ],
+        "answer": 0,
+        "explanation": "C(k,2) = k(k-1)/2 = 21"
+      },
+      {
+        "type": "essay",
+        "question": "Jika x + 1/x = 5, berapakah nilai x² + 1/x²? (Petunjuk: kuadratkan kedua ruas)",
+        "answer": "23",
+        "acceptedAnswers": [
+          "23"
+        ],
+        "explanation": "(x + 1/x)² = x² + 2 + 1/x² → x² + 1/x² = 25 - 2 = 23"
+      }
+    ],
+    "examQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Ujian Olimpiade Lv.181] Suku ke-6 dari barisan aritmatika a = 11, b = 6 adalah...",
+        "options": [
+          "41",
+          "47",
+          "35",
+          "36"
+        ],
+        "answer": 0,
+        "explanation": "U6 = 11 + 5×6 = 41"
+      },
+      {
+        "type": "essay",
+        "question": "Tentukan hasil modulo: 73 mod 10 =",
+        "answer": "3",
+        "acceptedAnswers": [
+          "3"
+        ],
+        "explanation": "70 kelipatan 10, sehingga sisanya 3."
+      },
+      {
+        "type": "mcq",
+        "question": "Berapa banyak diagonal pada segi-8 beraturan?",
+        "options": [
+          "20",
+          "40",
+          "8",
+          "24"
+        ],
+        "answer": 0,
+        "explanation": "Diagonal segi-k = k(k-3)/2 = 20"
+      },
+      {
+        "type": "essay",
+        "question": "Dengan ketaksamaan AM-GM, untuk a = 4 dan b = 9, berapakah nilai minimum (a+b)/2 dibanding √(ab)? Tulis nilai √(ab):",
+        "answer": "6",
+        "acceptedAnswers": [
+          "6"
+        ],
+        "explanation": "√(4 × 9) = √36 = 6 ≤ (4+9)/2 = 6,5."
+      },
+      {
+        "type": "mcq",
+        "question": "Jika 2 bilangan positif berjumlah 20, berapakah hasil kali terbesar yang mungkin?",
+        "options": [
+          "100",
+          "96",
+          "84",
+          "75"
+        ],
+        "answer": 0,
+        "explanation": "Hasil kali maksimum tercapai saat kedua bilangan sama besar: 10 × 10 = 100."
+      }
+    ]
+  },
+  {
+    "id": 182,
+    "tier": "Olimpiade",
+    "grade": "Tantangan Alpha (SD–Kuliah)",
+    "title": "Jarak Terpendek pada Permukaan Balok",
+    "summary": "Soal pengayaan logika, pola bilangan, dan pemecahan masalah kreatif untuk melatih penalaran matematika di luar rumus hafalan.",
+    "formula": [
+      "Gunakan strategi: cari pola kecil, uji kasus sederhana, lalu umumkan rumusnya.",
+      "Periksa kembali apakah jawaban masuk akal secara satuan dan batas nilai."
+    ],
+    "requiredPracticeScore": 75,
+    "examDurationSeconds": 420,
+    "practiceQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Tantangan #182] Jika pola bilangan bertambah 6 setiap langkah mulai dari 4, berapakah suku ke-5?",
+        "options": [
+          "28",
+          "34",
+          "22",
+          "30"
+        ],
+        "answer": 0,
+        "explanation": "U5 = 4 + (5-1)×6 = 28"
+      },
+      {
+        "type": "essay",
+        "question": "Berapakah sisa pembagian dari 68 dibagi 6?",
+        "answer": "2",
+        "acceptedAnswers": [
+          "2"
+        ],
+        "explanation": "66 habis dibagi 6, sisanya 2."
+      },
+      {
+        "type": "mcq",
+        "question": "Ada 8 orang saling berjabat tangan satu kali. Berapa total jabat tangan?",
+        "options": [
+          "28",
+          "56",
+          "8",
+          "24"
+        ],
+        "answer": 0,
+        "explanation": "C(k,2) = k(k-1)/2 = 28"
+      },
+      {
+        "type": "essay",
+        "question": "Jika x + 1/x = 6, berapakah nilai x² + 1/x²? (Petunjuk: kuadratkan kedua ruas)",
+        "answer": "34",
+        "acceptedAnswers": [
+          "34"
+        ],
+        "explanation": "(x + 1/x)² = x² + 2 + 1/x² → x² + 1/x² = 36 - 2 = 34"
+      }
+    ],
+    "examQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Ujian Olimpiade Lv.182] Suku ke-6 dari barisan aritmatika a = 5, b = 7 adalah...",
+        "options": [
+          "40",
+          "47",
+          "33",
+          "35"
+        ],
+        "answer": 0,
+        "explanation": "U6 = 5 + 5×7 = 40"
+      },
+      {
+        "type": "essay",
+        "question": "Tentukan hasil modulo: 31 mod 4 =",
+        "answer": "3",
+        "acceptedAnswers": [
+          "3"
+        ],
+        "explanation": "28 kelipatan 4, sehingga sisanya 3."
+      },
+      {
+        "type": "mcq",
+        "question": "Berapa banyak diagonal pada segi-9 beraturan?",
+        "options": [
+          "27",
+          "54",
+          "9",
+          "31.5"
+        ],
+        "answer": 0,
+        "explanation": "Diagonal segi-k = k(k-3)/2 = 27"
+      },
+      {
+        "type": "essay",
+        "question": "Dengan ketaksamaan AM-GM, untuk a = 4 dan b = 9, berapakah nilai minimum (a+b)/2 dibanding √(ab)? Tulis nilai √(ab):",
+        "answer": "6",
+        "acceptedAnswers": [
+          "6"
+        ],
+        "explanation": "√(4 × 9) = √36 = 6 ≤ (4+9)/2 = 6,5."
+      },
+      {
+        "type": "mcq",
+        "question": "Jika 2 bilangan positif berjumlah 20, berapakah hasil kali terbesar yang mungkin?",
+        "options": [
+          "100",
+          "96",
+          "84",
+          "75"
+        ],
+        "answer": 0,
+        "explanation": "Hasil kali maksimum tercapai saat kedua bilangan sama besar: 10 × 10 = 100."
+      }
+    ]
+  },
+  {
+    "id": 183,
+    "tier": "Olimpiade",
+    "grade": "Tantangan Alpha (SD–Kuliah)",
+    "title": "Logika Deduktif: Ksatria & Pembohong",
+    "summary": "Soal pengayaan logika, pola bilangan, dan pemecahan masalah kreatif untuk melatih penalaran matematika di luar rumus hafalan.",
+    "formula": [
+      "Gunakan strategi: cari pola kecil, uji kasus sederhana, lalu umumkan rumusnya.",
+      "Periksa kembali apakah jawaban masuk akal secara satuan dan batas nilai."
+    ],
+    "requiredPracticeScore": 75,
+    "examDurationSeconds": 420,
+    "practiceQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Tantangan #183] Jika pola bilangan bertambah 7 setiap langkah mulai dari 5, berapakah suku ke-5?",
+        "options": [
+          "33",
+          "40",
+          "26",
+          "35"
+        ],
+        "answer": 0,
+        "explanation": "U5 = 5 + (5-1)×7 = 33"
+      },
+      {
+        "type": "essay",
+        "question": "Berapakah sisa pembagian dari 79 dibagi 7?",
+        "answer": "2",
+        "acceptedAnswers": [
+          "2"
+        ],
+        "explanation": "77 habis dibagi 7, sisanya 2."
+      },
+      {
+        "type": "mcq",
+        "question": "Ada 9 orang saling berjabat tangan satu kali. Berapa total jabat tangan?",
+        "options": [
+          "36",
+          "72",
+          "9",
+          "31.5"
+        ],
+        "answer": 0,
+        "explanation": "C(k,2) = k(k-1)/2 = 36"
+      },
+      {
+        "type": "essay",
+        "question": "Jika x + 1/x = 7, berapakah nilai x² + 1/x²? (Petunjuk: kuadratkan kedua ruas)",
+        "answer": "47",
+        "acceptedAnswers": [
+          "47"
+        ],
+        "explanation": "(x + 1/x)² = x² + 2 + 1/x² → x² + 1/x² = 49 - 2 = 47"
+      }
+    ],
+    "examQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Ujian Olimpiade Lv.183] Suku ke-6 dari barisan aritmatika a = 6, b = 8 adalah...",
+        "options": [
+          "46",
+          "54",
+          "38",
+          "41"
+        ],
+        "answer": 0,
+        "explanation": "U6 = 6 + 5×8 = 46"
+      },
+      {
+        "type": "essay",
+        "question": "Tentukan hasil modulo: 38 mod 5 =",
+        "answer": "3",
+        "acceptedAnswers": [
+          "3"
+        ],
+        "explanation": "35 kelipatan 5, sehingga sisanya 3."
+      },
+      {
+        "type": "mcq",
+        "question": "Berapa banyak diagonal pada segi-10 beraturan?",
+        "options": [
+          "35",
+          "70",
+          "10",
+          "40"
+        ],
+        "answer": 0,
+        "explanation": "Diagonal segi-k = k(k-3)/2 = 35"
+      },
+      {
+        "type": "essay",
+        "question": "Dengan ketaksamaan AM-GM, untuk a = 4 dan b = 9, berapakah nilai minimum (a+b)/2 dibanding √(ab)? Tulis nilai √(ab):",
+        "answer": "6",
+        "acceptedAnswers": [
+          "6"
+        ],
+        "explanation": "√(4 × 9) = √36 = 6 ≤ (4+9)/2 = 6,5."
+      },
+      {
+        "type": "mcq",
+        "question": "Jika 2 bilangan positif berjumlah 20, berapakah hasil kali terbesar yang mungkin?",
+        "options": [
+          "100",
+          "96",
+          "84",
+          "75"
+        ],
+        "answer": 0,
+        "explanation": "Hasil kali maksimum tercapai saat kedua bilangan sama besar: 10 × 10 = 100."
+      }
+    ]
+  },
+  {
+    "id": 184,
+    "tier": "Olimpiade",
+    "grade": "Tantangan Alpha (SD–Kuliah)",
+    "title": "Teka-teki Penimbangan & Strategi Optimal",
+    "summary": "Soal pengayaan logika, pola bilangan, dan pemecahan masalah kreatif untuk melatih penalaran matematika di luar rumus hafalan.",
+    "formula": [
+      "Gunakan strategi: cari pola kecil, uji kasus sederhana, lalu umumkan rumusnya.",
+      "Periksa kembali apakah jawaban masuk akal secara satuan dan batas nilai."
+    ],
+    "requiredPracticeScore": 75,
+    "examDurationSeconds": 420,
+    "practiceQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Tantangan #184] Jika pola bilangan bertambah 8 setiap langkah mulai dari 6, berapakah suku ke-5?",
+        "options": [
+          "38",
+          "46",
+          "30",
+          "40"
+        ],
+        "answer": 0,
+        "explanation": "U5 = 6 + (5-1)×8 = 38"
+      },
+      {
+        "type": "essay",
+        "question": "Berapakah sisa pembagian dari 90 dibagi 8?",
+        "answer": "2",
+        "acceptedAnswers": [
+          "2"
+        ],
+        "explanation": "88 habis dibagi 8, sisanya 2."
+      },
+      {
+        "type": "mcq",
+        "question": "Ada 10 orang saling berjabat tangan satu kali. Berapa total jabat tangan?",
+        "options": [
+          "45",
+          "90",
+          "10",
+          "40"
+        ],
+        "answer": 0,
+        "explanation": "C(k,2) = k(k-1)/2 = 45"
+      },
+      {
+        "type": "essay",
+        "question": "Jika x + 1/x = 8, berapakah nilai x² + 1/x²? (Petunjuk: kuadratkan kedua ruas)",
+        "answer": "62",
+        "acceptedAnswers": [
+          "62"
+        ],
+        "explanation": "(x + 1/x)² = x² + 2 + 1/x² → x² + 1/x² = 64 - 2 = 62"
+      }
+    ],
+    "examQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Ujian Olimpiade Lv.184] Suku ke-6 dari barisan aritmatika a = 7, b = 9 adalah...",
+        "options": [
+          "52",
+          "61",
+          "43",
+          "47"
+        ],
+        "answer": 0,
+        "explanation": "U6 = 7 + 5×9 = 52"
+      },
+      {
+        "type": "essay",
+        "question": "Tentukan hasil modulo: 45 mod 6 =",
+        "answer": "3",
+        "acceptedAnswers": [
+          "3"
+        ],
+        "explanation": "42 kelipatan 6, sehingga sisanya 3."
+      },
+      {
+        "type": "mcq",
+        "question": "Berapa banyak diagonal pada segi-11 beraturan?",
+        "options": [
+          "44",
+          "88",
+          "11",
+          "49.5"
+        ],
+        "answer": 0,
+        "explanation": "Diagonal segi-k = k(k-3)/2 = 44"
+      },
+      {
+        "type": "essay",
+        "question": "Dengan ketaksamaan AM-GM, untuk a = 4 dan b = 9, berapakah nilai minimum (a+b)/2 dibanding √(ab)? Tulis nilai √(ab):",
+        "answer": "6",
+        "acceptedAnswers": [
+          "6"
+        ],
+        "explanation": "√(4 × 9) = √36 = 6 ≤ (4+9)/2 = 6,5."
+      },
+      {
+        "type": "mcq",
+        "question": "Jika 2 bilangan positif berjumlah 20, berapakah hasil kali terbesar yang mungkin?",
+        "options": [
+          "100",
+          "96",
+          "84",
+          "75"
+        ],
+        "answer": 0,
+        "explanation": "Hasil kali maksimum tercapai saat kedua bilangan sama besar: 10 × 10 = 100."
+      }
+    ]
+  },
+  {
+    "id": 185,
+    "tier": "Olimpiade",
+    "grade": "Tantangan Alpha (SD–Kuliah)",
+    "title": "Kriptaritma: Menemukan Angka Tersembunyi",
+    "summary": "Soal pengayaan logika, pola bilangan, dan pemecahan masalah kreatif untuk melatih penalaran matematika di luar rumus hafalan.",
+    "formula": [
+      "Gunakan strategi: cari pola kecil, uji kasus sederhana, lalu umumkan rumusnya.",
+      "Periksa kembali apakah jawaban masuk akal secara satuan dan batas nilai."
+    ],
+    "requiredPracticeScore": 75,
+    "examDurationSeconds": 420,
+    "practiceQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Tantangan #185] Jika pola bilangan bertambah 9 setiap langkah mulai dari 7, berapakah suku ke-5?",
+        "options": [
+          "43",
+          "52",
+          "34",
+          "45"
+        ],
+        "answer": 0,
+        "explanation": "U5 = 7 + (5-1)×9 = 43"
+      },
+      {
+        "type": "essay",
+        "question": "Berapakah sisa pembagian dari 101 dibagi 9?",
+        "answer": "2",
+        "acceptedAnswers": [
+          "2"
+        ],
+        "explanation": "99 habis dibagi 9, sisanya 2."
+      },
+      {
+        "type": "mcq",
+        "question": "Ada 11 orang saling berjabat tangan satu kali. Berapa total jabat tangan?",
+        "options": [
+          "55",
+          "110",
+          "11",
+          "49.5"
+        ],
+        "answer": 0,
+        "explanation": "C(k,2) = k(k-1)/2 = 55"
+      },
+      {
+        "type": "essay",
+        "question": "Jika x + 1/x = 9, berapakah nilai x² + 1/x²? (Petunjuk: kuadratkan kedua ruas)",
+        "answer": "79",
+        "acceptedAnswers": [
+          "79"
+        ],
+        "explanation": "(x + 1/x)² = x² + 2 + 1/x² → x² + 1/x² = 81 - 2 = 79"
+      }
+    ],
+    "examQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Ujian Olimpiade Lv.185] Suku ke-6 dari barisan aritmatika a = 8, b = 10 adalah...",
+        "options": [
+          "58",
+          "68",
+          "48",
+          "53"
+        ],
+        "answer": 0,
+        "explanation": "U6 = 8 + 5×10 = 58"
+      },
+      {
+        "type": "essay",
+        "question": "Tentukan hasil modulo: 52 mod 7 =",
+        "answer": "3",
+        "acceptedAnswers": [
+          "3"
+        ],
+        "explanation": "49 kelipatan 7, sehingga sisanya 3."
+      },
+      {
+        "type": "mcq",
+        "question": "Berapa banyak diagonal pada segi-12 beraturan?",
+        "options": [
+          "54",
+          "108",
+          "12",
+          "60"
+        ],
+        "answer": 0,
+        "explanation": "Diagonal segi-k = k(k-3)/2 = 54"
+      },
+      {
+        "type": "essay",
+        "question": "Dengan ketaksamaan AM-GM, untuk a = 4 dan b = 9, berapakah nilai minimum (a+b)/2 dibanding √(ab)? Tulis nilai √(ab):",
+        "answer": "6",
+        "acceptedAnswers": [
+          "6"
+        ],
+        "explanation": "√(4 × 9) = √36 = 6 ≤ (4+9)/2 = 6,5."
+      },
+      {
+        "type": "mcq",
+        "question": "Jika 2 bilangan positif berjumlah 20, berapakah hasil kali terbesar yang mungkin?",
+        "options": [
+          "100",
+          "96",
+          "84",
+          "75"
+        ],
+        "answer": 0,
+        "explanation": "Hasil kali maksimum tercapai saat kedua bilangan sama besar: 10 × 10 = 100."
+      }
+    ]
+  },
+  {
+    "id": 186,
+    "tier": "Olimpiade",
+    "grade": "Tantangan Alpha (SD–Kuliah)",
+    "title": "Basis Bilangan (Biner, Oktal, Heksadesimal)",
+    "summary": "Soal pengayaan logika, pola bilangan, dan pemecahan masalah kreatif untuk melatih penalaran matematika di luar rumus hafalan.",
+    "formula": [
+      "Gunakan strategi: cari pola kecil, uji kasus sederhana, lalu umumkan rumusnya.",
+      "Periksa kembali apakah jawaban masuk akal secara satuan dan batas nilai."
+    ],
+    "requiredPracticeScore": 75,
+    "examDurationSeconds": 420,
+    "practiceQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Tantangan #186] Jika pola bilangan bertambah 10 setiap langkah mulai dari 8, berapakah suku ke-5?",
+        "options": [
+          "48",
+          "58",
+          "38",
+          "50"
+        ],
+        "answer": 0,
+        "explanation": "U5 = 8 + (5-1)×10 = 48"
+      },
+      {
+        "type": "essay",
+        "question": "Berapakah sisa pembagian dari 112 dibagi 10?",
+        "answer": "2",
+        "acceptedAnswers": [
+          "2"
+        ],
+        "explanation": "110 habis dibagi 10, sisanya 2."
+      },
+      {
+        "type": "mcq",
+        "question": "Ada 12 orang saling berjabat tangan satu kali. Berapa total jabat tangan?",
+        "options": [
+          "66",
+          "132",
+          "12",
+          "60"
+        ],
+        "answer": 0,
+        "explanation": "C(k,2) = k(k-1)/2 = 66"
+      },
+      {
+        "type": "essay",
+        "question": "Jika x + 1/x = 10, berapakah nilai x² + 1/x²? (Petunjuk: kuadratkan kedua ruas)",
+        "answer": "98",
+        "acceptedAnswers": [
+          "98"
+        ],
+        "explanation": "(x + 1/x)² = x² + 2 + 1/x² → x² + 1/x² = 100 - 2 = 98"
+      }
+    ],
+    "examQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Ujian Olimpiade Lv.186] Suku ke-6 dari barisan aritmatika a = 9, b = 11 adalah...",
+        "options": [
+          "64",
+          "75",
+          "53",
+          "59"
+        ],
+        "answer": 0,
+        "explanation": "U6 = 9 + 5×11 = 64"
+      },
+      {
+        "type": "essay",
+        "question": "Tentukan hasil modulo: 59 mod 8 =",
+        "answer": "3",
+        "acceptedAnswers": [
+          "3"
+        ],
+        "explanation": "56 kelipatan 8, sehingga sisanya 3."
+      },
+      {
+        "type": "mcq",
+        "question": "Berapa banyak diagonal pada segi-13 beraturan?",
+        "options": [
+          "65",
+          "130",
+          "13",
+          "71.5"
+        ],
+        "answer": 0,
+        "explanation": "Diagonal segi-k = k(k-3)/2 = 65"
+      },
+      {
+        "type": "essay",
+        "question": "Dengan ketaksamaan AM-GM, untuk a = 4 dan b = 9, berapakah nilai minimum (a+b)/2 dibanding √(ab)? Tulis nilai √(ab):",
+        "answer": "6",
+        "acceptedAnswers": [
+          "6"
+        ],
+        "explanation": "√(4 × 9) = √36 = 6 ≤ (4+9)/2 = 6,5."
+      },
+      {
+        "type": "mcq",
+        "question": "Jika 2 bilangan positif berjumlah 20, berapakah hasil kali terbesar yang mungkin?",
+        "options": [
+          "100",
+          "96",
+          "84",
+          "75"
+        ],
+        "answer": 0,
+        "explanation": "Hasil kali maksimum tercapai saat kedua bilangan sama besar: 10 × 10 = 100."
+      }
+    ]
+  },
+  {
+    "id": 187,
+    "tier": "Olimpiade",
+    "grade": "Tantangan Alpha (SD–Kuliah)",
+    "title": "Induksi Matematika Dasar",
+    "summary": "Soal pengayaan logika, pola bilangan, dan pemecahan masalah kreatif untuk melatih penalaran matematika di luar rumus hafalan.",
+    "formula": [
+      "Gunakan strategi: cari pola kecil, uji kasus sederhana, lalu umumkan rumusnya.",
+      "Periksa kembali apakah jawaban masuk akal secara satuan dan batas nilai."
+    ],
+    "requiredPracticeScore": 75,
+    "examDurationSeconds": 420,
+    "practiceQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Tantangan #187] Jika pola bilangan bertambah 11 setiap langkah mulai dari 9, berapakah suku ke-5?",
+        "options": [
+          "53",
+          "64",
+          "42",
+          "55"
+        ],
+        "answer": 0,
+        "explanation": "U5 = 9 + (5-1)×11 = 53"
+      },
+      {
+        "type": "essay",
+        "question": "Berapakah sisa pembagian dari 123 dibagi 11?",
+        "answer": "2",
+        "acceptedAnswers": [
+          "2"
+        ],
+        "explanation": "121 habis dibagi 11, sisanya 2."
+      },
+      {
+        "type": "mcq",
+        "question": "Ada 13 orang saling berjabat tangan satu kali. Berapa total jabat tangan?",
+        "options": [
+          "78",
+          "156",
+          "13",
+          "71.5"
+        ],
+        "answer": 0,
+        "explanation": "C(k,2) = k(k-1)/2 = 78"
+      },
+      {
+        "type": "essay",
+        "question": "Jika x + 1/x = 11, berapakah nilai x² + 1/x²? (Petunjuk: kuadratkan kedua ruas)",
+        "answer": "119",
+        "acceptedAnswers": [
+          "119"
+        ],
+        "explanation": "(x + 1/x)² = x² + 2 + 1/x² → x² + 1/x² = 121 - 2 = 119"
+      }
+    ],
+    "examQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Ujian Olimpiade Lv.187] Suku ke-6 dari barisan aritmatika a = 10, b = 12 adalah...",
+        "options": [
+          "70",
+          "82",
+          "58",
+          "65"
+        ],
+        "answer": 0,
+        "explanation": "U6 = 10 + 5×12 = 70"
+      },
+      {
+        "type": "essay",
+        "question": "Tentukan hasil modulo: 66 mod 9 =",
+        "answer": "3",
+        "acceptedAnswers": [
+          "3"
+        ],
+        "explanation": "63 kelipatan 9, sehingga sisanya 3."
+      },
+      {
+        "type": "mcq",
+        "question": "Berapa banyak diagonal pada segi-14 beraturan?",
+        "options": [
+          "77",
+          "154",
+          "14",
+          "84"
+        ],
+        "answer": 0,
+        "explanation": "Diagonal segi-k = k(k-3)/2 = 77"
+      },
+      {
+        "type": "essay",
+        "question": "Dengan ketaksamaan AM-GM, untuk a = 4 dan b = 9, berapakah nilai minimum (a+b)/2 dibanding √(ab)? Tulis nilai √(ab):",
+        "answer": "6",
+        "acceptedAnswers": [
+          "6"
+        ],
+        "explanation": "√(4 × 9) = √36 = 6 ≤ (4+9)/2 = 6,5."
+      },
+      {
+        "type": "mcq",
+        "question": "Jika 2 bilangan positif berjumlah 20, berapakah hasil kali terbesar yang mungkin?",
+        "options": [
+          "100",
+          "96",
+          "84",
+          "75"
+        ],
+        "answer": 0,
+        "explanation": "Hasil kali maksimum tercapai saat kedua bilangan sama besar: 10 × 10 = 100."
+      }
+    ]
+  },
+  {
+    "id": 188,
+    "tier": "Olimpiade",
+    "grade": "Tantangan Alpha (SD–Kuliah)",
+    "title": "Teori Graf: Lintasan Euler & Jembatan Konigsberg",
+    "summary": "Soal pengayaan logika, pola bilangan, dan pemecahan masalah kreatif untuk melatih penalaran matematika di luar rumus hafalan.",
+    "formula": [
+      "Gunakan strategi: cari pola kecil, uji kasus sederhana, lalu umumkan rumusnya.",
+      "Periksa kembali apakah jawaban masuk akal secara satuan dan batas nilai."
+    ],
+    "requiredPracticeScore": 75,
+    "examDurationSeconds": 420,
+    "practiceQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Tantangan #188] Jika pola bilangan bertambah 3 setiap langkah mulai dari 10, berapakah suku ke-5?",
+        "options": [
+          "22",
+          "25",
+          "19",
+          "24"
+        ],
+        "answer": 0,
+        "explanation": "U5 = 10 + (5-1)×3 = 22"
+      },
+      {
+        "type": "essay",
+        "question": "Berapakah sisa pembagian dari 35 dibagi 3?",
+        "answer": "2",
+        "acceptedAnswers": [
+          "2"
+        ],
+        "explanation": "33 habis dibagi 3, sisanya 2."
+      },
+      {
+        "type": "mcq",
+        "question": "Ada 5 orang saling berjabat tangan satu kali. Berapa total jabat tangan?",
+        "options": [
+          "10",
+          "20",
+          "5",
+          "7.5"
+        ],
+        "answer": 0,
+        "explanation": "C(k,2) = k(k-1)/2 = 10"
+      },
+      {
+        "type": "essay",
+        "question": "Jika x + 1/x = 3, berapakah nilai x² + 1/x²? (Petunjuk: kuadratkan kedua ruas)",
+        "answer": "7",
+        "acceptedAnswers": [
+          "7"
+        ],
+        "explanation": "(x + 1/x)² = x² + 2 + 1/x² → x² + 1/x² = 9 - 2 = 7"
+      }
+    ],
+    "examQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Ujian Olimpiade Lv.188] Suku ke-6 dari barisan aritmatika a = 11, b = 4 adalah...",
+        "options": [
+          "31",
+          "35",
+          "27",
+          "26"
+        ],
+        "answer": 0,
+        "explanation": "U6 = 11 + 5×4 = 31"
+      },
+      {
+        "type": "essay",
+        "question": "Tentukan hasil modulo: 73 mod 10 =",
+        "answer": "3",
+        "acceptedAnswers": [
+          "3"
+        ],
+        "explanation": "70 kelipatan 10, sehingga sisanya 3."
+      },
+      {
+        "type": "mcq",
+        "question": "Berapa banyak diagonal pada segi-6 beraturan?",
+        "options": [
+          "9",
+          "18",
+          "6",
+          "12"
+        ],
+        "answer": 0,
+        "explanation": "Diagonal segi-k = k(k-3)/2 = 9"
+      },
+      {
+        "type": "essay",
+        "question": "Dengan ketaksamaan AM-GM, untuk a = 4 dan b = 9, berapakah nilai minimum (a+b)/2 dibanding √(ab)? Tulis nilai √(ab):",
+        "answer": "6",
+        "acceptedAnswers": [
+          "6"
+        ],
+        "explanation": "√(4 × 9) = √36 = 6 ≤ (4+9)/2 = 6,5."
+      },
+      {
+        "type": "mcq",
+        "question": "Jika 2 bilangan positif berjumlah 20, berapakah hasil kali terbesar yang mungkin?",
+        "options": [
+          "100",
+          "96",
+          "84",
+          "75"
+        ],
+        "answer": 0,
+        "explanation": "Hasil kali maksimum tercapai saat kedua bilangan sama besar: 10 × 10 = 100."
+      }
+    ]
+  },
+  {
+    "id": 189,
+    "tier": "Olimpiade",
+    "grade": "Tantangan Alpha (SD–Kuliah)",
+    "title": "Pewarnaan Graf & Masalah Penjadwalan",
+    "summary": "Soal pengayaan logika, pola bilangan, dan pemecahan masalah kreatif untuk melatih penalaran matematika di luar rumus hafalan.",
+    "formula": [
+      "Gunakan strategi: cari pola kecil, uji kasus sederhana, lalu umumkan rumusnya.",
+      "Periksa kembali apakah jawaban masuk akal secara satuan dan batas nilai."
+    ],
+    "requiredPracticeScore": 75,
+    "examDurationSeconds": 420,
+    "practiceQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Tantangan #189] Jika pola bilangan bertambah 4 setiap langkah mulai dari 4, berapakah suku ke-5?",
+        "options": [
+          "20",
+          "24",
+          "16",
+          "22"
+        ],
+        "answer": 0,
+        "explanation": "U5 = 4 + (5-1)×4 = 20"
+      },
+      {
+        "type": "essay",
+        "question": "Berapakah sisa pembagian dari 46 dibagi 4?",
+        "answer": "2",
+        "acceptedAnswers": [
+          "2"
+        ],
+        "explanation": "44 habis dibagi 4, sisanya 2."
+      },
+      {
+        "type": "mcq",
+        "question": "Ada 6 orang saling berjabat tangan satu kali. Berapa total jabat tangan?",
+        "options": [
+          "15",
+          "30",
+          "6",
+          "12"
+        ],
+        "answer": 0,
+        "explanation": "C(k,2) = k(k-1)/2 = 15"
+      },
+      {
+        "type": "essay",
+        "question": "Jika x + 1/x = 4, berapakah nilai x² + 1/x²? (Petunjuk: kuadratkan kedua ruas)",
+        "answer": "14",
+        "acceptedAnswers": [
+          "14"
+        ],
+        "explanation": "(x + 1/x)² = x² + 2 + 1/x² → x² + 1/x² = 16 - 2 = 14"
+      }
+    ],
+    "examQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Ujian Olimpiade Lv.189] Suku ke-6 dari barisan aritmatika a = 5, b = 5 adalah...",
+        "options": [
+          "30",
+          "35",
+          "25",
+          "25"
+        ],
+        "answer": 0,
+        "explanation": "U6 = 5 + 5×5 = 30"
+      },
+      {
+        "type": "essay",
+        "question": "Tentukan hasil modulo: 31 mod 4 =",
+        "answer": "3",
+        "acceptedAnswers": [
+          "3"
+        ],
+        "explanation": "28 kelipatan 4, sehingga sisanya 3."
+      },
+      {
+        "type": "mcq",
+        "question": "Berapa banyak diagonal pada segi-7 beraturan?",
+        "options": [
+          "14",
+          "28",
+          "7",
+          "17.5"
+        ],
+        "answer": 0,
+        "explanation": "Diagonal segi-k = k(k-3)/2 = 14"
+      },
+      {
+        "type": "essay",
+        "question": "Dengan ketaksamaan AM-GM, untuk a = 4 dan b = 9, berapakah nilai minimum (a+b)/2 dibanding √(ab)? Tulis nilai √(ab):",
+        "answer": "6",
+        "acceptedAnswers": [
+          "6"
+        ],
+        "explanation": "√(4 × 9) = √36 = 6 ≤ (4+9)/2 = 6,5."
+      },
+      {
+        "type": "mcq",
+        "question": "Jika 2 bilangan positif berjumlah 20, berapakah hasil kali terbesar yang mungkin?",
+        "options": [
+          "100",
+          "96",
+          "84",
+          "75"
+        ],
+        "answer": 0,
+        "explanation": "Hasil kali maksimum tercapai saat kedua bilangan sama besar: 10 × 10 = 100."
+      }
+    ]
+  },
+  {
+    "id": 190,
+    "tier": "Olimpiade",
+    "grade": "Tantangan Alpha (SD–Kuliah)",
+    "title": "Analisis Dimensi & Estimasi Fermi",
+    "summary": "Soal pengayaan logika, pola bilangan, dan pemecahan masalah kreatif untuk melatih penalaran matematika di luar rumus hafalan.",
+    "formula": [
+      "Gunakan strategi: cari pola kecil, uji kasus sederhana, lalu umumkan rumusnya.",
+      "Periksa kembali apakah jawaban masuk akal secara satuan dan batas nilai."
+    ],
+    "requiredPracticeScore": 75,
+    "examDurationSeconds": 420,
+    "practiceQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Tantangan #190] Jika pola bilangan bertambah 5 setiap langkah mulai dari 5, berapakah suku ke-5?",
+        "options": [
+          "25",
+          "30",
+          "20",
+          "27"
+        ],
+        "answer": 0,
+        "explanation": "U5 = 5 + (5-1)×5 = 25"
+      },
+      {
+        "type": "essay",
+        "question": "Berapakah sisa pembagian dari 57 dibagi 5?",
+        "answer": "2",
+        "acceptedAnswers": [
+          "2"
+        ],
+        "explanation": "55 habis dibagi 5, sisanya 2."
+      },
+      {
+        "type": "mcq",
+        "question": "Ada 7 orang saling berjabat tangan satu kali. Berapa total jabat tangan?",
+        "options": [
+          "21",
+          "42",
+          "7",
+          "17.5"
+        ],
+        "answer": 0,
+        "explanation": "C(k,2) = k(k-1)/2 = 21"
+      },
+      {
+        "type": "essay",
+        "question": "Jika x + 1/x = 5, berapakah nilai x² + 1/x²? (Petunjuk: kuadratkan kedua ruas)",
+        "answer": "23",
+        "acceptedAnswers": [
+          "23"
+        ],
+        "explanation": "(x + 1/x)² = x² + 2 + 1/x² → x² + 1/x² = 25 - 2 = 23"
+      }
+    ],
+    "examQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Ujian Olimpiade Lv.190] Suku ke-6 dari barisan aritmatika a = 6, b = 6 adalah...",
+        "options": [
+          "36",
+          "42",
+          "30",
+          "31"
+        ],
+        "answer": 0,
+        "explanation": "U6 = 6 + 5×6 = 36"
+      },
+      {
+        "type": "essay",
+        "question": "Tentukan hasil modulo: 38 mod 5 =",
+        "answer": "3",
+        "acceptedAnswers": [
+          "3"
+        ],
+        "explanation": "35 kelipatan 5, sehingga sisanya 3."
+      },
+      {
+        "type": "mcq",
+        "question": "Berapa banyak diagonal pada segi-8 beraturan?",
+        "options": [
+          "20",
+          "40",
+          "8",
+          "24"
+        ],
+        "answer": 0,
+        "explanation": "Diagonal segi-k = k(k-3)/2 = 20"
+      },
+      {
+        "type": "essay",
+        "question": "Dengan ketaksamaan AM-GM, untuk a = 4 dan b = 9, berapakah nilai minimum (a+b)/2 dibanding √(ab)? Tulis nilai √(ab):",
+        "answer": "6",
+        "acceptedAnswers": [
+          "6"
+        ],
+        "explanation": "√(4 × 9) = √36 = 6 ≤ (4+9)/2 = 6,5."
+      },
+      {
+        "type": "mcq",
+        "question": "Jika 2 bilangan positif berjumlah 20, berapakah hasil kali terbesar yang mungkin?",
+        "options": [
+          "100",
+          "96",
+          "84",
+          "75"
+        ],
+        "answer": 0,
+        "explanation": "Hasil kali maksimum tercapai saat kedua bilangan sama besar: 10 × 10 = 100."
+      }
+    ]
+  },
+  {
+    "id": 191,
+    "tier": "Olimpiade",
+    "grade": "Tantangan Alpha (SD–Kuliah)",
+    "title": "Kalkulus Terapan: Laju Perubahan Populasi",
+    "summary": "Soal pengayaan logika, pola bilangan, dan pemecahan masalah kreatif untuk melatih penalaran matematika di luar rumus hafalan.",
+    "formula": [
+      "Gunakan strategi: cari pola kecil, uji kasus sederhana, lalu umumkan rumusnya.",
+      "Periksa kembali apakah jawaban masuk akal secara satuan dan batas nilai."
+    ],
+    "requiredPracticeScore": 75,
+    "examDurationSeconds": 420,
+    "practiceQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Tantangan #191] Jika pola bilangan bertambah 6 setiap langkah mulai dari 6, berapakah suku ke-5?",
+        "options": [
+          "30",
+          "36",
+          "24",
+          "32"
+        ],
+        "answer": 0,
+        "explanation": "U5 = 6 + (5-1)×6 = 30"
+      },
+      {
+        "type": "essay",
+        "question": "Berapakah sisa pembagian dari 68 dibagi 6?",
+        "answer": "2",
+        "acceptedAnswers": [
+          "2"
+        ],
+        "explanation": "66 habis dibagi 6, sisanya 2."
+      },
+      {
+        "type": "mcq",
+        "question": "Ada 8 orang saling berjabat tangan satu kali. Berapa total jabat tangan?",
+        "options": [
+          "28",
+          "56",
+          "8",
+          "24"
+        ],
+        "answer": 0,
+        "explanation": "C(k,2) = k(k-1)/2 = 28"
+      },
+      {
+        "type": "essay",
+        "question": "Jika x + 1/x = 6, berapakah nilai x² + 1/x²? (Petunjuk: kuadratkan kedua ruas)",
+        "answer": "34",
+        "acceptedAnswers": [
+          "34"
+        ],
+        "explanation": "(x + 1/x)² = x² + 2 + 1/x² → x² + 1/x² = 36 - 2 = 34"
+      }
+    ],
+    "examQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Ujian Olimpiade Lv.191] Suku ke-6 dari barisan aritmatika a = 7, b = 7 adalah...",
+        "options": [
+          "42",
+          "49",
+          "35",
+          "37"
+        ],
+        "answer": 0,
+        "explanation": "U6 = 7 + 5×7 = 42"
+      },
+      {
+        "type": "essay",
+        "question": "Tentukan hasil modulo: 45 mod 6 =",
+        "answer": "3",
+        "acceptedAnswers": [
+          "3"
+        ],
+        "explanation": "42 kelipatan 6, sehingga sisanya 3."
+      },
+      {
+        "type": "mcq",
+        "question": "Berapa banyak diagonal pada segi-9 beraturan?",
+        "options": [
+          "27",
+          "54",
+          "9",
+          "31.5"
+        ],
+        "answer": 0,
+        "explanation": "Diagonal segi-k = k(k-3)/2 = 27"
+      },
+      {
+        "type": "essay",
+        "question": "Dengan ketaksamaan AM-GM, untuk a = 4 dan b = 9, berapakah nilai minimum (a+b)/2 dibanding √(ab)? Tulis nilai √(ab):",
+        "answer": "6",
+        "acceptedAnswers": [
+          "6"
+        ],
+        "explanation": "√(4 × 9) = √36 = 6 ≤ (4+9)/2 = 6,5."
+      },
+      {
+        "type": "mcq",
+        "question": "Jika 2 bilangan positif berjumlah 20, berapakah hasil kali terbesar yang mungkin?",
+        "options": [
+          "100",
+          "96",
+          "84",
+          "75"
+        ],
+        "answer": 0,
+        "explanation": "Hasil kali maksimum tercapai saat kedua bilangan sama besar: 10 × 10 = 100."
+      }
+    ]
+  },
+  {
+    "id": 192,
+    "tier": "Olimpiade",
+    "grade": "Tantangan Alpha (SD–Kuliah)",
+    "title": "Optimasi Luas Kandang dengan Pagar Tetap",
+    "summary": "Soal pengayaan logika, pola bilangan, dan pemecahan masalah kreatif untuk melatih penalaran matematika di luar rumus hafalan.",
+    "formula": [
+      "Gunakan strategi: cari pola kecil, uji kasus sederhana, lalu umumkan rumusnya.",
+      "Periksa kembali apakah jawaban masuk akal secara satuan dan batas nilai."
+    ],
+    "requiredPracticeScore": 75,
+    "examDurationSeconds": 420,
+    "practiceQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Tantangan #192] Jika pola bilangan bertambah 7 setiap langkah mulai dari 7, berapakah suku ke-5?",
+        "options": [
+          "35",
+          "42",
+          "28",
+          "37"
+        ],
+        "answer": 0,
+        "explanation": "U5 = 7 + (5-1)×7 = 35"
+      },
+      {
+        "type": "essay",
+        "question": "Berapakah sisa pembagian dari 79 dibagi 7?",
+        "answer": "2",
+        "acceptedAnswers": [
+          "2"
+        ],
+        "explanation": "77 habis dibagi 7, sisanya 2."
+      },
+      {
+        "type": "mcq",
+        "question": "Ada 9 orang saling berjabat tangan satu kali. Berapa total jabat tangan?",
+        "options": [
+          "36",
+          "72",
+          "9",
+          "31.5"
+        ],
+        "answer": 0,
+        "explanation": "C(k,2) = k(k-1)/2 = 36"
+      },
+      {
+        "type": "essay",
+        "question": "Jika x + 1/x = 7, berapakah nilai x² + 1/x²? (Petunjuk: kuadratkan kedua ruas)",
+        "answer": "47",
+        "acceptedAnswers": [
+          "47"
+        ],
+        "explanation": "(x + 1/x)² = x² + 2 + 1/x² → x² + 1/x² = 49 - 2 = 47"
+      }
+    ],
+    "examQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Ujian Olimpiade Lv.192] Suku ke-6 dari barisan aritmatika a = 8, b = 8 adalah...",
+        "options": [
+          "48",
+          "56",
+          "40",
+          "43"
+        ],
+        "answer": 0,
+        "explanation": "U6 = 8 + 5×8 = 48"
+      },
+      {
+        "type": "essay",
+        "question": "Tentukan hasil modulo: 52 mod 7 =",
+        "answer": "3",
+        "acceptedAnswers": [
+          "3"
+        ],
+        "explanation": "49 kelipatan 7, sehingga sisanya 3."
+      },
+      {
+        "type": "mcq",
+        "question": "Berapa banyak diagonal pada segi-10 beraturan?",
+        "options": [
+          "35",
+          "70",
+          "10",
+          "40"
+        ],
+        "answer": 0,
+        "explanation": "Diagonal segi-k = k(k-3)/2 = 35"
+      },
+      {
+        "type": "essay",
+        "question": "Dengan ketaksamaan AM-GM, untuk a = 4 dan b = 9, berapakah nilai minimum (a+b)/2 dibanding √(ab)? Tulis nilai √(ab):",
+        "answer": "6",
+        "acceptedAnswers": [
+          "6"
+        ],
+        "explanation": "√(4 × 9) = √36 = 6 ≤ (4+9)/2 = 6,5."
+      },
+      {
+        "type": "mcq",
+        "question": "Jika 2 bilangan positif berjumlah 20, berapakah hasil kali terbesar yang mungkin?",
+        "options": [
+          "100",
+          "96",
+          "84",
+          "75"
+        ],
+        "answer": 0,
+        "explanation": "Hasil kali maksimum tercapai saat kedua bilangan sama besar: 10 × 10 = 100."
+      }
+    ]
+  },
+  {
+    "id": 193,
+    "tier": "Olimpiade",
+    "grade": "Tantangan Alpha (SD–Kuliah)",
+    "title": "Limit & Pendekatan Linear Fungsi",
+    "summary": "Soal pengayaan logika, pola bilangan, dan pemecahan masalah kreatif untuk melatih penalaran matematika di luar rumus hafalan.",
+    "formula": [
+      "Gunakan strategi: cari pola kecil, uji kasus sederhana, lalu umumkan rumusnya.",
+      "Periksa kembali apakah jawaban masuk akal secara satuan dan batas nilai."
+    ],
+    "requiredPracticeScore": 75,
+    "examDurationSeconds": 420,
+    "practiceQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Tantangan #193] Jika pola bilangan bertambah 8 setiap langkah mulai dari 8, berapakah suku ke-5?",
+        "options": [
+          "40",
+          "48",
+          "32",
+          "42"
+        ],
+        "answer": 0,
+        "explanation": "U5 = 8 + (5-1)×8 = 40"
+      },
+      {
+        "type": "essay",
+        "question": "Berapakah sisa pembagian dari 90 dibagi 8?",
+        "answer": "2",
+        "acceptedAnswers": [
+          "2"
+        ],
+        "explanation": "88 habis dibagi 8, sisanya 2."
+      },
+      {
+        "type": "mcq",
+        "question": "Ada 10 orang saling berjabat tangan satu kali. Berapa total jabat tangan?",
+        "options": [
+          "45",
+          "90",
+          "10",
+          "40"
+        ],
+        "answer": 0,
+        "explanation": "C(k,2) = k(k-1)/2 = 45"
+      },
+      {
+        "type": "essay",
+        "question": "Jika x + 1/x = 8, berapakah nilai x² + 1/x²? (Petunjuk: kuadratkan kedua ruas)",
+        "answer": "62",
+        "acceptedAnswers": [
+          "62"
+        ],
+        "explanation": "(x + 1/x)² = x² + 2 + 1/x² → x² + 1/x² = 64 - 2 = 62"
+      }
+    ],
+    "examQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Ujian Olimpiade Lv.193] Suku ke-6 dari barisan aritmatika a = 9, b = 9 adalah...",
+        "options": [
+          "54",
+          "63",
+          "45",
+          "49"
+        ],
+        "answer": 0,
+        "explanation": "U6 = 9 + 5×9 = 54"
+      },
+      {
+        "type": "essay",
+        "question": "Tentukan hasil modulo: 59 mod 8 =",
+        "answer": "3",
+        "acceptedAnswers": [
+          "3"
+        ],
+        "explanation": "56 kelipatan 8, sehingga sisanya 3."
+      },
+      {
+        "type": "mcq",
+        "question": "Berapa banyak diagonal pada segi-11 beraturan?",
+        "options": [
+          "44",
+          "88",
+          "11",
+          "49.5"
+        ],
+        "answer": 0,
+        "explanation": "Diagonal segi-k = k(k-3)/2 = 44"
+      },
+      {
+        "type": "essay",
+        "question": "Dengan ketaksamaan AM-GM, untuk a = 4 dan b = 9, berapakah nilai minimum (a+b)/2 dibanding √(ab)? Tulis nilai √(ab):",
+        "answer": "6",
+        "acceptedAnswers": [
+          "6"
+        ],
+        "explanation": "√(4 × 9) = √36 = 6 ≤ (4+9)/2 = 6,5."
+      },
+      {
+        "type": "mcq",
+        "question": "Jika 2 bilangan positif berjumlah 20, berapakah hasil kali terbesar yang mungkin?",
+        "options": [
+          "100",
+          "96",
+          "84",
+          "75"
+        ],
+        "answer": 0,
+        "explanation": "Hasil kali maksimum tercapai saat kedua bilangan sama besar: 10 × 10 = 100."
+      }
+    ]
+  },
+  {
+    "id": 194,
+    "tier": "Olimpiade",
+    "grade": "Tantangan Alpha (SD–Kuliah)",
+    "title": "Peluang Distribusi Binomial Sederhana",
+    "summary": "Soal pengayaan logika, pola bilangan, dan pemecahan masalah kreatif untuk melatih penalaran matematika di luar rumus hafalan.",
+    "formula": [
+      "Gunakan strategi: cari pola kecil, uji kasus sederhana, lalu umumkan rumusnya.",
+      "Periksa kembali apakah jawaban masuk akal secara satuan dan batas nilai."
+    ],
+    "requiredPracticeScore": 75,
+    "examDurationSeconds": 420,
+    "practiceQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Tantangan #194] Jika pola bilangan bertambah 9 setiap langkah mulai dari 9, berapakah suku ke-5?",
+        "options": [
+          "45",
+          "54",
+          "36",
+          "47"
+        ],
+        "answer": 0,
+        "explanation": "U5 = 9 + (5-1)×9 = 45"
+      },
+      {
+        "type": "essay",
+        "question": "Berapakah sisa pembagian dari 101 dibagi 9?",
+        "answer": "2",
+        "acceptedAnswers": [
+          "2"
+        ],
+        "explanation": "99 habis dibagi 9, sisanya 2."
+      },
+      {
+        "type": "mcq",
+        "question": "Ada 11 orang saling berjabat tangan satu kali. Berapa total jabat tangan?",
+        "options": [
+          "55",
+          "110",
+          "11",
+          "49.5"
+        ],
+        "answer": 0,
+        "explanation": "C(k,2) = k(k-1)/2 = 55"
+      },
+      {
+        "type": "essay",
+        "question": "Jika x + 1/x = 9, berapakah nilai x² + 1/x²? (Petunjuk: kuadratkan kedua ruas)",
+        "answer": "79",
+        "acceptedAnswers": [
+          "79"
+        ],
+        "explanation": "(x + 1/x)² = x² + 2 + 1/x² → x² + 1/x² = 81 - 2 = 79"
+      }
+    ],
+    "examQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Ujian Olimpiade Lv.194] Suku ke-6 dari barisan aritmatika a = 10, b = 10 adalah...",
+        "options": [
+          "60",
+          "70",
+          "50",
+          "55"
+        ],
+        "answer": 0,
+        "explanation": "U6 = 10 + 5×10 = 60"
+      },
+      {
+        "type": "essay",
+        "question": "Tentukan hasil modulo: 66 mod 9 =",
+        "answer": "3",
+        "acceptedAnswers": [
+          "3"
+        ],
+        "explanation": "63 kelipatan 9, sehingga sisanya 3."
+      },
+      {
+        "type": "mcq",
+        "question": "Berapa banyak diagonal pada segi-12 beraturan?",
+        "options": [
+          "54",
+          "108",
+          "12",
+          "60"
+        ],
+        "answer": 0,
+        "explanation": "Diagonal segi-k = k(k-3)/2 = 54"
+      },
+      {
+        "type": "essay",
+        "question": "Dengan ketaksamaan AM-GM, untuk a = 4 dan b = 9, berapakah nilai minimum (a+b)/2 dibanding √(ab)? Tulis nilai √(ab):",
+        "answer": "6",
+        "acceptedAnswers": [
+          "6"
+        ],
+        "explanation": "√(4 × 9) = √36 = 6 ≤ (4+9)/2 = 6,5."
+      },
+      {
+        "type": "mcq",
+        "question": "Jika 2 bilangan positif berjumlah 20, berapakah hasil kali terbesar yang mungkin?",
+        "options": [
+          "100",
+          "96",
+          "84",
+          "75"
+        ],
+        "answer": 0,
+        "explanation": "Hasil kali maksimum tercapai saat kedua bilangan sama besar: 10 × 10 = 100."
+      }
+    ]
+  },
+  {
+    "id": 195,
+    "tier": "Olimpiade",
+    "grade": "Tantangan Alpha (SD–Kuliah)",
+    "title": "Ekspektasi Nilai dalam Permainan Adil",
+    "summary": "Soal pengayaan logika, pola bilangan, dan pemecahan masalah kreatif untuk melatih penalaran matematika di luar rumus hafalan.",
+    "formula": [
+      "Gunakan strategi: cari pola kecil, uji kasus sederhana, lalu umumkan rumusnya.",
+      "Periksa kembali apakah jawaban masuk akal secara satuan dan batas nilai."
+    ],
+    "requiredPracticeScore": 75,
+    "examDurationSeconds": 420,
+    "practiceQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Tantangan #195] Jika pola bilangan bertambah 10 setiap langkah mulai dari 10, berapakah suku ke-5?",
+        "options": [
+          "50",
+          "60",
+          "40",
+          "52"
+        ],
+        "answer": 0,
+        "explanation": "U5 = 10 + (5-1)×10 = 50"
+      },
+      {
+        "type": "essay",
+        "question": "Berapakah sisa pembagian dari 112 dibagi 10?",
+        "answer": "2",
+        "acceptedAnswers": [
+          "2"
+        ],
+        "explanation": "110 habis dibagi 10, sisanya 2."
+      },
+      {
+        "type": "mcq",
+        "question": "Ada 12 orang saling berjabat tangan satu kali. Berapa total jabat tangan?",
+        "options": [
+          "66",
+          "132",
+          "12",
+          "60"
+        ],
+        "answer": 0,
+        "explanation": "C(k,2) = k(k-1)/2 = 66"
+      },
+      {
+        "type": "essay",
+        "question": "Jika x + 1/x = 10, berapakah nilai x² + 1/x²? (Petunjuk: kuadratkan kedua ruas)",
+        "answer": "98",
+        "acceptedAnswers": [
+          "98"
+        ],
+        "explanation": "(x + 1/x)² = x² + 2 + 1/x² → x² + 1/x² = 100 - 2 = 98"
+      }
+    ],
+    "examQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Ujian Olimpiade Lv.195] Suku ke-6 dari barisan aritmatika a = 11, b = 11 adalah...",
+        "options": [
+          "66",
+          "77",
+          "55",
+          "61"
+        ],
+        "answer": 0,
+        "explanation": "U6 = 11 + 5×11 = 66"
+      },
+      {
+        "type": "essay",
+        "question": "Tentukan hasil modulo: 73 mod 10 =",
+        "answer": "3",
+        "acceptedAnswers": [
+          "3"
+        ],
+        "explanation": "70 kelipatan 10, sehingga sisanya 3."
+      },
+      {
+        "type": "mcq",
+        "question": "Berapa banyak diagonal pada segi-13 beraturan?",
+        "options": [
+          "65",
+          "130",
+          "13",
+          "71.5"
+        ],
+        "answer": 0,
+        "explanation": "Diagonal segi-k = k(k-3)/2 = 65"
+      },
+      {
+        "type": "essay",
+        "question": "Dengan ketaksamaan AM-GM, untuk a = 4 dan b = 9, berapakah nilai minimum (a+b)/2 dibanding √(ab)? Tulis nilai √(ab):",
+        "answer": "6",
+        "acceptedAnswers": [
+          "6"
+        ],
+        "explanation": "√(4 × 9) = √36 = 6 ≤ (4+9)/2 = 6,5."
+      },
+      {
+        "type": "mcq",
+        "question": "Jika 2 bilangan positif berjumlah 20, berapakah hasil kali terbesar yang mungkin?",
+        "options": [
+          "100",
+          "96",
+          "84",
+          "75"
+        ],
+        "answer": 0,
+        "explanation": "Hasil kali maksimum tercapai saat kedua bilangan sama besar: 10 × 10 = 100."
+      }
+    ]
+  },
+  {
+    "id": 196,
+    "tier": "Olimpiade",
+    "grade": "Tantangan Alpha (SD–Kuliah)",
+    "title": "Statistika: Dampak Pencilan (Outlier) pada Mean",
+    "summary": "Soal pengayaan logika, pola bilangan, dan pemecahan masalah kreatif untuk melatih penalaran matematika di luar rumus hafalan.",
+    "formula": [
+      "Gunakan strategi: cari pola kecil, uji kasus sederhana, lalu umumkan rumusnya.",
+      "Periksa kembali apakah jawaban masuk akal secara satuan dan batas nilai."
+    ],
+    "requiredPracticeScore": 75,
+    "examDurationSeconds": 420,
+    "practiceQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Tantangan #196] Jika pola bilangan bertambah 11 setiap langkah mulai dari 4, berapakah suku ke-5?",
+        "options": [
+          "48",
+          "59",
+          "37",
+          "50"
+        ],
+        "answer": 0,
+        "explanation": "U5 = 4 + (5-1)×11 = 48"
+      },
+      {
+        "type": "essay",
+        "question": "Berapakah sisa pembagian dari 123 dibagi 11?",
+        "answer": "2",
+        "acceptedAnswers": [
+          "2"
+        ],
+        "explanation": "121 habis dibagi 11, sisanya 2."
+      },
+      {
+        "type": "mcq",
+        "question": "Ada 13 orang saling berjabat tangan satu kali. Berapa total jabat tangan?",
+        "options": [
+          "78",
+          "156",
+          "13",
+          "71.5"
+        ],
+        "answer": 0,
+        "explanation": "C(k,2) = k(k-1)/2 = 78"
+      },
+      {
+        "type": "essay",
+        "question": "Jika x + 1/x = 11, berapakah nilai x² + 1/x²? (Petunjuk: kuadratkan kedua ruas)",
+        "answer": "119",
+        "acceptedAnswers": [
+          "119"
+        ],
+        "explanation": "(x + 1/x)² = x² + 2 + 1/x² → x² + 1/x² = 121 - 2 = 119"
+      }
+    ],
+    "examQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Ujian Olimpiade Lv.196] Suku ke-6 dari barisan aritmatika a = 5, b = 12 adalah...",
+        "options": [
+          "65",
+          "77",
+          "53",
+          "60"
+        ],
+        "answer": 0,
+        "explanation": "U6 = 5 + 5×12 = 65"
+      },
+      {
+        "type": "essay",
+        "question": "Tentukan hasil modulo: 31 mod 4 =",
+        "answer": "3",
+        "acceptedAnswers": [
+          "3"
+        ],
+        "explanation": "28 kelipatan 4, sehingga sisanya 3."
+      },
+      {
+        "type": "mcq",
+        "question": "Berapa banyak diagonal pada segi-14 beraturan?",
+        "options": [
+          "77",
+          "154",
+          "14",
+          "84"
+        ],
+        "answer": 0,
+        "explanation": "Diagonal segi-k = k(k-3)/2 = 77"
+      },
+      {
+        "type": "essay",
+        "question": "Dengan ketaksamaan AM-GM, untuk a = 4 dan b = 9, berapakah nilai minimum (a+b)/2 dibanding √(ab)? Tulis nilai √(ab):",
+        "answer": "6",
+        "acceptedAnswers": [
+          "6"
+        ],
+        "explanation": "√(4 × 9) = √36 = 6 ≤ (4+9)/2 = 6,5."
+      },
+      {
+        "type": "mcq",
+        "question": "Jika 2 bilangan positif berjumlah 20, berapakah hasil kali terbesar yang mungkin?",
+        "options": [
+          "100",
+          "96",
+          "84",
+          "75"
+        ],
+        "answer": 0,
+        "explanation": "Hasil kali maksimum tercapai saat kedua bilangan sama besar: 10 × 10 = 100."
+      }
+    ]
+  },
+  {
+    "id": 197,
+    "tier": "Olimpiade",
+    "grade": "Tantangan Alpha (SD–Kuliah)",
+    "title": "Vektor & Proyeksi dalam Fisika Dasar",
+    "summary": "Soal pengayaan logika, pola bilangan, dan pemecahan masalah kreatif untuk melatih penalaran matematika di luar rumus hafalan.",
+    "formula": [
+      "Gunakan strategi: cari pola kecil, uji kasus sederhana, lalu umumkan rumusnya.",
+      "Periksa kembali apakah jawaban masuk akal secara satuan dan batas nilai."
+    ],
+    "requiredPracticeScore": 75,
+    "examDurationSeconds": 420,
+    "practiceQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Tantangan #197] Jika pola bilangan bertambah 3 setiap langkah mulai dari 5, berapakah suku ke-5?",
+        "options": [
+          "17",
+          "20",
+          "14",
+          "19"
+        ],
+        "answer": 0,
+        "explanation": "U5 = 5 + (5-1)×3 = 17"
+      },
+      {
+        "type": "essay",
+        "question": "Berapakah sisa pembagian dari 35 dibagi 3?",
+        "answer": "2",
+        "acceptedAnswers": [
+          "2"
+        ],
+        "explanation": "33 habis dibagi 3, sisanya 2."
+      },
+      {
+        "type": "mcq",
+        "question": "Ada 5 orang saling berjabat tangan satu kali. Berapa total jabat tangan?",
+        "options": [
+          "10",
+          "20",
+          "5",
+          "7.5"
+        ],
+        "answer": 0,
+        "explanation": "C(k,2) = k(k-1)/2 = 10"
+      },
+      {
+        "type": "essay",
+        "question": "Jika x + 1/x = 3, berapakah nilai x² + 1/x²? (Petunjuk: kuadratkan kedua ruas)",
+        "answer": "7",
+        "acceptedAnswers": [
+          "7"
+        ],
+        "explanation": "(x + 1/x)² = x² + 2 + 1/x² → x² + 1/x² = 9 - 2 = 7"
+      }
+    ],
+    "examQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Ujian Olimpiade Lv.197] Suku ke-6 dari barisan aritmatika a = 6, b = 4 adalah...",
+        "options": [
+          "26",
+          "30",
+          "22",
+          "21"
+        ],
+        "answer": 0,
+        "explanation": "U6 = 6 + 5×4 = 26"
+      },
+      {
+        "type": "essay",
+        "question": "Tentukan hasil modulo: 38 mod 5 =",
+        "answer": "3",
+        "acceptedAnswers": [
+          "3"
+        ],
+        "explanation": "35 kelipatan 5, sehingga sisanya 3."
+      },
+      {
+        "type": "mcq",
+        "question": "Berapa banyak diagonal pada segi-6 beraturan?",
+        "options": [
+          "9",
+          "18",
+          "6",
+          "12"
+        ],
+        "answer": 0,
+        "explanation": "Diagonal segi-k = k(k-3)/2 = 9"
+      },
+      {
+        "type": "essay",
+        "question": "Dengan ketaksamaan AM-GM, untuk a = 4 dan b = 9, berapakah nilai minimum (a+b)/2 dibanding √(ab)? Tulis nilai √(ab):",
+        "answer": "6",
+        "acceptedAnswers": [
+          "6"
+        ],
+        "explanation": "√(4 × 9) = √36 = 6 ≤ (4+9)/2 = 6,5."
+      },
+      {
+        "type": "mcq",
+        "question": "Jika 2 bilangan positif berjumlah 20, berapakah hasil kali terbesar yang mungkin?",
+        "options": [
+          "100",
+          "96",
+          "84",
+          "75"
+        ],
+        "answer": 0,
+        "explanation": "Hasil kali maksimum tercapai saat kedua bilangan sama besar: 10 × 10 = 100."
+      }
+    ]
+  },
+  {
+    "id": 198,
+    "tier": "Olimpiade",
+    "grade": "Tantangan Alpha (SD–Kuliah)",
+    "title": "Matriks Transformasi Rotasi 2D",
+    "summary": "Soal pengayaan logika, pola bilangan, dan pemecahan masalah kreatif untuk melatih penalaran matematika di luar rumus hafalan.",
+    "formula": [
+      "Gunakan strategi: cari pola kecil, uji kasus sederhana, lalu umumkan rumusnya.",
+      "Periksa kembali apakah jawaban masuk akal secara satuan dan batas nilai."
+    ],
+    "requiredPracticeScore": 75,
+    "examDurationSeconds": 420,
+    "practiceQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Tantangan #198] Jika pola bilangan bertambah 4 setiap langkah mulai dari 6, berapakah suku ke-5?",
+        "options": [
+          "22",
+          "26",
+          "18",
+          "24"
+        ],
+        "answer": 0,
+        "explanation": "U5 = 6 + (5-1)×4 = 22"
+      },
+      {
+        "type": "essay",
+        "question": "Berapakah sisa pembagian dari 46 dibagi 4?",
+        "answer": "2",
+        "acceptedAnswers": [
+          "2"
+        ],
+        "explanation": "44 habis dibagi 4, sisanya 2."
+      },
+      {
+        "type": "mcq",
+        "question": "Ada 6 orang saling berjabat tangan satu kali. Berapa total jabat tangan?",
+        "options": [
+          "15",
+          "30",
+          "6",
+          "12"
+        ],
+        "answer": 0,
+        "explanation": "C(k,2) = k(k-1)/2 = 15"
+      },
+      {
+        "type": "essay",
+        "question": "Jika x + 1/x = 4, berapakah nilai x² + 1/x²? (Petunjuk: kuadratkan kedua ruas)",
+        "answer": "14",
+        "acceptedAnswers": [
+          "14"
+        ],
+        "explanation": "(x + 1/x)² = x² + 2 + 1/x² → x² + 1/x² = 16 - 2 = 14"
+      }
+    ],
+    "examQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Ujian Olimpiade Lv.198] Suku ke-6 dari barisan aritmatika a = 7, b = 5 adalah...",
+        "options": [
+          "32",
+          "37",
+          "27",
+          "27"
+        ],
+        "answer": 0,
+        "explanation": "U6 = 7 + 5×5 = 32"
+      },
+      {
+        "type": "essay",
+        "question": "Tentukan hasil modulo: 45 mod 6 =",
+        "answer": "3",
+        "acceptedAnswers": [
+          "3"
+        ],
+        "explanation": "42 kelipatan 6, sehingga sisanya 3."
+      },
+      {
+        "type": "mcq",
+        "question": "Berapa banyak diagonal pada segi-7 beraturan?",
+        "options": [
+          "14",
+          "28",
+          "7",
+          "17.5"
+        ],
+        "answer": 0,
+        "explanation": "Diagonal segi-k = k(k-3)/2 = 14"
+      },
+      {
+        "type": "essay",
+        "question": "Dengan ketaksamaan AM-GM, untuk a = 4 dan b = 9, berapakah nilai minimum (a+b)/2 dibanding √(ab)? Tulis nilai √(ab):",
+        "answer": "6",
+        "acceptedAnswers": [
+          "6"
+        ],
+        "explanation": "√(4 × 9) = √36 = 6 ≤ (4+9)/2 = 6,5."
+      },
+      {
+        "type": "mcq",
+        "question": "Jika 2 bilangan positif berjumlah 20, berapakah hasil kali terbesar yang mungkin?",
+        "options": [
+          "100",
+          "96",
+          "84",
+          "75"
+        ],
+        "answer": 0,
+        "explanation": "Hasil kali maksimum tercapai saat kedua bilangan sama besar: 10 × 10 = 100."
+      }
+    ]
+  },
+  {
+    "id": 199,
+    "tier": "Olimpiade",
+    "grade": "Tantangan Alpha (SD–Kuliah)",
+    "title": "Persamaan Diferensial Pertumbuhan Eksponensial",
+    "summary": "Soal pengayaan logika, pola bilangan, dan pemecahan masalah kreatif untuk melatih penalaran matematika di luar rumus hafalan.",
+    "formula": [
+      "Gunakan strategi: cari pola kecil, uji kasus sederhana, lalu umumkan rumusnya.",
+      "Periksa kembali apakah jawaban masuk akal secara satuan dan batas nilai."
+    ],
+    "requiredPracticeScore": 75,
+    "examDurationSeconds": 420,
+    "practiceQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Tantangan #199] Jika pola bilangan bertambah 5 setiap langkah mulai dari 7, berapakah suku ke-5?",
+        "options": [
+          "27",
+          "32",
+          "22",
+          "29"
+        ],
+        "answer": 0,
+        "explanation": "U5 = 7 + (5-1)×5 = 27"
+      },
+      {
+        "type": "essay",
+        "question": "Berapakah sisa pembagian dari 57 dibagi 5?",
+        "answer": "2",
+        "acceptedAnswers": [
+          "2"
+        ],
+        "explanation": "55 habis dibagi 5, sisanya 2."
+      },
+      {
+        "type": "mcq",
+        "question": "Ada 7 orang saling berjabat tangan satu kali. Berapa total jabat tangan?",
+        "options": [
+          "21",
+          "42",
+          "7",
+          "17.5"
+        ],
+        "answer": 0,
+        "explanation": "C(k,2) = k(k-1)/2 = 21"
+      },
+      {
+        "type": "essay",
+        "question": "Jika x + 1/x = 5, berapakah nilai x² + 1/x²? (Petunjuk: kuadratkan kedua ruas)",
+        "answer": "23",
+        "acceptedAnswers": [
+          "23"
+        ],
+        "explanation": "(x + 1/x)² = x² + 2 + 1/x² → x² + 1/x² = 25 - 2 = 23"
+      }
+    ],
+    "examQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Ujian Olimpiade Lv.199] Suku ke-6 dari barisan aritmatika a = 8, b = 6 adalah...",
+        "options": [
+          "38",
+          "44",
+          "32",
+          "33"
+        ],
+        "answer": 0,
+        "explanation": "U6 = 8 + 5×6 = 38"
+      },
+      {
+        "type": "essay",
+        "question": "Tentukan hasil modulo: 52 mod 7 =",
+        "answer": "3",
+        "acceptedAnswers": [
+          "3"
+        ],
+        "explanation": "49 kelipatan 7, sehingga sisanya 3."
+      },
+      {
+        "type": "mcq",
+        "question": "Berapa banyak diagonal pada segi-8 beraturan?",
+        "options": [
+          "20",
+          "40",
+          "8",
+          "24"
+        ],
+        "answer": 0,
+        "explanation": "Diagonal segi-k = k(k-3)/2 = 20"
+      },
+      {
+        "type": "essay",
+        "question": "Dengan ketaksamaan AM-GM, untuk a = 4 dan b = 9, berapakah nilai minimum (a+b)/2 dibanding √(ab)? Tulis nilai √(ab):",
+        "answer": "6",
+        "acceptedAnswers": [
+          "6"
+        ],
+        "explanation": "√(4 × 9) = √36 = 6 ≤ (4+9)/2 = 6,5."
+      },
+      {
+        "type": "mcq",
+        "question": "Jika 2 bilangan positif berjumlah 20, berapakah hasil kali terbesar yang mungkin?",
+        "options": [
+          "100",
+          "96",
+          "84",
+          "75"
+        ],
+        "answer": 0,
+        "explanation": "Hasil kali maksimum tercapai saat kedua bilangan sama besar: 10 × 10 = 100."
+      }
+    ]
+  },
+  {
+    "id": 200,
+    "tier": "Olimpiade",
+    "grade": "Tantangan Alpha (SD–Kuliah)",
+    "title": "Tantangan Akhir Level 200: Campuran Logika & Analisis",
+    "summary": "Soal pengayaan logika, pola bilangan, dan pemecahan masalah kreatif untuk melatih penalaran matematika di luar rumus hafalan.",
+    "formula": [
+      "Gunakan strategi: cari pola kecil, uji kasus sederhana, lalu umumkan rumusnya.",
+      "Periksa kembali apakah jawaban masuk akal secara satuan dan batas nilai."
+    ],
+    "requiredPracticeScore": 75,
+    "examDurationSeconds": 420,
+    "practiceQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Tantangan #200] Jika pola bilangan bertambah 6 setiap langkah mulai dari 8, berapakah suku ke-5?",
+        "options": [
+          "32",
+          "38",
+          "26",
+          "34"
+        ],
+        "answer": 0,
+        "explanation": "U5 = 8 + (5-1)×6 = 32"
+      },
+      {
+        "type": "essay",
+        "question": "Berapakah sisa pembagian dari 68 dibagi 6?",
+        "answer": "2",
+        "acceptedAnswers": [
+          "2"
+        ],
+        "explanation": "66 habis dibagi 6, sisanya 2."
+      },
+      {
+        "type": "mcq",
+        "question": "Ada 8 orang saling berjabat tangan satu kali. Berapa total jabat tangan?",
+        "options": [
+          "28",
+          "56",
+          "8",
+          "24"
+        ],
+        "answer": 0,
+        "explanation": "C(k,2) = k(k-1)/2 = 28"
+      },
+      {
+        "type": "essay",
+        "question": "Jika x + 1/x = 6, berapakah nilai x² + 1/x²? (Petunjuk: kuadratkan kedua ruas)",
+        "answer": "34",
+        "acceptedAnswers": [
+          "34"
+        ],
+        "explanation": "(x + 1/x)² = x² + 2 + 1/x² → x² + 1/x² = 36 - 2 = 34"
+      }
+    ],
+    "examQuestions": [
+      {
+        "type": "mcq",
+        "question": "[Ujian Olimpiade Lv.200] Suku ke-6 dari barisan aritmatika a = 9, b = 7 adalah...",
+        "options": [
+          "44",
+          "51",
+          "37",
+          "39"
+        ],
+        "answer": 0,
+        "explanation": "U6 = 9 + 5×7 = 44"
+      },
+      {
+        "type": "essay",
+        "question": "Tentukan hasil modulo: 59 mod 8 =",
+        "answer": "3",
+        "acceptedAnswers": [
+          "3"
+        ],
+        "explanation": "56 kelipatan 8, sehingga sisanya 3."
+      },
+      {
+        "type": "mcq",
+        "question": "Berapa banyak diagonal pada segi-9 beraturan?",
+        "options": [
+          "27",
+          "54",
+          "9",
+          "31.5"
+        ],
+        "answer": 0,
+        "explanation": "Diagonal segi-k = k(k-3)/2 = 27"
+      },
+      {
+        "type": "essay",
+        "question": "Dengan ketaksamaan AM-GM, untuk a = 4 dan b = 9, berapakah nilai minimum (a+b)/2 dibanding √(ab)? Tulis nilai √(ab):",
+        "answer": "6",
+        "acceptedAnswers": [
+          "6"
+        ],
+        "explanation": "√(4 × 9) = √36 = 6 ≤ (4+9)/2 = 6,5."
+      },
+      {
+        "type": "mcq",
+        "question": "Jika 2 bilangan positif berjumlah 20, berapakah hasil kali terbesar yang mungkin?",
+        "options": [
+          "100",
+          "96",
+          "84",
+          "75"
+        ],
+        "answer": 0,
+        "explanation": "Hasil kali maksimum tercapai saat kedua bilangan sama besar: 10 × 10 = 100."
       }
     ]
   }

@@ -25,8 +25,10 @@ class AlphaStorage {
         currentExp: 0,
         totalExp: 0,
         avatarIcon: 'sigma',
+        owlOutfit: 'none',
         joinedDate: new Date().toISOString()
       },
+      parentPin: '',
       dailyTarget: {
         targetExp: 200,
         todayExp: 0,
@@ -277,7 +279,7 @@ class AlphaStorage {
     this.data.lastVisitedLevelId = id;
 
     let unlockedNext = false;
-    if (score >= 70 && id < 160) {
+    if (score >= 70 && id < 200) {
       const nextState = this.getLevelState(id + 1);
       nextState.unlocked = true;
       unlockedNext = true;
@@ -484,6 +486,28 @@ class AlphaStorage {
   setFontSize(size) {
     this.data.preferences.fontSize = size === 'large' ? 'large' : 'normal';
     this.saveData();
+  }
+
+  setOwlOutfit(outfitId) {
+    this.data.profile.owlOutfit = outfitId;
+    this.saveData();
+  }
+
+  setParentPin(pin) {
+    this.data.parentPin = (pin || '').replace(/\D/g, '').slice(0, 4);
+    this.saveData();
+  }
+
+  exportJsonString() {
+    return JSON.stringify(this.data, null, 2);
+  }
+
+  exportHistoryCsv() {
+    const rows = [['Waktu', 'Jenis', 'Level', 'Skor', 'EXP', 'Status']];
+    (this.data.scoreHistory || []).forEach(h => {
+      rows.push([h.date, h.type, h.levelId > 0 ? h.levelId : '-', h.score, h.expEarned, h.passed ? 'Lulus' : 'Ulangi']);
+    });
+    return rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
   }
 
   updateProfileName(name) {

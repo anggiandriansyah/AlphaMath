@@ -1,7 +1,17 @@
--- AlphaMath Database Schema for Supabase (PostgreSQL)
+-- AlphaMath Database Schema for Supabase (PostgreSQL) — 200 Levels Edition
 -- Jalankan SQL ini di Supabase Dashboard -> SQL Editor
 
--- 1. Profil Pengguna (Sinkronisasi Level 1-50, EXP, Avatar, Streak)
+-- Perluas batas level ke 200 bila tabel sudah dibuat sebelumnya
+do $$
+begin
+  if exists (select 1 from information_schema.table_constraints where constraint_name = 'level_progress_level_id_check') then
+    alter table public.level_progress drop constraint level_progress_level_id_check;
+  end if;
+  if exists (select 1 from information_schema.table_constraints where constraint_name = 'score_history_level_id_check') then
+    alter table public.score_history drop constraint score_history_level_id_check;
+  end if;
+end $$;
+
 create table if not exists public.profiles (
   id uuid primary key references auth.users (id) on delete cascade,
   display_name text not null default 'Matematikawan Alpha',
@@ -17,11 +27,10 @@ create table if not exists public.profiles (
   updated_at timestamptz not null default now()
 );
 
--- 2. Progres 160 Level per Pengguna
 create table if not exists public.level_progress (
   id bigint generated always as identity primary key,
   user_id uuid not null references auth.users (id) on delete cascade,
-  level_id integer not null check (level_id between 1 and 160),
+  level_id integer not null check (level_id between 1 and 200),
   unlocked boolean not null default false,
   practice_score integer not null default 0 check (practice_score between 0 and 100),
   practice_attempts integer not null default 0 check (practice_attempts >= 0),
@@ -31,12 +40,14 @@ create table if not exists public.level_progress (
   unique (user_id, level_id)
 );
 
--- 3. Riwayat Nilai (Latihan, Ujian, Kuis Harian)
+alter table public.level_progress
+  add constraint level_progress_level_id_check check (level_id between 1 and 200);
+
 create table if not exists public.score_history (
   id bigint generated always as identity primary key,
   user_id uuid not null references auth.users (id) on delete cascade,
   entry_type text not null check (entry_type in ('Latihan', 'Ujian', 'Kuis Harian')),
-  level_id integer not null default 0 check (level_id between 0 and 160),
+  level_id integer not null default 0 check (level_id between 0 and 200),
   score integer not null check (score between 0 and 100),
   exp_earned integer not null default 0 check (exp_earned >= 0),
   duration_seconds integer not null default 0 check (duration_seconds >= 0),
@@ -44,7 +55,9 @@ create table if not exists public.score_history (
   created_at timestamptz not null default now()
 );
 
--- 4. Papan Peringkat (Read-only publik melalui security_invoker view)
+alter table public.score_history
+  add constraint score_history_level_id_check check (level_id between 0 and 200);
+
 create table if not exists public.leaderboard_entries (
   user_id uuid primary key references auth.users (id) on delete cascade,
   display_name text not null,
@@ -56,66 +69,10 @@ create table if not exists public.leaderboard_entries (
   updated_at timestamptz not null default now()
 );
 
--- Index performa
-create index if not exists idx_level_progress_user on public.level_progress (user_id);
-create index if not exists idx_score_history_user_date on public.score_history (user_id, created_at desc);
-create index if not exists idx_leaderboard_daily on public.leaderboard_entries (daily_points desc);
-create index if not exists idx_leaderboard_weekly on public.leaderboard_entries (weekly_points desc);
-create index if not exists idx_leaderboard_all_time on public.leaderboard_entries (all_time_points desc);
+-- Opsional: Tambah kolom jenjang di leaderboard agar filter online per jenjang tersimpan di server
+alter table public.leaderboard_entries
+  add column if not exists tier text not null default 'SD';
 
--- Aktifkan Row Level Security (RLS) pada semua tabel public
-alter table public.profiles enable row level security;
-alter table public.level_progress enable row level security;
-alter table public.score_history enable row level security;
-alter table public.leaderboard_entries enable row level security;
-
--- Policies: profiles (hanya pemilik akun)
-create policy "profiles_select_own" on public.profiles
-  for select to authenticated
-  using ((select auth.uid()) = id);
-
-create policy "profiles_insert_own" on public.profiles
-  for insert to authenticated
-  with check ((select auth.uid()) = id);
-
-create policy "profiles_update_own" on public.profiles
-  for update to authenticated
-  using ((select auth.uid()) = id)
-  with check ((select auth.uid()) = id);
-
--- Policies: level_progress (hanya pemilik akun)
-create policy "level_progress_select_own" on public.level_progress
-  for select to authenticated
-  using ((select auth.uid()) = user_id);
-
-create policy "level_progress_insert_own" on public.level_progress
-  for insert to authenticated
-  with check ((select auth.uid()) = user_id);
-
-create policy "level_progress_update_own" on public.level_progress
-  for update to authenticated
-  using ((select auth.uid()) = user_id)
-  with check ((select auth.uid()) = user_id);
-
--- Policies: score_history (hanya pemilik akun, select & insert)
-create policy "score_history_select_own" on public.score_history
-  for select to authenticated
-  using ((select auth.uid()) = user_id);
-
-create policy "score_history_insert_own" on public.score_history
-  for insert to authenticated
-  with check ((select auth.uid()) = user_id);
-
--- Policies: leaderboard_entries (semua user bisa baca, hanya pemilik bisa update miliknya)
-create policy "leaderboard_select_all" on public.leaderboard_entries
-  for select to anon, authenticated
-  using (true);
-
-create policy "leaderboard_insert_own" on public.leaderboard_entries
-  for insert to authenticated
-  with check ((select auth.uid()) = user_id);
-
-create policy "leaderboard_update_own" on public.leaderboard_entries
-  for update to authenticated
-  using ((select auth.uid()) = user_id)
-  with check ((select auth.uid()) = user_id);
+-- Opsional: Reset otomatis harian & mingguan menggunakan pg_cron (aktifkan ekstensi pg_cron di Dashboard Supabase)
+-- select cron.schedule('alphamath-daily-reset', '0 17 * * *', $$update public.leaderboard_entries set daily_points = 0;$$);
+-- select cron.schedule('alphamath-weekly-reset', '0 17 * * 0', $$update public.leaderboard_entries set weekly_points = 0;$$);

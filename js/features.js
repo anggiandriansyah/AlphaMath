@@ -241,3 +241,111 @@ class AlphaGames {
 }
 
 window.alphaGames = new AlphaGames();
+
+/* --- ALPHA OWL OUTFITS (Unlocked by Total EXP) --- */
+window.ALPHAMATH_OWL_OUTFITS = [
+  { id: 'none', name: 'Alpha Polos', minExp: 0, desc: 'Tampilan asli Alpha Owl.' },
+  { id: 'glasses', name: 'Kacamata Pintar', minExp: 100, desc: 'Terbuka saat mencapai 100 EXP.' },
+  { id: 'scarf', name: 'Syal Hangat', minExp: 300, desc: 'Terbuka saat mencapai 300 EXP.' },
+  { id: 'gradcap', name: 'Topi Toga', minExp: 600, desc: 'Terbuka saat mencapai 600 EXP.' },
+  { id: 'crown', name: 'Mahkota Alpha', minExp: 1000, desc: 'Terbuka saat mencapai 1.000 EXP.' }
+];
+
+window.renderAlphaOwlSvg = function(outfitId = 'none', size = 84) {
+  let accessory = '';
+  if (outfitId === 'glasses') {
+    accessory = `
+      <circle cx="76" cy="88" r="22" fill="none" stroke="#B84A27" stroke-width="5"/>
+      <circle cx="120" cy="88" r="22" fill="none" stroke="#B84A27" stroke-width="5"/>
+      <line x1="98" y1="88" x2="98" y2="88" stroke="#B84A27" stroke-width="5"/>
+      <path d="M98 86 Q98 80 100 86" stroke="#B84A27" stroke-width="4" fill="none"/>
+    `;
+  } else if (outfitId === 'scarf') {
+    accessory = `
+      <path d="M56 126 Q98 144 140 126 L136 142 Q98 158 60 142 Z" fill="#B84A27" stroke="#2B3A2E" stroke-width="3.5"/>
+      <path d="M116 138 L128 164 L112 162 L106 140 Z" fill="#B84A27" stroke="#2B3A2E" stroke-width="3"/>
+    `;
+  } else if (outfitId === 'gradcap') {
+    accessory = `
+      <polygon points="98,24 148,46 98,62 48,46" fill="#2B3A2E" stroke="#F4D35E" stroke-width="3"/>
+      <rect x="74" y="54" width="48" height="12" rx="4" fill="#2B3A2E"/>
+      <line x1="146" y1="47" x2="152" y2="74" stroke="#F4D35E" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="152" cy="76" r="4.5" fill="#F4D35E"/>
+    `;
+  } else if (outfitId === 'crown') {
+    accessory = `
+      <path d="M64 60 L72 30 L88 48 L98 24 L108 48 L124 30 L132 60 Z" fill="#F4D35E" stroke="#2B3A2E" stroke-width="3.5" stroke-linejoin="round"/>
+      <circle cx="98" cy="48" r="4" fill="#B84A27"/>
+    `;
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="${size}" height="${size}" role="img" aria-label="Alpha Owl">
+    <rect x="12" y="12" width="176" height="176" rx="52" fill="#A8E0C0"/>
+    <rect x="12" y="12" width="176" height="176" rx="52" fill="none" stroke="#2B3A2E" stroke-width="5"/>
+    <path d="M148 38 C166 36 168 54 150 62 C142 54 140 44 148 38 Z" fill="#F4D35E" stroke="#2B3A2E" stroke-width="3.5"/>
+    <ellipse cx="98" cy="108" rx="56" ry="52" fill="#2B3A2E"/>
+    <ellipse cx="98" cy="126" rx="34" ry="26" fill="#FEFCF6"/>
+    <ellipse cx="46" cy="116" rx="13" ry="24" transform="rotate(16 46 116)" fill="#B84A27" stroke="#2B3A2E" stroke-width="4"/>
+    <ellipse cx="150" cy="116" rx="13" ry="24" transform="rotate(-16 150 116)" fill="#B84A27" stroke="#2B3A2E" stroke-width="4"/>
+    <path d="M56 72 L48 44 L76 60 Z" fill="#2B3A2E"/>
+    <path d="M140 72 L148 44 L120 60 Z" fill="#2B3A2E"/>
+    <circle cx="76" cy="88" r="19" fill="#FEFCF6" stroke="#F4D35E" stroke-width="4"/>
+    <circle cx="120" cy="88" r="19" fill="#FEFCF6" stroke="#F4D35E" stroke-width="4"/>
+    <circle cx="78" cy="89" r="8.5" fill="#2B3A2E"/>
+    <circle cx="118" cy="89" r="8.5" fill="#2B3A2E"/>
+    <circle cx="75" cy="86" r="3" fill="#FFFFFF"/>
+    <circle cx="115" cy="86" r="3" fill="#FFFFFF"/>
+    <path d="M90 100 L106 100 L98 113 Z" fill="#F4D35E" stroke="#2B3A2E" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M112 119 C108 128 103 136 93 136 C87 136 83 132 83 127 C83 121 88 117 95 117 C101 117 104 122 106 128 C108 132 110 136 115 136" fill="none" stroke="#B84A27" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="82" cy="160" rx="10" ry="6" fill="#F4D35E" stroke="#2B3A2E" stroke-width="3"/>
+    <ellipse cx="114" cy="160" rx="10" ry="6" fill="#F4D35E" stroke="#2B3A2E" stroke-width="3"/>
+    ${accessory}
+  </svg>`;
+};
+
+/* --- DETERMINISTIC 6-DIGIT ROOM DUEL (Same code = same 5 questions for friends!) --- */
+window.generateDuelQuestions = function(roomCode) {
+  let seed = 0;
+  const code = String(roomCode || '123456').replace(/\D/g, '').padStart(6, '0').slice(0, 6);
+  for (let i = 0; i < code.length; i++) seed = (seed * 31 + code.charCodeAt(i)) % 999983;
+  const nextRand = () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+
+  const questions = [];
+  for (let i = 0; i < 5; i++) {
+    const typePick = Math.floor(nextRand() * 3);
+    const a = Math.floor(nextRand() * 20) + 5;
+    const b = Math.floor(nextRand() * 12) + 2;
+    let prompt, ans, explanation;
+    if (typePick === 0) {
+      ans = a + b * 2;
+      prompt = `[Room ${code}] Hitunglah: ${a} + ${b} × 2`;
+      explanation = `${b} × 2 = ${b * 2}, lalu ${a} + ${b * 2} = ${ans}`;
+    } else if (typePick === 1) {
+      ans = a;
+      const rhs = 2 * a + b;
+      prompt = `[Room ${code}] Jika 2x + ${b} = ${rhs}, berapakah x?`;
+      explanation = `2x = ${rhs - b} → x = ${ans}`;
+    } else {
+      ans = a * b;
+      prompt = `[Room ${code}] Berapakah hasil dari ${a} × ${b}?`;
+      explanation = `${a} × ${b} = ${ans}`;
+    }
+    const opts = new Set([ans]);
+    while (opts.size < 4) {
+      const off = (Math.floor(nextRand() * 9) + 1) * (nextRand() > 0.5 ? 1 : -1);
+      if (ans + off >= 0) opts.add(ans + off);
+    }
+    const arr = Array.from(opts).sort(() => nextRand() - 0.5);
+    questions.push({
+      type: 'mcq',
+      question: prompt,
+      options: arr.map(String),
+      answer: arr.indexOf(ans),
+      explanation
+    });
+  }
+  return { code, questions };
+};

@@ -504,7 +504,7 @@ class AlphaApp {
     document.getElementById('homeStatsRow').innerHTML = `
       <div class="mini-stat-card"><span class="mini-stat-val">Lv.${data.profile.level}</span><span class="mini-stat-lbl">Level pengguna</span></div>
       <div class="mini-stat-card"><span class="mini-stat-val">${data.profile.totalExp}</span><span class="mini-stat-lbl">Total EXP</span></div>
-      <div class="mini-stat-card"><span class="mini-stat-val">${examsPassed}/160</span><span class="mini-stat-lbl">Level lulus</span></div>
+      <div class="mini-stat-card"><span class="mini-stat-val">${examsPassed}/${this.curriculum.length}</span><span class="mini-stat-lbl">Level lulus</span></div>
       <div class="mini-stat-card"><span class="mini-stat-val">${badgesUnlocked}/${achievements.length}</span><span class="mini-stat-lbl">Achievement</span></div>
     `;
 
@@ -762,6 +762,19 @@ class AlphaApp {
   }
 
   // --- ALPHA AI TUTOR (PDF §7 & §14) ---
+  handleTutorPhoto(e) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    const img = document.getElementById('tutorPhotoPreview');
+    const note = document.getElementById('tutorPhotoNote');
+    if (img) {
+      img.src = url;
+      img.style.display = 'block';
+    }
+    if (note) note.style.display = 'block';
+  }
+
   askTutorPreset(text) {
     document.getElementById('tutorInput').value = text;
     this.sendTutorQuestion(text);
@@ -927,6 +940,39 @@ class AlphaApp {
     `).join('');
   }
 
+  // --- DUEL 1V1 (6-DIGIT ROOM CODE) ---
+  createDuelRoom() {
+    const code = String(Math.floor(100000 + Math.random() * 900000));
+    const input = document.getElementById('duelCodeInput');
+    if (input) input.value = code;
+    this.audio.playClick();
+    alert(`Kode room duel Anda: ${code}\nBagikan kode ini ke teman agar dapat 5 soal yang sama persis.`);
+  }
+
+  startDuelRoom() {
+    const input = document.getElementById('duelCodeInput');
+    let code = (input?.value || '').replace(/\D/g, '').slice(0, 6);
+    if (code.length < 6) {
+      code = String(Math.floor(100000 + Math.random() * 900000));
+      if (input) input.value = code;
+    }
+    const { questions } = window.generateDuelQuestions(code);
+    this.activeSession = {
+      levelId: 0,
+      levelTitle: `Tantangan Duel Room ${code}`,
+      tier: 'Duel 1v1',
+      grade: 'Kode sama = soal sama',
+      mode: 'daily-quiz',
+      questions,
+      currentIndex: 0,
+      userAnswers: new Array(questions.length).fill(null),
+      startTime: Date.now(),
+      durationSeconds: 180,
+      formula: [`Kode Room: ${code}`, 'Kerjakan 5 soal secepat & setepat mungkin, lalu bandingkan skor dengan temanmu.']
+    };
+    this.openSessionModal();
+  }
+
   // --- PRACTICE / EXAM / DAILY QUIZ SESSION ---
   startSession(levelId, mode) {
     const level = this.curriculum.find(l => l.id === parseInt(levelId, 10));
@@ -949,7 +995,11 @@ class AlphaApp {
       }
     }
 
-    const questions = mode === 'practice' ? level.practiceQuestions : level.examQuestions;
+    const baseQs = mode === 'practice' ? level.practiceQuestions : level.examQuestions;
+    // Shuffle practice questions so repeating feels fresh
+    const questions = mode === 'practice'
+      ? [...baseQs].sort(() => Math.random() - 0.5)
+      : baseQs;
     this.activeSession = {
       levelId: level.id,
       levelTitle: level.title,
@@ -1256,6 +1306,7 @@ class AlphaApp {
     }
 
     const isOnline = Array.isArray(rows) && rows.length > 0;
+    const tierFilter = document.getElementById('lbTierFilter')?.value || 'ALL';
     if (badge) {
       badge.textContent = isOnline
         ? `Online · Supabase (${rows.length} pemain)`
@@ -1263,7 +1314,13 @@ class AlphaApp {
       badge.classList.toggle('offline', !isOnline);
     }
 
-    const list = isOnline ? rows : this.storage.getLeaderboard(period);
+    let list = isOnline ? rows : this.storage.getLeaderboard(period);
+    if (tierFilter !== 'ALL') {
+      const rangeMap = { SD: [1, 40], SMP: [41, 80], SMA: [81, 120], Kuliah: [121, 160], Olimpiade: [161, 200] };
+      const [lo, hi] = rangeMap[tierFilter] || [1, 200];
+      list = list.filter((it) => it.tier ? it.tier === tierFilter : (it.isUser || true));
+      void lo; void hi;
+    }
     container.innerHTML = list.map(item => {
       const frame = this.storage.getAvatarFrameTier(item.level);
       const rankCls = item.rank <= 3 ? `rank-${item.rank}` : '';
@@ -1281,6 +1338,7 @@ class AlphaApp {
   }
 
   renderScoreHistoryView() {
+    this.renderStatsChartAndReview();
     const container = document.getElementById('historyTableBody');
     if (!container) return;
     const history = this.storage.getScoreHistory();
@@ -1304,6 +1362,7 @@ class AlphaApp {
   // --- PROFILE ---
   renderProfileView() {
     this.updateCloudAccountUI();
+    this.renderOwlOutfits();
     const prof = this.storage.data.profile;
     const frameTier = this.storage.getAvatarFrameTier(prof.level);
     const nextReq = this.storage.getExpForNextLevel(prof.level);
@@ -1368,7 +1427,117 @@ class AlphaApp {
     this.audio.playClick();
   }
 
+  renderStatsChartAndReview() {
+    const chartEl = document.getElementById('statsChartSvg');
+    const reviewEl = document.getElementById('reviewTopicsList');
+    const history = this.storage.getScoreHistory();
+
+    if (chartEl) {
+      const days = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        const key = d.toISOString().split('T')[0];
+        const lbl = d.toLocaleDateString('id-ID', { weekday: 'short' });
+        const dayItems = history.filter(h => (h.date || '').startsWith(key));
+        const avg = dayItems.length
+          ? Math.round(dayItems.reduce((s, x) => s + x.score, 0) / dayItems.length)
+          : 0;
+        days.push({ lbl, avg, count: dayItems.length });
+      }
+      const bars = days.map((d, idx) => {
+        const h = Math.max(4, Math.round((d.avg / 100) * 110));
+        const x = 22 + idx * 72;
+        const y = 128 - h;
+        const fill = d.avg >= 75 ? '#A8E0C0' : (d.avg > 0 ? '#F4D35E' : '#DCE6DE');
+        return `<g>
+          <rect x="${x}" y="${y}" width="40" height="${h}" rx="8" fill="${fill}"></rect>
+          <text x="${x + 20}" y="${y - 6}" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">${d.avg > 0 ? d.avg : '-'}</text>
+          <text x="${x + 20}" y="146" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.75">${d.lbl}</text>
+        </g>`;
+      }).join('');
+      chartEl.innerHTML = `<svg viewBox="0 0 540 156" width="100%" style="max-width:560px;display:block;margin:0 auto;" role="img" aria-label="Grafik rata-rata nilai 7 hari terakhir">${bars}</svg>`;
+    }
+
+    if (reviewEl) {
+      const weak = Object.entries(this.storage.data.levelProgress || {})
+        .filter(([, p]) => (p.practiceScore > 0 && p.practiceScore < 75) || (p.examCompleted && p.examScore < 70))
+        .map(([id, p]) => ({ id: Number(id), p }));
+      if (weak.length === 0) {
+        reviewEl.innerHTML = `<p style="font-size:0.86rem;color:var(--text-muted);">Belum ada topik yang perlu diulang.</p>`;
+      } else {
+        reviewEl.innerHTML = weak.slice(0, 6).map(({ id, p }) => {
+          const lv = this.curriculum.find(l => l.id === id);
+          return `<div class="review-topic-row">
+            <span style="font-weight:700;font-size:0.88rem;">Level ${id}: ${lv ? lv.title : ''}</span>
+            <span style="display:flex;align-items:center;gap:0.5rem;">
+              <strong style="color:var(--ink-danger);font-size:0.84rem;">${p.practiceScore}/100</strong>
+              <button type="button" class="btn-secondary" style="min-height:34px;padding:0.25rem 0.65rem;font-size:0.78rem;" onclick="window.alphaApp.startSession(${id}, 'practice')">Ulangi</button>
+            </span>
+          </div>`;
+        }).join('');
+      }
+    }
+  }
+
+  renderOwlOutfits() {
+    const grid = document.getElementById('owlOutfitsGallery');
+    if (!grid || !window.ALPHAMATH_OWL_OUTFITS) return;
+    const totalExp = this.storage.data.profile.totalExp || 0;
+    const active = this.storage.data.profile.owlOutfit || 'none';
+    grid.innerHTML = window.ALPHAMATH_OWL_OUTFITS.map(o => {
+      const unlocked = totalExp >= o.minExp;
+      const isActive = active === o.id;
+      return `<div class="outfit-card ${isActive ? 'active' : ''}">
+        ${window.renderAlphaOwlSvg(o.id, 66)}
+        <strong style="font-size:0.86rem;">${o.name}</strong>
+        <p>${unlocked ? 'Terbuka' : `${o.minExp} EXP`}</p>
+        <button type="button" class="btn-secondary" style="min-height:34px;padding:0.2rem 0.65rem;font-size:0.78rem;" ${!unlocked ? 'disabled' : ''} onclick="window.alphaApp.selectOwlOutfit('${o.id}')">${isActive ? 'Dipakai' : (unlocked ? 'Pakai' : 'Terkunci')}</button>
+      </div>`;
+    }).join('');
+  }
+
+  selectOwlOutfit(outfitId) {
+    this.storage.setOwlOutfit(outfitId);
+    this.renderOwlOutfits();
+    this.audio.playClick();
+  }
+
+  downloadBackupJson() {
+    const blob = new Blob([this.storage.exportJsonString()], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `alphamath-backup-${new Date().toISOString().split('T')[0]}.json`;
+    a.click();
+  }
+
+  downloadHistoryCsv() {
+    const blob = new Blob([this.storage.exportHistoryCsv()], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `alphamath-riwayat-${new Date().toISOString().split('T')[0]}.csv`;
+    a.click();
+  }
+
+  saveParentPin() {
+    const pin = document.getElementById('parentPinInput')?.value || '';
+    if (pin && pin.length !== 4) {
+      alert('PIN harus tepat 4 angka (atau kosongkan untuk menonaktifkan).');
+      return;
+    }
+    this.storage.setParentPin(pin);
+    alert(pin ? 'PIN kontrol orang tua disimpan.' : 'PIN dinonaktifkan.');
+  }
+
   confirmResetData() {
+    const savedPin = this.storage.data.parentPin;
+    if (savedPin) {
+      const entered = prompt('Masukkan PIN 4 digit orang tua untuk mereset data lokal:');
+      if (entered !== savedPin) {
+        alert('PIN tidak sesuai. Reset dibatalkan.');
+        return;
+      }
+    }
     if (confirm('Hapus semua progres, riwayat nilai, bookmark, dan catatan lokal di browser ini?')) {
       this.storage.resetAllData();
       location.reload();

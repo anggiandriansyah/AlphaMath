@@ -2144,3 +2144,103 @@ html[data-font-size="large"] body {
   background-color: var(--surface-yellow);
   color: var(--ink-yellow);
 }
+
+/* --- OLIMPIADE TIER & EXPANSION (LEVEL 161-200) --- */
+.badge-olimpiade {
+  background: #F4D35E;
+  color: #241D08;
+}
+
+.tier-pill.active[data-tier="Olimpiade"] {
+  background-color: #F4D35E;
+  border-color: #241D08;
+  color: #241D08;
+}
+
+/* --- 7-DAY SVG CHART & REVIEW TOPICS --- */
+.chart-box {
+  background-color: var(--bg-card);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.15rem;
+  margin-bottom: 1.1rem;
+}
+
+.review-topics-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.review-topic-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: var(--bg-surface-elevated);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.9rem;
+  flex-wrap: wrap;
+}
+
+/* --- OWL OUTFITS GALLERY --- */
+.outfit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.75rem;
+}
+
+.outfit-card {
+  background-color: var(--bg-card);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.85rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.outfit-card.active {
+  border-color: var(--ink-mint);
+  background-color: var(--surface-mint);
+  color: var(--ink-mint);
+}
+
+.outfit-card p {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* --- DUEL 1V1 ROOM BAR --- */
+.duel-panel {
+  background-color: var(--surface-yellow);
+  color: var(--ink-yellow);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.25rem;
+  margin-bottom: 1.15rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.duel-panel h3,
+.duel-panel p {
+  color: var(--ink-yellow);
+}
+
+.tutor-photo-preview {
+  max-width: 240px;
+  max-height: 180px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-medium);
+  display: none;
+}
+
+[data-theme="dark"] .chart-box,
+[data-theme="dark"] .outfit-card:not(.active) {
+  border-color: transparent;
+}

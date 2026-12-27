@@ -211,12 +211,12 @@
       <!-- VIEW 2: BELAJAR (160 Levels, Formula Book, Bookmarks) -->
       <section id="view-levels" class="view-section" style="display: none;">
         <div class="section-heading-row">
-          <h2>Area Pembelajaran</h2>
+          <h2>Area Pembelajaran (200 Level)</h2>
           <p>Capai nilai latihan minimal 75 untuk membuka ujian level.</p>
         </div>
 
         <div class="subtabs-row" role="tablist" aria-label="Bagian area belajar">
-          <button type="button" class="subtab-btn active" data-learn-tab="levels">160 Level</button>
+          <button type="button" class="subtab-btn active" data-learn-tab="levels">200 Level</button>
           <button type="button" class="subtab-btn" data-learn-tab="formulas">Formula Book</button>
           <button type="button" class="subtab-btn" data-learn-tab="bookmarks">Bookmark</button>
         </div>
@@ -224,11 +224,12 @@
         <div id="learn-panel-levels">
           <div class="tier-tabs-wrap">
             <div class="tier-pills" role="group" aria-label="Filter jenjang pendidikan">
-              <button type="button" class="tier-pill active" data-tier="ALL">Semua (160)</button>
+              <button type="button" class="tier-pill active" data-tier="ALL">Semua (200)</button>
               <button type="button" class="tier-pill" data-tier="SD">SD (1–40)</button>
               <button type="button" class="tier-pill" data-tier="SMP">SMP (41–80)</button>
               <button type="button" class="tier-pill" data-tier="SMA">SMA/SMK (81–120)</button>
               <button type="button" class="tier-pill" data-tier="Kuliah">Kuliah (121–160)</button>
+              <button type="button" class="tier-pill" data-tier="Olimpiade">Olimpiade (161–200)</button>
             </div>
             <div>
               <input type="search" id="levelSearchInput" class="search-box" aria-label="Cari materi atau nomor level" placeholder="Cari topik atau level...">
@@ -287,8 +288,14 @@
 
           <form class="tutor-form" onsubmit="window.alphaApp.handleTutorSubmit(event)">
             <input type="text" id="tutorInput" class="essay-input" aria-label="Tulis soal atau rumus" placeholder="Ketik soal atau cari rumus...">
+            <label class="btn-secondary" style="cursor: pointer;">
+              Foto soal
+              <input type="file" id="tutorPhotoInput" accept="image/*" style="display: none;" onchange="window.alphaApp.handleTutorPhoto(event)">
+            </label>
             <button type="submit" class="btn-primary">Tanyakan</button>
           </form>
+          <img id="tutorPhotoPreview" class="tutor-photo-preview" alt="Pratinjau foto soal">
+          <p id="tutorPhotoNote" style="font-size: 0.78rem; color: var(--text-muted); display: none;">Pratinjau foto aktif. Pembacaan teks otomatis (OCR AI cloud) memerlukan koneksi API key serverless; sementara ini ketik ulang angkanya di atas untuk panduan langkah demi langkah.</p>
         </div>
       </section>
 
@@ -307,6 +314,17 @@
         </div>
 
         <div id="game-panel-play">
+          <div class="duel-panel">
+            <div>
+              <h3 style="font-size: 1.08rem;">Tantangan 1v1 (Kode Room 6 Digit)</h3>
+              <p style="font-size: 0.85rem;">Bagikan kode 6 digit ke teman. Kode yang sama menghasilkan 5 soal yang sama persis.</p>
+            </div>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
+              <input type="text" id="duelCodeInput" class="essay-input" maxlength="6" placeholder="Kode 6 digit" style="width: 140px; min-height: 40px; padding: 0.4rem 0.7rem; background: #FFFFFF; color: #241D08;">
+              <button type="button" class="btn-secondary" style="background: #FFFFFF; color: #241D08; border-color: #241D08; min-height: 40px;" onclick="window.alphaApp.createDuelRoom()">Buat kode</button>
+              <button type="button" class="btn-primary" style="background: #241D08; color: #F4D35E; border-color: #241D08; min-height: 40px;" onclick="window.alphaApp.startDuelRoom()">Mulai duel</button>
+            </div>
+          </div>
           <div class="game-grid" id="gameCardsGrid"></div>
           <div id="activeGameStage" style="display: none;"></div>
         </div>
@@ -314,7 +332,17 @@
         <div id="game-panel-leaderboard" style="display: none;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem; flex-wrap: wrap; gap: 0.5rem;">
             <span id="lbModeBadge" class="lb-mode-badge">Memeriksa papan peringkat online...</span>
-            <button type="button" class="btn-secondary" style="min-height: 36px; padding: 0.3rem 0.8rem; font-size: 0.82rem;" onclick="window.alphaApp.renderLeaderboardTable(window.alphaApp.currentLbPeriod || 'daily')">Muat ulang</button>
+            <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+              <select id="lbTierFilter" class="essay-input" aria-label="Filter jenjang leaderboard" onchange="window.alphaApp.renderLeaderboardTable(window.alphaApp.currentLbPeriod || 'daily')" style="width: auto; min-height: 36px; padding: 0.25rem 0.6rem; font-size: 0.82rem;">
+                <option value="ALL">Semua jenjang</option>
+                <option value="SD">SD</option>
+                <option value="SMP">SMP</option>
+                <option value="SMA">SMA/SMK</option>
+                <option value="Kuliah">Kuliah</option>
+                <option value="Olimpiade">Olimpiade</option>
+              </select>
+              <button type="button" class="btn-secondary" style="min-height: 36px; padding: 0.3rem 0.8rem; font-size: 0.82rem;" onclick="window.alphaApp.renderLeaderboardTable(window.alphaApp.currentLbPeriod || 'daily')">Muat ulang</button>
+            </div>
           </div>
           <div class="leaderboard-wrap">
             <div class="leaderboard-tabs" role="tablist">
@@ -408,6 +436,12 @@
           </div>
 
           <div class="section-heading-row" style="margin-bottom: 0.75rem;">
+            <h3>Koleksi Outfit Alpha Owl</h3>
+            <p>Terbuka otomatis dari total EXP belajar Anda.</p>
+          </div>
+          <div id="owlOutfitsGallery" class="outfit-grid" style="margin-bottom: 1.5rem;"></div>
+
+          <div class="section-heading-row" style="margin-bottom: 0.75rem;">
             <h3>Koleksi Bingkai Avatar</h3>
             <p>11 tingkat bingkai dari Level 1 sampai Level 50.</p>
           </div>
@@ -423,8 +457,21 @@
           <div id="achievementsGrid" class="badge-grid"></div>
         </div>
 
-        <!-- Score History -->
+        <!-- Score History & Visual Stats -->
         <div id="profile-panel-history" style="display: none;">
+          <div class="chart-box">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.6rem;">
+              <h3 style="font-size: 1.05rem;">Grafik Rata-rata Nilai (7 Hari Terakhir)</h3>
+              <span style="font-size: 0.78rem; color: var(--text-muted);">Dihitung dari riwayat Anda</span>
+            </div>
+            <div id="statsChartSvg"></div>
+          </div>
+
+          <div class="chart-box">
+            <h3 style="font-size: 1.05rem; margin-bottom: 0.55rem;">Topik yang perlu diulang (skor &lt; 75)</h3>
+            <div id="reviewTopicsList" class="review-topics-list"></div>
+          </div>
+
           <div class="history-wrap">
             <table class="history-table">
               <thead>
@@ -455,12 +502,22 @@
 
             <div class="privacy-box">
               <h3 style="font-size: 1rem;">Privasi, Data & Mode Offline</h3>
-              <p>AlphaMath bisa dijalankan <strong>online maupun offline (PWA)</strong>. Seluruh 160 level, Formula Book, mini game, musik, dan progres tersimpan lokal di browser (<code>localStorage</code> & cache offline).</p>
+              <p>AlphaMath bisa dijalankan <strong>online maupun offline (PWA)</strong>. Seluruh 200 level, Formula Book, mini game, musik, dan progres tersimpan lokal di browser (<code>localStorage</code> & cache offline).</p>
               <p id="pwaStatusText">Status koneksi: memeriksa...</p>
-              <p>Papan peringkat hanya menampilkan nama tampilan tanpa email atau data pribadi lainnya. Koneksi Supabase sudah disiapkan untuk sinkronisasi akun saat online bila nanti diaktifkan.</p>
-              <div style="margin-top: 0.35rem; display: flex; flex-wrap: wrap; gap: 0.5rem;">
+              <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.25rem;">
                 <button type="button" id="btnInstallPwa" class="btn-primary" style="display: none;" onclick="window.alphaApp.installPwa()">Pasang ke perangkat</button>
-                <button type="button" class="btn-secondary" onclick="window.alphaApp.confirmResetData()">Reset data lokal</button>
+                <button type="button" class="btn-secondary" onclick="window.alphaApp.downloadBackupJson()">Ekspor JSON</button>
+                <button type="button" class="btn-secondary" onclick="window.alphaApp.downloadHistoryCsv()">Ekspor CSV</button>
+              </div>
+            </div>
+
+            <div class="privacy-box">
+              <h3 style="font-size: 1rem;">Kontrol Orang Tua (PIN Reset)</h3>
+              <p>Opsional: simpan PIN 4 digit agar tombol reset data lokal tidak tertekan tanpa sengaja.</p>
+              <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
+                <input type="password" id="parentPinInput" class="essay-input" maxlength="4" placeholder="PIN 4 digit" style="width: 140px; min-height: 40px; padding: 0.4rem 0.7rem;">
+                <button type="button" class="btn-secondary" style="min-height: 40px;" onclick="window.alphaApp.saveParentPin()">Simpan PIN</button>
+                <button type="button" class="btn-secondary" style="min-height: 40px;" onclick="window.alphaApp.confirmResetData()">Reset data lokal</button>
               </div>
             </div>
           </div>

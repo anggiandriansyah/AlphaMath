@@ -178,6 +178,7 @@ class AlphaCloud {
         daily_points: pts.daily || 0,
         weekly_points: pts.weekly || 0,
         all_time_points: pts.allTime || 0,
+        tier: localData.preferences?.tier || 'SD',
         updated_at: new Date().toISOString()
       }, { onConflict: 'user_id' });
 
@@ -294,7 +295,7 @@ class AlphaCloud {
     try {
       const { data, error } = await this.client
         .from('leaderboard_entries')
-        .select('user_id, display_name, avatar_icon, user_level, daily_points, weekly_points, all_time_points')
+        .select('user_id, display_name, avatar_icon, user_level, tier, daily_points, weekly_points, all_time_points')
         .order(col, { ascending: false })
         .limit(50);
 
@@ -303,6 +304,7 @@ class AlphaCloud {
         rank: idx + 1,
         name: row.display_name + (this.user && row.user_id === this.user.id ? ' (Kamu)' : ''),
         level: row.user_level || 1,
+        tier: row.tier || 'SD',
         avatar: row.avatar_icon || 'sigma',
         points: row[col] || 0,
         isUser: Boolean(this.user && row.user_id === this.user.id),

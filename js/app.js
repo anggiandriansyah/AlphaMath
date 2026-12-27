@@ -1799,10 +1799,9 @@ class AlphaApp {
 
     let list = isOnline ? rows : this.storage.getLeaderboard(period);
     if (tierFilter !== 'ALL') {
-      const rangeMap = { SD: [1, 40], SMP: [41, 80], SMA: [81, 120], Kuliah: [121, 160], Olimpiade: [161, 200] };
-      const [lo, hi] = rangeMap[tierFilter] || [1, 200];
-      list = list.filter((it) => it.tier ? it.tier === tierFilter : (it.isUser || true));
-      void lo; void hi;
+      list = list
+        .filter((it) => (it.tier || this.storage.data.preferences?.tier || 'SD') === tierFilter)
+        .map((it, idx) => ({ ...it, rank: idx + 1 }));
     }
     container.innerHTML = list.map(item => {
       const frame = this.storage.getAvatarFrameTier(item.level);

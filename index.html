@@ -14,6 +14,49 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
+  <!-- Animated Alpha Owl Splash Screen -->
+  <div id="splashScreen" class="splash-overlay" role="status" aria-label="Memuat AlphaMath">
+    <div class="splash-stage">
+      <!-- Orbiting dizzy math spiral above head -->
+      <svg class="splash-dizzy-ring" viewBox="0 0 80 30" aria-hidden="true">
+        <path d="M12 18 C20 4, 60 4, 68 18 C62 27, 22 27, 28 14 C32 8, 50 8, 48 16" fill="none" stroke="#B84A27" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <!-- Floating math symbols -->
+      <span class="splash-math-sym sym-1" aria-hidden="true">+</span>
+      <span class="splash-math-sym sym-2" aria-hidden="true">×</span>
+      <span class="splash-math-sym sym-3" aria-hidden="true">−</span>
+      <span class="splash-math-sym sym-4" aria-hidden="true">÷</span>
+      <span class="splash-math-sym sym-5" aria-hidden="true">=</span>
+      <!-- Animated Alpha Owl mascot -->
+      <svg class="splash-owl-svg" viewBox="0 0 200 200" aria-hidden="true">
+        <rect x="12" y="12" width="176" height="176" rx="52" fill="#A8E0C0"/>
+        <rect x="12" y="12" width="176" height="176" rx="52" fill="none" stroke="#2B3A2E" stroke-width="5"/>
+        <path d="M148 38 C166 36 168 54 150 62 C142 54 140 44 148 38 Z" fill="#F4D35E" stroke="#2B3A2E" stroke-width="3.5"/>
+        <ellipse cx="98" cy="108" rx="56" ry="52" fill="#2B3A2E"/>
+        <ellipse cx="98" cy="126" rx="34" ry="26" fill="#FEFCF6"/>
+        <ellipse cx="46" cy="116" rx="13" ry="24" transform="rotate(16 46 116)" fill="#B84A27" stroke="#2B3A2E" stroke-width="4"/>
+        <ellipse cx="150" cy="116" rx="13" ry="24" transform="rotate(-16 150 116)" fill="#B84A27" stroke="#2B3A2E" stroke-width="4"/>
+        <path d="M56 72 L48 44 L76 60 Z" fill="#2B3A2E"/>
+        <path d="M140 72 L148 44 L120 60 Z" fill="#2B3A2E"/>
+        <circle cx="76" cy="88" r="19" fill="#FEFCF6" stroke="#F4D35E" stroke-width="4"/>
+        <circle cx="120" cy="88" r="19" fill="#FEFCF6" stroke="#F4D35E" stroke-width="4"/>
+        <g class="splash-owl-eyes">
+          <circle cx="78" cy="89" r="8.5" fill="#2B3A2E"/>
+          <circle cx="118" cy="89" r="8.5" fill="#2B3A2E"/>
+          <circle cx="75" cy="86" r="3" fill="#FFFFFF"/>
+          <circle cx="115" cy="86" r="3" fill="#FFFFFF"/>
+        </g>
+        <path d="M90 100 L106 100 L98 113 Z" fill="#F4D35E" stroke="#2B3A2E" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M112 119 C108 128 103 136 93 136 C87 136 83 132 83 127 C83 121 88 117 95 117 C101 117 104 122 106 128 C108 132 110 136 115 136" fill="none" stroke="#B84A27" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="82" cy="160" rx="10" ry="6" fill="#F4D35E" stroke="#2B3A2E" stroke-width="3"/>
+        <ellipse cx="114" cy="160" rx="10" ry="6" fill="#F4D35E" stroke="#2B3A2E" stroke-width="3"/>
+      </svg>
+    </div>
+    <div class="splash-title">AlphaMath</div>
+    <div class="splash-sub">Sebentar ya, Owl lagi menghitung...</div>
+    <button type="button" class="splash-skip-btn" onclick="window.alphaApp.hideSplash()">Lewati</button>
+  </div>
+
   <div class="app-container">
     <!-- Header Bar -->
     <header class="site-header">
@@ -269,6 +312,10 @@
         </div>
 
         <div id="game-panel-leaderboard" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem; flex-wrap: wrap; gap: 0.5rem;">
+            <span id="lbModeBadge" class="lb-mode-badge">Memeriksa papan peringkat online...</span>
+            <button type="button" class="btn-secondary" style="min-height: 36px; padding: 0.3rem 0.8rem; font-size: 0.82rem;" onclick="window.alphaApp.renderLeaderboardTable(window.alphaApp.currentLbPeriod || 'daily')">Muat ulang</button>
+          </div>
           <div class="leaderboard-wrap">
             <div class="leaderboard-tabs" role="tablist">
               <button type="button" class="lb-tab-btn active" data-period="daily">Harian</button>
@@ -352,9 +399,11 @@
               </div>
             </div>
 
-            <div style="margin-top: 1.15rem; display: flex; flex-wrap: wrap; gap: 0.65rem;">
+            <div style="margin-top: 1.15rem; display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center;">
               <button type="button" class="btn-primary" onclick="window.alphaApp.saveProfileChanges()">Simpan profil</button>
-              <button type="button" class="btn-secondary" onclick="window.alphaApp.openOnboardingModal()">Buka panduan awal</button>
+              <button type="button" id="btnProfileAuth" class="btn-secondary" onclick="window.alphaApp.openOnboardingModal('login')">Masuk / Daftar Akun</button>
+              <button type="button" id="btnProfileLogout" class="btn-secondary" style="display: none;" onclick="window.alphaApp.handleLogout()">Keluar akun</button>
+              <span id="profileCloudStatus" style="font-size: 0.82rem; font-weight: 700; color: var(--text-muted);">Mode tamu (lokal)</span>
             </div>
           </div>
 
@@ -419,30 +468,48 @@
       </section>
     </main>
 
-    <!-- ONBOARDING MODAL (PDF §4) -->
+    <!-- ONBOARDING & AUTH MODAL (Username + Password via Supabase) -->
     <div id="onboardingModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="onboardingTitle" style="display: none;">
       <div class="modal-box" style="max-width: 480px; position: relative;">
-        <button type="button" class="modal-close-btn" onclick="window.alphaApp.closeOnboardingModal()" aria-label="Tutup panduan awal" title="Tutup" style="position: absolute; top: 0.85rem; right: 0.85rem; z-index: 2;">
+        <button type="button" class="modal-close-btn" onclick="window.alphaApp.closeOnboardingModal()" aria-label="Tutup jendela akun" title="Lanjut offline sebagai tamu" style="position: absolute; top: 0.85rem; right: 0.85rem; z-index: 2;">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
         <div class="modal-body" style="padding: 1.35rem 1.5rem 1.45rem;">
-          <img src="assets/alphamath-logo.svg" alt="Logo Alpha Owl" class="onboarding-logo" style="width: 68px; height: 68px;">
-          <h2 id="onboardingTitle" style="text-align: center; font-size: 1.35rem; margin-bottom: 0.2rem;">Selamat datang di AlphaMath</h2>
-          <p style="text-align: center; font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1.1rem;">Learn Math, Unlock Your Future! Atur profil singkat sebelum mulai.</p>
+          <img src="assets/alphamath-logo.svg" alt="Logo Alpha Owl" class="onboarding-logo" style="width: 60px; height: 60px;">
+          <h2 id="onboardingTitle" style="text-align: center; font-size: 1.3rem; margin-bottom: 0.15rem;">Akun AlphaMath</h2>
+          <p style="text-align: center; font-size: 0.84rem; color: var(--text-muted); margin-bottom: 0.9rem;">Simpan progres & bersaing di leaderboard online.</p>
 
-          <form onsubmit="window.alphaApp.submitOnboarding(event)" style="display: flex; flex-direction: column; gap: 0.8rem;">
+          <div class="auth-tabs" role="tablist">
+            <button type="button" class="auth-tab-btn active" id="authTabSignup" onclick="window.alphaApp.switchAuthTab('signup')">Buat Akun</button>
+            <button type="button" class="auth-tab-btn" id="authTabLogin" onclick="window.alphaApp.switchAuthTab('login')">Masuk</button>
+          </div>
+
+          <div id="authFeedback" class="auth-feedback" role="alert"></div>
+
+          <!-- SIGN UP FORM -->
+          <form id="signupForm" onsubmit="window.alphaApp.handleSignUp(event)" style="display: flex; flex-direction: column; gap: 0.68rem;">
             <div>
-              <label for="onboardName" class="essay-label">Nama tampilan</label>
-              <input type="text" id="onboardName" class="essay-input" maxlength="24" placeholder="Contoh: Raka" value="Matematikawan Alpha">
+              <label for="signupUsername" class="essay-label">Username</label>
+              <input type="text" id="signupUsername" class="essay-input" required minlength="3" maxlength="20" placeholder="contoh: andra_10" autocomplete="username">
             </div>
             <div>
-              <label for="onboardTier" class="essay-label">Jenjang utama</label>
-              <select id="onboardTier" class="essay-input">
-                <option value="SD">SD Kelas 1–6</option>
-                <option value="SMP">SMP Kelas 7–9</option>
-                <option value="SMA">SMA/SMK Kelas 10–12</option>
-                <option value="Kuliah">Perguruan Tinggi</option>
-              </select>
+              <label for="signupPassword" class="essay-label">Password (min. 6 karakter)</label>
+              <input type="password" id="signupPassword" class="essay-input" required minlength="6" placeholder="Buat password" autocomplete="new-password">
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem;">
+              <div>
+                <label for="onboardName" class="essay-label">Nama tampilan</label>
+                <input type="text" id="onboardName" class="essay-input" maxlength="24" placeholder="Contoh: Andra">
+              </div>
+              <div>
+                <label for="onboardTier" class="essay-label">Jenjang</label>
+                <select id="onboardTier" class="essay-input">
+                  <option value="SD">SD (1–6)</option>
+                  <option value="SMP">SMP (7–9)</option>
+                  <option value="SMA">SMA/SMK</option>
+                  <option value="Kuliah">Kuliah</option>
+                </select>
+              </div>
             </div>
             <div>
               <label for="onboardTarget" class="essay-label">Target belajar harian</label>
@@ -453,7 +520,20 @@
                 <option value="500">500 EXP (Padat)</option>
               </select>
             </div>
-            <button type="submit" class="btn-primary" style="width: 100%; margin-top: 0.25rem;">Mulai belajar</button>
+            <button type="submit" id="btnSignupSubmit" class="btn-primary" style="width: 100%; margin-top: 0.2rem;">Daftar & mulai belajar</button>
+          </form>
+
+          <!-- LOGIN FORM -->
+          <form id="loginForm" onsubmit="window.alphaApp.handleLogin(event)" style="display: none; flex-direction: column; gap: 0.8rem;">
+            <div>
+              <label for="loginUsername" class="essay-label">Username</label>
+              <input type="text" id="loginUsername" class="essay-input" required placeholder="Masukkan username" autocomplete="username">
+            </div>
+            <div>
+              <label for="loginPassword" class="essay-label">Password</label>
+              <input type="password" id="loginPassword" class="essay-input" required placeholder="Masukkan password" autocomplete="current-password">
+            </div>
+            <button type="submit" id="btnLoginSubmit" class="btn-primary" style="width: 100%; margin-top: 0.2rem;">Masuk ke akun</button>
           </form>
         </div>
       </div>
@@ -523,8 +603,10 @@
   </div>
 
   <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
   <script src="data/curriculum.js"></script>
   <script src="js/supabase-config.js"></script>
+  <script src="js/cloud.js"></script>
   <script src="js/audio.js"></script>
   <script src="js/storage.js"></script>
   <script src="js/features.js"></script>

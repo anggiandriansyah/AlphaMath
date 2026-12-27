@@ -351,6 +351,9 @@ class AlphaStorage {
       passed: entry.passed
     });
     if (this.data.scoreHistory.length > 150) this.data.scoreHistory.pop();
+    if (window.alphaCloud && window.alphaCloud.user) {
+      window.alphaCloud.pushScoreEntry(entry);
+    }
   }
 
   getScoreHistory() {
@@ -487,12 +490,14 @@ class AlphaStorage {
     if (name && name.trim()) {
       this.data.profile.name = name.trim().slice(0, 24);
       this.saveData();
+      if (window.alphaCloud && window.alphaCloud.user) window.alphaCloud.pushFullState(this.data);
     }
   }
 
   updateAvatarIcon(icon) {
     this.data.profile.avatarIcon = icon;
     this.saveData();
+    if (window.alphaCloud && window.alphaCloud.user) window.alphaCloud.pushFullState(this.data);
   }
 
   updateDailyTargetExp(target) {
@@ -500,6 +505,7 @@ class AlphaStorage {
     if (val >= 50 && val <= 1000) {
       this.data.dailyTarget.targetExp = val;
       this.saveData();
+      if (window.alphaCloud && window.alphaCloud.user) window.alphaCloud.pushFullState(this.data);
     }
   }
 }

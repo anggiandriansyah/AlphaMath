@@ -1961,3 +1961,186 @@ html[data-font-size="large"] body {
     grid-template-columns: 1fr;
   }
 }
+
+/* --- ANIMATED ALPHA OWL SPLASH SCREEN --- */
+.splash-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background-color: var(--bg-app);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  transition: opacity 380ms ease;
+}
+
+.splash-overlay.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.splash-stage {
+  position: relative;
+  width: 210px;
+  height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.splash-owl-svg {
+  width: 148px;
+  height: 148px;
+  transform-origin: center bottom;
+  animation: owl-think-bob 1.5s ease-in-out infinite;
+}
+
+.splash-owl-eyes {
+  transform-origin: 98px 88px;
+  animation: owl-dizzy-eyes 2.4s ease-in-out infinite;
+}
+
+.splash-dizzy-ring {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  width: 78px;
+  height: 28px;
+  transform: translateX(-50%);
+  animation: owl-spiral-spin 2.8s linear infinite;
+}
+
+.splash-math-sym {
+  position: absolute;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--text-brand);
+  animation: sym-float 2.2s ease-in-out infinite;
+  user-select: none;
+}
+
+.sym-1 { top: 20px; left: 22px; color: #B84A27; animation-delay: 0s; }
+.sym-2 { top: 32px; right: 20px; color: #1E4D36; animation-delay: 0.4s; }
+.sym-3 { bottom: 38px; left: 16px; color: #1D4A6B; animation-delay: 0.8s; }
+.sym-4 { bottom: 26px; right: 22px; color: #9A7209; animation-delay: 1.2s; }
+.sym-5 { top: 96px; right: 4px; color: #B84A27; animation-delay: 1.5s; }
+
+@keyframes owl-think-bob {
+  0%, 100% { transform: rotate(-4deg) translateY(0); }
+  50% { transform: rotate(4deg) translateY(-6px); }
+}
+
+@keyframes owl-dizzy-eyes {
+  0%, 42%, 100% { transform: translate(0, 0); }
+  18% { transform: translate(-2.5px, -2px); }
+  62% { transform: translate(2.5px, -2px); }
+  80% { transform: translate(0, 2px); }
+}
+
+@keyframes owl-spiral-spin {
+  0% { transform: translateX(-50%) rotate(0deg); opacity: 0.85; }
+  50% { transform: translateX(-50%) rotate(180deg); opacity: 1; }
+  100% { transform: translateX(-50%) rotate(360deg); opacity: 0.85; }
+}
+
+@keyframes sym-float {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.55; }
+  50% { transform: translateY(-10px) scale(1.12); opacity: 1; }
+}
+
+.splash-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-brand);
+}
+
+.splash-sub {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.splash-skip-btn {
+  margin-top: 0.65rem;
+  background: none;
+  border: 1.5px solid var(--border-medium);
+  color: var(--text-muted);
+  border-radius: var(--radius-sm);
+  padding: 0.35rem 0.95rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.splash-skip-btn:hover {
+  background-color: var(--bg-surface-elevated);
+  color: var(--text-brand);
+}
+
+/* --- AUTH MODAL TABS & FEEDBACK --- */
+.auth-tabs {
+  display: flex;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+  background-color: var(--bg-surface-elevated);
+  padding: 0.3rem;
+  border-radius: var(--radius-sm);
+}
+
+.auth-tab-btn {
+  flex: 1;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.auth-tab-btn.active {
+  background-color: var(--surface-primary);
+  color: var(--surface-primary-ink);
+}
+
+.auth-feedback {
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-sm);
+  display: none;
+}
+
+.auth-feedback.error {
+  display: block;
+  background-color: var(--surface-danger);
+  color: var(--ink-danger);
+}
+
+.auth-feedback.success {
+  display: block;
+  background-color: var(--surface-mint);
+  color: var(--ink-mint);
+}
+
+.lb-mode-badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-mint);
+  color: var(--ink-mint);
+}
+
+.lb-mode-badge.offline {
+  background-color: var(--surface-yellow);
+  color: var(--ink-yellow);
+}

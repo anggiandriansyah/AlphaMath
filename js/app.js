@@ -13,8 +13,10 @@ class AlphaApp {
     this.cert = window.alphaCertificate;
     this.tutor = window.alphaTutor;
     this.games = window.alphaGames;
+    this.cloud = window.alphaCloud;
 
     this.currentTab = 'home';
+    this.currentLbPeriod = 'daily';
     this.selectedTier = 'ALL';
     this.selectedFormulaTier = 'ALL';
     this.searchQuery = '';
@@ -26,7 +28,7 @@ class AlphaApp {
     this.THEME_KEY = 'ALPHAMATH_THEME';
   }
 
-  init() {
+  async init() {
     this.applySavedTheme();
     this.applyFontSize();
     this.bindEvents();
@@ -35,10 +37,35 @@ class AlphaApp {
     this.renderHomeView();
     this.startDailyResetCountdown();
 
-    // Show onboarding once on first visit
-    if (!this.storage.data.onboardingCompleted) {
-      this.openOnboardingModal();
+    // Auto-hide splash after ~1.8s
+    this.splashTimer = setTimeout(() => this.hideSplash(), 1850);
+
+    // Restore Supabase cloud session if online
+    if (this.cloud) {
+      const user = await this.cloud.restoreSession();
+      if (user) {
+        await this.cloud.pullFullState(this.storage);
+        this.renderHeader();
+        this.renderDailyTracker();
+        this.renderHomeView();
+        this.updateCloudAccountUI();
+      } else if (!this.storage.data.onboardingCompleted) {
+        setTimeout(() => this.openOnboardingModal('signup'), 1900);
+      }
+    } else if (!this.storage.data.onboardingCompleted) {
+      setTimeout(() => this.openOnboardingModal('signup'), 1900);
     }
+  }
+
+  hideSplash() {
+    if (this.splashTimer) {
+      clearTimeout(this.splashTimer);
+      this.splashTimer = null;
+    }
+    const el = document.getElementById('splashScreen');
+    if (!el) return;
+    el.classList.add('fade-out');
+    setTimeout(() => { el.style.display = 'none'; }, 400);
   }
 
   applySavedTheme() {
@@ -302,14 +329,129 @@ class AlphaApp {
     else if (sub === 'settings') this.applyFontSize();
   }
 
-  // --- ONBOARDING (PDF §4) ---
-  openOnboardingModal() {
+  // --- ONBOARDING & AUTH (Username + Password via Supabase) ---
+  openOnboardingModal(tab = 'signup') {
     const modal = document.getElementById('onboardingModal');
     if (!modal) return;
+    this.clearAuthFeedback();
+    this.switchAuthTab(tab);
     document.getElementById('onboardName').value = this.storage.data.profile.name || '';
     document.getElementById('onboardTier').value = this.storage.data.preferences.tier || 'SD';
     document.getElementById('onboardTarget').value = String(this.storage.data.dailyTarget.targetExp || 200);
     modal.style.display = 'flex';
+  }
+
+  switchAuthTab(tab) {
+    const isSignup = tab !== 'login';
+    document.getElementById('authTabSignup').classList.toggle('active', isSignup);
+    document.getElementById('authTabLogin').classList.toggle('active', !isSignup);
+    document.getElementById('signupForm').style.display = isSignup ? 'flex' : 'none';
+    document.getElementById('loginForm').style.display = isSignup ? 'none' : 'flex';
+    this.clearAuthFeedback();
+  }
+
+  showAuthFeedback(message, type = 'error') {
+    const el = document.getElementById('authFeedback');
+    if (!el) return;
+    el.textContent = message;
+    el.className = `auth-feedback ${type}`;
+  }
+
+  clearAuthFeedback() {
+    const el = document.getElementById('authFeedback');
+    if (!el) return;
+    el.textContent = '';
+    el.className = 'auth-feedback';
+  }
+
+  async handleSignUp(e) {
+    e.preventDefault();
+    const btn = document.getElementById('btnSignupSubmit');
+    const username = document.getElementById('signupUsername').value.trim();
+    const password = document.getElementById('signupPassword').value;
+    const displayName = document.getElementById('onboardName').value.trim() || username;
+    const tier = document.getElementById('onboardTier').value;
+    const target = document.getElementById('onboardTarget').value;
+
+    btn.disabled = true;
+    btn.textContent = 'Membuat akun...';
+    this.clearAuthFeedback();
+
+    const res = this.cloud
+      ? await this.cloud.signUp(username, password, displayName, tier, target)
+      : { ok: false, error: 'Koneksi Supabase belum tersedia. Anda bisa menutup modal untuk bermain offline.' };
+
+    btn.disabled = false;
+    btn.textContent = 'Daftar & mulai belajar';
+
+    if (!res.ok) {
+      this.showAuthFeedback(res.error, 'error');
+      return;
+    }
+
+    if (res.needsConfirm) {
+      this.showAuthFeedback(res.message, 'success');
+      return;
+    }
+
+    this.audio.playCorrect();
+    document.getElementById('onboardingModal').style.display = 'none';
+    this.renderHeader();
+    this.renderDailyTracker();
+    this.renderHomeView();
+    this.updateCloudAccountUI();
+  }
+
+  async handleLogin(e) {
+    e.preventDefault();
+    const btn = document.getElementById('btnLoginSubmit');
+    const username = document.getElementById('loginUsername').value.trim();
+    const password = document.getElementById('loginPassword').value;
+
+    btn.disabled = true;
+    btn.textContent = 'Memeriksa akun...';
+    this.clearAuthFeedback();
+
+    const res = this.cloud
+      ? await this.cloud.signIn(username, password)
+      : { ok: false, error: 'Tidak dapat terhubung ke server Supabase.' };
+
+    btn.disabled = false;
+    btn.textContent = 'Masuk ke akun';
+
+    if (!res.ok) {
+      this.showAuthFeedback(res.error, 'error');
+      return;
+    }
+
+    this.audio.playCorrect();
+    document.getElementById('onboardingModal').style.display = 'none';
+    this.renderHeader();
+    this.renderDailyTracker();
+    this.renderHomeView();
+    this.updateCloudAccountUI();
+  }
+
+  async handleLogout() {
+    if (!confirm('Keluar dari akun online ini? Progres tetap aman tersimpan di server.')) return;
+    if (this.cloud) await this.cloud.signOut();
+    this.updateCloudAccountUI();
+    this.openOnboardingModal('login');
+  }
+
+  updateCloudAccountUI() {
+    const authBtn = document.getElementById('btnProfileAuth');
+    const logoutBtn = document.getElementById('btnProfileLogout');
+    const statusEl = document.getElementById('profileCloudStatus');
+    const isLoggedIn = Boolean(this.cloud && this.cloud.user);
+
+    if (authBtn) authBtn.style.display = isLoggedIn ? 'none' : 'inline-flex';
+    if (logoutBtn) logoutBtn.style.display = isLoggedIn ? 'inline-flex' : 'none';
+    if (statusEl) {
+      statusEl.textContent = isLoggedIn
+        ? `Akun online: @${this.cloud.username || 'user'} (tersinkron ke Supabase)`
+        : 'Mode tamu (tersimpan lokal di perangkat)';
+    }
   }
 
   closeOnboardingModal() {
@@ -319,19 +461,6 @@ class AlphaApp {
     this.storage.saveData();
     modal.style.display = 'none';
     this.audio.playClick();
-  }
-
-  submitOnboarding(e) {
-    e.preventDefault();
-    const name = document.getElementById('onboardName').value.trim();
-    const tier = document.getElementById('onboardTier').value;
-    const target = document.getElementById('onboardTarget').value;
-    this.storage.completeOnboarding(name, tier, target);
-    document.getElementById('onboardingModal').style.display = 'none';
-    this.audio.playCorrect();
-    this.renderHeader();
-    this.renderDailyTracker();
-    this.renderHomeView();
   }
 
   // --- HEADER & TRACKER ---
@@ -1115,10 +1244,27 @@ class AlphaApp {
   }
 
   // --- LEADERBOARD & HISTORY ---
-  renderLeaderboardTable(period = 'daily') {
+  async renderLeaderboardTable(period = 'daily') {
+    this.currentLbPeriod = period;
     const container = document.getElementById('leaderboardTableBody');
+    const badge = document.getElementById('lbModeBadge');
     if (!container) return;
-    container.innerHTML = this.storage.getLeaderboard(period).map(item => {
+
+    let rows = null;
+    if (this.cloud && this.cloud.isAvailable()) {
+      rows = await this.cloud.fetchOnlineLeaderboard(period);
+    }
+
+    const isOnline = Array.isArray(rows) && rows.length > 0;
+    if (badge) {
+      badge.textContent = isOnline
+        ? `Online · Supabase (${rows.length} pemain)`
+        : 'Offline · Menampilkan papan peringkat lokal';
+      badge.classList.toggle('offline', !isOnline);
+    }
+
+    const list = isOnline ? rows : this.storage.getLeaderboard(period);
+    container.innerHTML = list.map(item => {
       const frame = this.storage.getAvatarFrameTier(item.level);
       const rankCls = item.rank <= 3 ? `rank-${item.rank}` : '';
       return `
@@ -1126,7 +1272,7 @@ class AlphaApp {
           <td class="rank-col"><span class="rank-pill ${rankCls}">${item.rank}</span></td>
           <td><div style="display:flex;align-items:center;gap:0.7rem;">
             <div class="avatar-frame-container ${frame.className}" style="width:36px;height:36px;"><div class="avatar-inner-icon" style="width:26px;height:26px;font-size:0.82rem;">${this.getAvatarSymbol(item.avatar)}</div></div>
-            <div><span style="font-weight:700;">${item.name}</span><span style="display:block;font-size:0.76rem;color:${item.isUser ? 'var(--ink-yellow)' : 'var(--text-muted)'};">${frame.name}</span></div>
+            <div><span style="font-weight:700;">${this.escapeHtml(item.name)}</span><span style="display:block;font-size:0.76rem;color:${item.isUser ? 'var(--ink-yellow)' : 'var(--text-muted)'};">${frame.name}</span></div>
           </div></td>
           <td style="font-weight:700;">Lv.${item.level}</td>
           <td style="text-align:right;font-weight:800;">${item.points.toLocaleString('id-ID')} Poin</td>
@@ -1157,6 +1303,7 @@ class AlphaApp {
 
   // --- PROFILE ---
   renderProfileView() {
+    this.updateCloudAccountUI();
     const prof = this.storage.data.profile;
     const frameTier = this.storage.getAvatarFrameTier(prof.level);
     const nextReq = this.storage.getExpForNextLevel(prof.level);
@@ -1209,6 +1356,7 @@ class AlphaApp {
     this.storage.updateDailyTargetExp(document.getElementById('profileDailyTargetSelect').value);
     this.renderHeader();
     this.renderDailyTracker();
+    this.updateCloudAccountUI();
     this.audio.playCorrect();
     alert('Profil tersimpan.');
   }

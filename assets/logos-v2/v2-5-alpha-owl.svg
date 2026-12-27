@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Alpha Owl Logo">
+  <!-- Matcha & Peach Palette -->
+  <rect x="12" y="12" width="176" height="176" rx="52" fill="#A8E0C0"/>
+  <rect x="12" y="12" width="176" height="176" rx="52" fill="none" stroke="#2B3A2E" stroke-width="5"/>
+  <!-- Cute leaf accent top right -->
+  <path d="M148 38 C166 36 168 54 150 62 C142 54 140 44 148 38 Z" fill="#F4D35E" stroke="#2B3A2E" stroke-width="3.5"/>
+  <!-- Owl body forming soft alpha silhouette -->
+  <ellipse cx="98" cy="108" rx="56" ry="52" fill="#2B3A2E"/>
+  <!-- Cozy cream belly -->
+  <ellipse cx="98" cy="126" rx="34" ry="26" fill="#FEFCF6"/>
+  <!-- Little terracotta wings -->
+  <ellipse cx="46" cy="116" rx="13" ry="24" transform="rotate(16 46 116)" fill="#B84A27" stroke="#2B3A2E" stroke-width="4"/>
+  <ellipse cx="150" cy="116" rx="13" ry="24" transform="rotate(-16 150 116)" fill="#B84A27" stroke="#2B3A2E" stroke-width="4"/>
+  <!-- Owl ear tufts -->
+  <path d="M56 72 L48 44 L76 60 Z" fill="#2B3A2E"/>
+  <path d="M140 72 L148 44 L120 60 Z" fill="#2B3A2E"/>
+  <!-- Big curious eyes -->
+  <circle cx="76" cy="88" r="19" fill="#FEFCF6" stroke="#F4D35E" stroke-width="4"/>
+  <circle cx="120" cy="88" r="19" fill="#FEFCF6" stroke="#F4D35E" stroke-width="4"/>
+  <circle cx="78" cy="89" r="8.5" fill="#2B3A2E"/>
+  <circle cx="118" cy="89" r="8.5" fill="#2B3A2E"/>
+  <circle cx="75" cy="86" r="3" fill="#FFFFFF"/>
+  <circle cx="115" cy="86" r="3" fill="#FFFFFF"/>
+  <!-- Cute beak -->
+  <path d="M90 100 L106 100 L98 113 Z" fill="#F4D35E" stroke="#2B3A2E" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Subtle alpha emblem on belly -->
+  <path d="M112 119 C108 128 103 136 93 136 C87 136 83 132 83 127 C83 121 88 117 95 117 C101 117 104 122 106 128 C108 132 110 136 115 136"
+        fill="none" stroke="#B84A27" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute feet -->
+  <ellipse cx="82" cy="160" rx="10" ry="6" fill="#F4D35E" stroke="#2B3A2E" stroke-width="3"/>
+  <ellipse cx="114" cy="160" rx="10" ry="6" fill="#F4D35E" stroke="#2B3A2E" stroke-width="3"/>
+</svg>

@@ -1,8 +1,8 @@
 /**
- * ALPHAMATH EXAM CERTIFICATE & IMAGE GENERATOR — Pastel Cute Brand Edition
- * Generates a high-resolution (1200x675) PNG card using the AlphaMath palette:
- * Soft White #FFFCFF | Lavender #E5D5FF | Pastel Pink #FFD6E7 | Baby Blue #D5ECFF
- * Mint Green #D5F5E3 | Butter Yellow #FFF0BD | Deep Plum #4A336E
+ * ALPHAMATH EXAM CERTIFICATE & IMAGE GENERATOR — Alpha Owl (Matcha & Peach) Edition
+ * Generates a high-resolution (1200x675) PNG card using the Matcha & Peach palette:
+ * Warm Ivory #FEFCF6 | Forest Ink #2B3A2E | Soft Matcha #A8E0C0
+ * Honey Yellow #F4D35E | Terracotta Peach #B84A27 | Soft Peach #FDE7DF
  */
 
 class AlphaCertificate {
@@ -27,6 +27,39 @@ class AlphaCertificate {
     ctx.closePath();
   }
 
+  drawMiniOwl(ctx, cx, cy, scale = 0.25) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(scale, scale);
+    ctx.translate(-98, -102);
+
+    ctx.fillStyle = "#2B3A2E";
+    ctx.beginPath(); ctx.ellipse(98, 108, 56, 52, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(56, 72); ctx.lineTo(48, 44); ctx.lineTo(76, 60); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(140, 72); ctx.lineTo(148, 44); ctx.lineTo(120, 60); ctx.closePath(); ctx.fill();
+
+    ctx.fillStyle = "#FEFCF6";
+    ctx.beginPath(); ctx.ellipse(98, 126, 34, 26, 0, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = "#B84A27";
+    ctx.beginPath(); ctx.ellipse(46, 116, 13, 24, 0.28, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(150, 116, 13, 24, -0.28, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = "#FEFCF6";
+    ctx.strokeStyle = "#F4D35E"; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.arc(76, 88, 19, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(120, 88, 19, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    ctx.fillStyle = "#2B3A2E";
+    ctx.beginPath(); ctx.arc(78, 89, 8.5, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(118, 89, 8.5, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = "#F4D35E";
+    ctx.beginPath(); ctx.moveTo(90, 100); ctx.lineTo(106, 100); ctx.lineTo(98, 113); ctx.closePath(); ctx.fill();
+
+    ctx.restore();
+  }
+
   generateCertificateDataUrl(examData) {
     const {
       userName = "Matematikawan Alpha",
@@ -47,78 +80,72 @@ class AlphaCertificate {
     const h = 675;
     const isPassed = score >= 70;
 
-    // 1. Soft White reading surface
-    ctx.fillStyle = "#FFFCFF";
+    // 1. Warm Ivory background
+    ctx.fillStyle = "#FEFCF6";
     ctx.fillRect(0, 0, w, h);
 
-    // 2. Decorative pastel circles behind corners (subtle, clean)
-    ctx.fillStyle = "#D5ECFF";
-    ctx.beginPath();
-    ctx.arc(1080, 95, 110, 0, Math.PI * 2);
-    ctx.fill();
+    // 2. Soft organic corner circles
+    ctx.fillStyle = "#C9F0DA";
+    ctx.beginPath(); ctx.arc(1080, 95, 112, 0, Math.PI * 2); ctx.fill();
 
-    ctx.fillStyle = "#FFD6E7";
-    ctx.beginPath();
-    ctx.arc(110, 595, 100, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.fillStyle = "#FDE7DF";
+    ctx.beginPath(); ctx.arc(112, 592, 98, 0, Math.PI * 2); ctx.fill();
 
-    ctx.fillStyle = "#FFF0BD";
-    ctx.beginPath();
-    ctx.arc(1110, 575, 58, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.fillStyle = "#F4D35E";
+    ctx.beginPath(); ctx.arc(1108, 578, 52, 0, Math.PI * 2); ctx.fill();
 
-    // 3. Outer rounded Lavender frame border
+    // 3. Outer rounded frame
     this.drawRoundedRect(ctx, 36, 36, w - 72, h - 72, 28);
-    ctx.fillStyle = "#FFFCFF";
+    ctx.fillStyle = "#FEFCF6";
     ctx.fill();
     ctx.lineWidth = 4;
-    ctx.strokeStyle = "#E5D5FF";
+    ctx.strokeStyle = "#A8E0C0";
     ctx.stroke();
 
-    // 4. Top Header Ribbon in Lavender
-    this.drawRoundedRect(ctx, 64, 60, w - 128, 76, 20);
-    ctx.fillStyle = "#E5D5FF";
+    // 4. Top Header Ribbon in Soft Matcha
+    this.drawRoundedRect(ctx, 64, 60, w - 128, 78, 20);
+    ctx.fillStyle = "#A8E0C0";
     ctx.fill();
 
-    // Mini logo squircle inside header
-    this.drawRoundedRect(ctx, 84, 72, 52, 52, 16);
-    ctx.fillStyle = "#FFFCFF";
+    // Mini owl icon badge
+    this.drawRoundedRect(ctx, 84, 72, 54, 54, 16);
+    ctx.fillStyle = "#FEFCF6";
     ctx.fill();
-    ctx.fillStyle = "#4A336E";
-    ctx.textAlign = "center";
-    ctx.font = "700 32px 'Fredoka', 'Nunito', 'Segoe UI', sans-serif";
-    ctx.fillText("α", 110, 109);
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "#2B3A2E";
+    ctx.stroke();
+    this.drawMiniOwl(ctx, 111, 99, 0.27);
 
     // Brand Title in Header
     ctx.textAlign = "left";
-    ctx.fillStyle = "#4A336E";
+    ctx.fillStyle = "#2B3A2E";
     ctx.font = "700 28px 'Fredoka', 'Nunito', 'Segoe UI', sans-serif";
-    ctx.fillText("ALPHAMATH", 152, 100);
-    ctx.fillStyle = "#5A4F6B";
+    ctx.fillText("ALPHAMATH", 154, 100);
+    ctx.fillStyle = "#1E4D36";
     ctx.font = "600 15px 'Nunito Sans', 'Segoe UI', sans-serif";
-    ctx.fillText("Learn Math, Unlock Your Future!", 152, 122);
+    ctx.fillText("Learn Math, Unlock Your Future!", 154, 123);
 
-    // Right badge in Header
+    // Right label
     ctx.textAlign = "right";
-    ctx.fillStyle = "#4A336E";
+    ctx.fillStyle = "#2B3A2E";
     ctx.font = "700 16px 'Fredoka', 'Nunito', 'Segoe UI', sans-serif";
-    ctx.fillText("Hasil Ujian Level", w - 92, 104);
+    ctx.fillText("Hasil Ujian Level", w - 92, 105);
 
     // 5. Recipient Info
     ctx.textAlign = "center";
-    ctx.fillStyle = "#5A4F6B";
+    ctx.fillStyle = "#4A5C4E";
     ctx.font = "600 16px 'Nunito Sans', 'Segoe UI', sans-serif";
-    ctx.fillText("Sertifikat ini diberikan kepada", w / 2, 184);
+    ctx.fillText("Sertifikat ini diberikan kepada", w / 2, 185);
 
-    ctx.fillStyle = "#2B2338";
+    ctx.fillStyle = "#2B3A2E";
     ctx.font = "700 42px 'Fredoka', 'Nunito', 'Segoe UI', sans-serif";
-    ctx.fillText(userName, w / 2, 234);
+    ctx.fillText(userName, w / 2, 235);
 
-    // Level pill under name
-    this.drawRoundedRect(ctx, w / 2 - 150, 250, 300, 32, 16);
-    ctx.fillStyle = "#D5ECFF";
+    // Level pill
+    this.drawRoundedRect(ctx, w / 2 - 155, 250, 310, 32, 16);
+    ctx.fillStyle = "#DCEEF8";
     ctx.fill();
-    ctx.fillStyle = "#174870";
+    ctx.fillStyle = "#1D4A6B";
     ctx.font = "700 14px 'Nunito Sans', 'Segoe UI', sans-serif";
     ctx.fillText(`User Level ${userLevel} • ${frameTierName}`, w / 2, 271);
 
@@ -129,27 +156,27 @@ class AlphaCertificate {
     const boxH = 200;
 
     this.drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 24);
-    ctx.fillStyle = "#FAF6FF";
+    ctx.fillStyle = "#F2F7F3";
     ctx.fill();
     ctx.lineWidth = 2;
-    ctx.strokeStyle = "#E5D5FF";
+    ctx.strokeStyle = "#B9CCB9";
     ctx.stroke();
 
     // Left details
     ctx.textAlign = "left";
     this.drawRoundedRect(ctx, boxX + 40, boxY + 34, 152, 28, 10);
-    ctx.fillStyle = "#FFD6E7";
+    ctx.fillStyle = "#FDE7DF";
     ctx.fill();
-    ctx.fillStyle = "#6E2447";
+    ctx.fillStyle = "#7A2D15";
     ctx.font = "700 13px 'Nunito Sans', 'Segoe UI', sans-serif";
     ctx.fillText(`${tier} • Level ${levelId}`, boxX + 54, boxY + 53);
 
-    ctx.fillStyle = "#2B2338";
+    ctx.fillStyle = "#2B3A2E";
     ctx.font = "700 24px 'Fredoka', 'Nunito', 'Segoe UI', sans-serif";
     const cleanTitle = levelTitle.length > 42 ? levelTitle.slice(0, 39) + "..." : levelTitle;
     ctx.fillText(cleanTitle, boxX + 40, boxY + 98);
 
-    ctx.fillStyle = "#5A4F6B";
+    ctx.fillStyle = "#4A5C4E";
     ctx.font = "600 16px 'Nunito Sans', 'Segoe UI', sans-serif";
     ctx.fillText(`Jawaban benar: ${correctCount} dari ${totalQuestions} soal`, boxX + 40, boxY + 136);
     ctx.fillText(`Waktu pengerjaan: ${timeSpent}   |   ${date}`, boxX + 40, boxY + 166);
@@ -160,14 +187,14 @@ class AlphaCertificate {
 
     ctx.beginPath();
     ctx.arc(scoreX, scoreY, 68, 0, Math.PI * 2);
-    ctx.fillStyle = isPassed ? "#D5F5E3" : "#FFF0BD";
+    ctx.fillStyle = isPassed ? "#C9F0DA" : "#F4D35E";
     ctx.fill();
     ctx.lineWidth = 5;
-    ctx.strokeStyle = isPassed ? "#15573C" : "#5F4508";
+    ctx.strokeStyle = isPassed ? "#1E4D36" : "#5C4308";
     ctx.stroke();
 
     ctx.textAlign = "center";
-    ctx.fillStyle = isPassed ? "#15573C" : "#5F4508";
+    ctx.fillStyle = isPassed ? "#1E4D36" : "#5C4308";
     ctx.font = "700 12px 'Nunito Sans', 'Segoe UI', sans-serif";
     ctx.fillText("Nilai akhir", scoreX, scoreY - 26);
 
@@ -179,7 +206,7 @@ class AlphaCertificate {
 
     // 7. Footer Row
     ctx.textAlign = "left";
-    ctx.fillStyle = "#5A4F6B";
+    ctx.fillStyle = "#4A5C4E";
     ctx.font = "600 13px 'Nunito Sans', 'Segoe UI', sans-serif";
     ctx.fillText(
       "ID: AM-" + Math.abs(levelId * 9871).toString(16).toUpperCase() + "-" + Date.now().toString(36).toUpperCase(),
@@ -189,10 +216,10 @@ class AlphaCertificate {
     ctx.fillText("Belajar matematika, satu langkah kecil setiap hari.", 74, h - 56);
 
     ctx.textAlign = "right";
-    ctx.fillStyle = "#4A336E";
+    ctx.fillStyle = "#2B3A2E";
     ctx.font = "700 15px 'Fredoka', 'Nunito', 'Segoe UI', sans-serif";
     ctx.fillText("AlphaMath", w - 74, h - 76);
-    ctx.fillStyle = "#5A4F6B";
+    ctx.fillStyle = "#4A5C4E";
     ctx.font = "600 13px 'Nunito Sans', 'Segoe UI', sans-serif";
     ctx.fillText("alphamath-vert.vercel.app", w - 74, h - 56);
 

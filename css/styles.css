@@ -1,73 +1,74 @@
 /**
- * ALPHAMATH STYLESHEET — Pastel Cute Edition
- * Brand Tokens from AlphaMath UI/UX Concept:
- *   Pastel Pink  #FFD6E7 | Lavender     #E5D5FF | Baby Blue    #D5ECFF
- *   Mint Green   #D5F5E3 | Butter Yellow #FFF0BD | Soft White   #FFFCFF
+ * ALPHAMATH STYLESHEET — Alpha Owl (Matcha & Peach) Edition
+ * Core Brand Palette:
+ *   Warm Ivory       #FEFCF6 | Forest Ink       #2B3A2E
+ *   Soft Matcha      #A8E0C0 | Honey Yellow     #F4D35E
+ *   Terracotta Peach #B84A27 | Soft Peach       #FDE7DF
  * Typography: Fredoka (headings) & Nunito Sans (body)
  * Accessibility: WCAG AA/AAA verified ink pairs on Light & Dark modes.
  */
 
 :root {
-  /* Core Brand Palette (PDF tokens) */
-  --pastel-pink: #FFD6E7;
-  --lavender: #E5D5FF;
-  --baby-blue: #D5ECFF;
-  --mint-green: #D5F5E3;
-  --butter-yellow: #FFF0BD;
-  --soft-white: #FFFCFF;
+  /* Core Brand Palette */
+  --pastel-pink: #FDE7DF;
+  --lavender: #A8E0C0;
+  --baby-blue: #DCEEF8;
+  --mint-green: #C9F0DA;
+  --butter-yellow: #F4D35E;
+  --soft-white: #FEFCF6;
 
-  /* Light Mode Surfaces (Default: Soft White reading space) */
-  --bg-app: #FFFCFF;
+  /* Light Mode Surfaces (Default: Warm Ivory) */
+  --bg-app: #FEFCF6;
   --bg-surface: #FFFFFF;
-  --bg-surface-elevated: #F7F2FF;
+  --bg-surface-elevated: #F2F7F3;
   --bg-card: #FFFFFF;
-  --bg-card-hover: #FAF6FF;
-  --bg-input: #FBF9FF;
+  --bg-card-hover: #F6FAF7;
+  --bg-input: #FAFBF8;
 
   /* Light Mode Inks (WCAG AA/AAA verified) */
-  --text-main: #2B2338;
-  --text-brand: #4A336E;
-  --text-secondary: #433954;
-  --text-muted: #5A4F6B;
-  --text-faint: #6D6180;
+  --text-main: #2B3A2E;
+  --text-brand: #2B3A2E;
+  --text-secondary: #3A4D3E;
+  --text-muted: #4A5C4E;
+  --text-faint: #5D6F61;
 
   /* Semantic Accent Inks */
-  --ink-pink: #6E2447;
-  --ink-blue: #174870;
-  --ink-mint: #15573C;
-  --ink-yellow: #5F4508;
-  --ink-danger: #9B1C31;
+  --ink-pink: #7A2D15;
+  --ink-blue: #1D4A6B;
+  --ink-mint: #1E4D36;
+  --ink-yellow: #5C4308;
+  --ink-danger: #9B2226;
 
   /* Semantic Surfaces & Borders */
-  --border-subtle: #E8DEF5;
-  --border-medium: #CEBBE8;
-  --border-focus: #4A336E;
+  --border-subtle: #DCE6DE;
+  --border-medium: #B9CCB9;
+  --border-focus: #B84A27;
 
-  --surface-primary: #E5D5FF;
-  --surface-primary-hover: #D8C0FF;
-  --surface-primary-ink: #4A336E;
+  --surface-primary: #A8E0C0;
+  --surface-primary-hover: #90D4AE;
+  --surface-primary-ink: #1E4D36;
 
-  --surface-pink: #FFD6E7;
-  --surface-blue: #D5ECFF;
-  --surface-mint: #D5F5E3;
-  --surface-yellow: #FFF0BD;
-  --surface-danger: #FDE2E7;
+  --surface-pink: #FDE7DF;
+  --surface-blue: #DCEEF8;
+  --surface-mint: #C9F0DA;
+  --surface-yellow: #F4D35E;
+  --surface-danger: #FDE2E1;
 
   /* Elevation (used sparingly for active cards & modals) */
-  --shadow-soft: 0 4px 14px rgba(74, 51, 110, 0.08);
-  --shadow-modal: 0 20px 44px rgba(43, 35, 56, 0.22);
+  --shadow-soft: 0 4px 14px rgba(43, 58, 46, 0.07);
+  --shadow-modal: 0 20px 44px rgba(23, 33, 26, 0.24);
 
-  /* Tier Badge Mapping (using brand pastel tokens) */
-  --tier-sd-bg: #D5F5E3;
-  --tier-sd-ink: #15573C;
-  --tier-smp-bg: #D5ECFF;
-  --tier-smp-ink: #174870;
-  --tier-sma-bg: #E5D5FF;
-  --tier-sma-ink: #4A336E;
-  --tier-kuliah-bg: #FFF0BD;
-  --tier-kuliah-ink: #5F4508;
+  /* Tier Badge Mapping */
+  --tier-sd-bg: #C9F0DA;
+  --tier-sd-ink: #1E4D36;
+  --tier-smp-bg: #DCEEF8;
+  --tier-smp-ink: #1D4A6B;
+  --tier-sma-bg: #FDE7DF;
+  --tier-sma-ink: #7A2D15;
+  --tier-kuliah-bg: #F9E79F;
+  --tier-kuliah-ink: #5C4308;
 
-  /* Radius Scale (consistent rounded character, not uniform pills) */
+  /* Radius Scale */
   --radius-sm: 10px;
   --radius-md: 16px;
   --radius-lg: 22px;
@@ -80,52 +81,52 @@
   --font-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
 }
 
-/* Dark Mode — Soft Plum Night (WCAG verified) */
+/* Dark Mode — Cozy Forest Night (WCAG verified) */
 [data-theme="dark"] {
-  --bg-app: #1E1829;
-  --bg-surface: #251E33;
-  --bg-surface-elevated: #312744;
-  --bg-card: #282038;
-  --bg-card-hover: #322846;
-  --bg-input: #1A1424;
+  --bg-app: #17211A;
+  --bg-surface: #1E2B22;
+  --bg-surface-elevated: #27382C;
+  --bg-card: #202E24;
+  --bg-card-hover: #293A2E;
+  --bg-input: #141C16;
 
-  --text-main: #F6F1FF;
-  --text-brand: #E5D5FF;
-  --text-secondary: #E6DCF7;
-  --text-muted: #D1C4E6;
-  --text-faint: #B8A8D1;
+  --text-main: #F4F7F2;
+  --text-brand: #A8E0C0;
+  --text-secondary: #DCE8DE;
+  --text-muted: #C4D4C7;
+  --text-faint: #A8B8AB;
 
-  --border-subtle: #3D3152;
-  --border-medium: #584675;
-  --border-focus: #E5D5FF;
+  --border-subtle: #314536;
+  --border-medium: #4A6651;
+  --border-focus: #F4D35E;
 
-  --surface-primary: #E5D5FF;
-  --surface-primary-hover: #F0E6FF;
-  --surface-primary-ink: #2B1E42;
+  --surface-primary: #A8E0C0;
+  --surface-primary-hover: #BCEAD0;
+  --surface-primary-ink: #17211A;
 
-  --surface-pink: #52243B;
-  --surface-blue: #1D3D59;
-  --surface-mint: #1B4434;
-  --surface-yellow: #4A3B14;
-  --surface-danger: #541D29;
+  --surface-pink: #592414;
+  --surface-blue: #1B3B52;
+  --surface-mint: #1C422F;
+  --surface-yellow: #594412;
+  --surface-danger: #542022;
 
-  --ink-pink: #FFD6E7;
-  --ink-blue: #D5ECFF;
-  --ink-mint: #D5F5E3;
-  --ink-yellow: #FFF0BD;
-  --ink-danger: #FFD6DD;
+  --ink-pink: #FDE7DF;
+  --ink-blue: #DCEEF8;
+  --ink-mint: #C9F0DA;
+  --ink-yellow: #F9E79F;
+  --ink-danger: #FFDAD8;
 
-  --tier-sd-bg: #1B4434;
-  --tier-sd-ink: #D5F5E3;
-  --tier-smp-bg: #1D3D59;
-  --tier-smp-ink: #D5ECFF;
-  --tier-sma-bg: #3F2E5C;
-  --tier-sma-ink: #E5D5FF;
-  --tier-kuliah-bg: #4A3B14;
-  --tier-kuliah-ink: #FFF0BD;
+  --tier-sd-bg: #1C422F;
+  --tier-sd-ink: #C9F0DA;
+  --tier-smp-bg: #1B3B52;
+  --tier-smp-ink: #DCEEF8;
+  --tier-sma-bg: #592414;
+  --tier-sma-ink: #FDE7DF;
+  --tier-kuliah-bg: #594412;
+  --tier-kuliah-ink: #F9E79F;
 
-  --shadow-soft: 0 4px 16px rgba(10, 7, 18, 0.35);
-  --shadow-modal: 0 24px 48px rgba(8, 5, 14, 0.65);
+  --shadow-soft: 0 4px 16px rgba(8, 14, 10, 0.4);
+  --shadow-modal: 0 24px 48px rgba(6, 10, 7, 0.65);
 }
 
 /* Base Reset */
@@ -1191,14 +1192,14 @@ a:focus-visible {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background-color: var(--lavender);
+  background-color: #A8E0C0;
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 1rem;
-  color: #4A336E;
+  color: #2B3A2E;
 }
 
 .avatar-frame-large {
@@ -1221,8 +1222,8 @@ a:focus-visible {
 .frame-tier-7 { border: 3px solid #C43B64; }
 .frame-tier-8 { border: 4px solid #4A5568; outline: 2px solid #94A3B8; }
 .frame-tier-9 { border: 4px solid #2A96C9; outline: 2px solid #D5ECFF; }
-.frame-tier-10 { border: 4px solid #D99B16; outline: 2px dashed #4A336E; }
-.frame-tier-mythic { border: 4px solid #4A336E; outline: 3px solid #FFD6E7; }
+.frame-tier-10 { border: 4px solid #D99B16; outline: 2px dashed #2B3A2E; }
+.frame-tier-mythic { border: 4px solid #2B3A2E; outline: 3px solid #F4D35E; }
 
 /* --- CONTENT PANELS (Daily Quiz, Profile) --- */
 .content-panel {

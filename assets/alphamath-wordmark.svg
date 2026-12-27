@@ -1,21 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 112" width="420" height="112" role="img" aria-labelledby="wm-title">
-  <title id="wm-title">AlphaMath — Learn Math, Unlock Your Future!</title>
-  <!-- Icon mark -->
-  <g transform="translate(8, 8) scale(0.75)">
-    <rect x="6" y="6" width="116" height="116" rx="34" fill="#E5D5FF"/>
-    <circle cx="96" cy="30" r="14" fill="#D5ECFF"/>
-    <circle cx="30" cy="98" r="11" fill="#FFD6E7"/>
-    <circle cx="101" cy="95" r="7" fill="#FFF0BD"/>
-    <rect x="6" y="6" width="116" height="116" rx="34" fill="none" stroke="#4A336E" stroke-width="3" stroke-opacity="0.16"/>
-    <path d="M84 44 C78 62 67 84 49 84 C36 84 29 75 29 64 C29 50 39 40 53 40 C66 40 72 52 76 66 C79 76 83 84 91 84 C94.5 84 97 82 99 79"
-          fill="none"
-          stroke="#4A336E"
-          stroke-width="11"
-          stroke-linecap="round"
-          stroke-linejoin="round"/>
-    <circle cx="52" cy="62" r="5" fill="#FFD6E7"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 112" width="430" height="112" role="img" aria-labelledby="wm-owl-title">
+  <title id="wm-owl-title">AlphaMath — Learn Math, Unlock Your Future!</title>
+  <g transform="translate(8, 8) scale(0.48)">
+    <rect x="12" y="12" width="176" height="176" rx="52" fill="#A8E0C0"/>
+    <rect x="12" y="12" width="176" height="176" rx="52" fill="none" stroke="#2B3A2E" stroke-width="5"/>
+    <path d="M148 38 C166 36 168 54 150 62 C142 54 140 44 148 38 Z" fill="#F4D35E" stroke="#2B3A2E" stroke-width="3.5"/>
+    <ellipse cx="98" cy="108" rx="56" ry="52" fill="#2B3A2E"/>
+    <ellipse cx="98" cy="126" rx="34" ry="26" fill="#FEFCF6"/>
+    <ellipse cx="46" cy="116" rx="13" ry="24" transform="rotate(16 46 116)" fill="#B84A27" stroke="#2B3A2E" stroke-width="4"/>
+    <ellipse cx="150" cy="116" rx="13" ry="24" transform="rotate(-16 150 116)" fill="#B84A27" stroke="#2B3A2E" stroke-width="4"/>
+    <path d="M56 72 L48 44 L76 60 Z" fill="#2B3A2E"/>
+    <path d="M140 72 L148 44 L120 60 Z" fill="#2B3A2E"/>
+    <circle cx="76" cy="88" r="19" fill="#FEFCF6" stroke="#F4D35E" stroke-width="4"/>
+    <circle cx="120" cy="88" r="19" fill="#FEFCF6" stroke="#F4D35E" stroke-width="4"/>
+    <circle cx="78" cy="89" r="8.5" fill="#2B3A2E"/>
+    <circle cx="118" cy="89" r="8.5" fill="#2B3A2E"/>
+    <circle cx="75" cy="86" r="3" fill="#FFFFFF"/>
+    <circle cx="115" cy="86" r="3" fill="#FFFFFF"/>
+    <path d="M90 100 L106 100 L98 113 Z" fill="#F4D35E" stroke="#2B3A2E" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M112 119 C108 128 103 136 93 136 C87 136 83 132 83 127 C83 121 88 117 95 117 C101 117 104 122 106 128 C108 132 110 136 115 136"
+          fill="none" stroke="#B84A27" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="82" cy="160" rx="10" ry="6" fill="#F4D35E" stroke="#2B3A2E" stroke-width="3"/>
+    <ellipse cx="114" cy="160" rx="10" ry="6" fill="#F4D35E" stroke="#2B3A2E" stroke-width="3"/>
   </g>
-  <!-- Wordmark -->
-  <text x="120" y="59" font-family="'Fredoka', 'Nunito', 'Segoe UI', sans-serif" font-size="38" font-weight="700" letter-spacing="1" fill="#4A336E">ALPHAMATH</text>
-  <text x="121" y="84" font-family="'Nunito Sans', 'Poppins', 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#5A4F6B">Learn Math, Unlock Your Future!</text>
+  <text x="122" y="59" font-family="'Fredoka', 'Nunito', 'Segoe UI', sans-serif" font-size="38" font-weight="700" letter-spacing="1" fill="#2B3A2E">ALPHAMATH</text>
+  <text x="123" y="84" font-family="'Nunito Sans', 'Poppins', 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#4A5C4E">Learn Math, Unlock Your Future!</text>
 </svg>

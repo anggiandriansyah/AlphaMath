@@ -2429,3 +2429,130 @@ html[data-font-size="large"] body {
     bottom: 5rem;
   }
 }
+
+/* --- DUEL ACTION ANIMATIONS (Correct, Wrong, Both Panic, Win/Lose POV) --- */
+.duel-fighter {
+  position: relative;
+}
+
+.duel-panic-bubble {
+  position: absolute;
+  top: -8px;
+  right: 8px;
+  background-color: #B84A27;
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.78rem;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.duel-fighter-svg.anim-jump {
+  animation: duel-happy-jump 420ms ease 2;
+}
+
+.duel-fighter-svg.anim-shake {
+  animation: duel-dizzy-shake 420ms ease 1;
+}
+
+.duel-fighter-svg.anim-panic {
+  animation: duel-panic-wobble 220ms linear infinite;
+}
+
+.duel-fighter.show-panic .duel-panic-bubble {
+  display: flex;
+}
+
+@keyframes duel-happy-jump {
+  0%, 100% { transform: translateY(0) scale(1); }
+  45% { transform: translateY(-16px) scale(1.08); }
+}
+
+@keyframes duel-dizzy-shake {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  20% { transform: translateX(-8px) rotate(-8deg); }
+  40% { transform: translateX(8px) rotate(8deg); }
+  60% { transform: translateX(-6px) rotate(-6deg); }
+  80% { transform: translateX(6px) rotate(6deg); }
+}
+
+@keyframes duel-panic-wobble {
+  0% { transform: translate(-2px, 0) rotate(-3deg); }
+  50% { transform: translate(2px, -2px) rotate(3deg); }
+  100% { transform: translate(-2px, 0) rotate(-3deg); }
+}
+
+/* Timer Alert Pulse when low */
+.exam-timer-bar.alert-low {
+  background-color: #FDE2E1;
+  color: #8A1C20;
+  border-color: #8A1C20;
+  animation: timer-alert-pulse 550ms ease-in-out infinite alternate;
+}
+
+@keyframes timer-alert-pulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.015); }
+}
+
+/* Win / Lose POV result screen */
+.duel-pov-box {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1rem;
+  margin-bottom: 1.1rem;
+  background-color: var(--bg-surface-elevated);
+}
+
+.duel-pov-box.win {
+  background-color: var(--surface-mint);
+  color: var(--ink-mint);
+}
+
+.duel-pov-box.lose {
+  background-color: var(--surface-pink);
+  color: var(--ink-pink);
+}
+
+.duel-pov-hero {
+  display: inline-block;
+  margin: 0.25rem 0;
+}
+
+.duel-pov-box.win .duel-pov-hero {
+  animation: duel-win-cheer 900ms ease-in-out infinite;
+}
+
+.duel-pov-box.lose .duel-pov-hero {
+  animation: duel-lose-droop 1.6s ease-in-out infinite;
+  opacity: 0.9;
+}
+
+@keyframes duel-win-cheer {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-12px) rotate(3deg) scale(1.05); }
+}
+
+@keyframes duel-lose-droop {
+  0%, 100% { transform: rotate(-6deg) translateY(0); }
+  50% { transform: rotate(6deg) translateY(5px); }
+}
+
+.duel-confetti-dot {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  animation: confetti-fall 1.6s ease-in-out infinite;
+}
+
+@keyframes confetti-fall {
+  0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110px) rotate(220deg); opacity: 0.15; }
+}

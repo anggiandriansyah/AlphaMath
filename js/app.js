@@ -1118,8 +1118,12 @@ class AlphaApp {
 
     if (isExam || sess.mode === 'duel') {
       this.timerSecondsRemaining = sess.durationSeconds;
+      this.lastAnswerTimestamp = Date.now();
       this.updateTimerDisplay();
       this.startExamTimer();
+      if (sess.mode === 'duel' && this.audio.startDuelMusic) {
+        this.audio.startDuelMusic();
+      }
     } else {
       this.stopExamTimer();
     }
@@ -1133,18 +1137,20 @@ class AlphaApp {
         const myChar = window.ALPHAMATH_DUEL_CHARS.find(c => c.id === sess.myCharId) || window.ALPHAMATH_DUEL_CHARS[0];
         drawer.outerHTML = `
           <div id="duelVsBanner" class="duel-vs-banner">
-            <div class="duel-fighter">
-              <span class="duel-fighter-svg">${window.renderDuelCharSvg(myChar.id, 66, myOutfit)}</span>
+            <div class="duel-fighter" id="duelFighterMe">
+              <span class="duel-panic-bubble" aria-hidden="true">!</span>
+              <span class="duel-fighter-svg" id="duelSvgMe">${window.renderDuelCharSvg(myChar.id, 66, myOutfit)}</span>
               <span class="duel-fighter-name">${this.escapeHtml(this.storage.data.profile.name)} (${myChar.name})</span>
               <span class="duel-fighter-score" id="duelMyScore">0</span>
             </div>
             <div class="duel-vs-center">
               <span class="duel-vs-pill">VS · Room ${sess.duelCode}</span>
               <div class="duel-tug-bar"><div class="duel-tug-fill" id="duelTugFill" style="width: 100%; transform: scaleX(0.5);"></div></div>
-              <span style="font-size: 0.76rem; color: var(--text-muted); display: block; margin-top: 0.3rem;">Jawab benar untuk menggeser bar!</span>
+              <span id="duelStatusCaption" style="font-size: 0.76rem; color: var(--text-muted); display: block; margin-top: 0.3rem;">Jawab cepat untuk unggul!</span>
             </div>
-            <div class="duel-fighter">
-              <span class="duel-fighter-svg rival">${window.renderDuelCharSvg(sess.rivalCharId, 66, 'none')}</span>
+            <div class="duel-fighter" id="duelFighterRival">
+              <span class="duel-panic-bubble" aria-hidden="true">!</span>
+              <span class="duel-fighter-svg rival" id="duelSvgRival">${window.renderDuelCharSvg(sess.rivalCharId, 66, 'none')}</span>
               <span class="duel-fighter-name">Lawan (${sess.rivalCharName})</span>
               <span class="duel-fighter-score" id="duelRivalScore">0</span>
             </div>
@@ -1161,9 +1167,33 @@ class AlphaApp {
     this.stopExamTimer();
     this.timerInterval = setInterval(() => {
       this.timerSecondsRemaining--;
-      if (this.timerSecondsRemaining <= 15 && this.timerSecondsRemaining > 0) this.audio.playTimerTick(true);
+      if (this.timerSecondsRemaining <= 20 && this.timerSecondsRemaining > 0) this.audio.playTimerTick(true);
       else if (this.timerSecondsRemaining % 5 === 0 && this.timerSecondsRemaining > 0) this.audio.playTimerTick(false);
       this.updateTimerDisplay();
+
+      // Duel panic state: both characters panic if time <= 20s OR no answer for > 7s
+      if (this.activeSession && this.activeSession.mode === 'duel') {
+        const idleMs = Date.now() - (this.lastAnswerTimestamp || Date.now());
+        const shouldPanic = this.timerSecondsRemaining <= 20 || idleMs > 7000;
+        const fMe = document.getElementById('duelFighterMe');
+        const fRv = document.getElementById('duelFighterRival');
+        const sMe = document.getElementById('duelSvgMe');
+        const sRv = document.getElementById('duelSvgRival');
+        const cap = document.getElementById('duelStatusCaption');
+        if (fMe && fRv && sMe && sRv) {
+          fMe.classList.toggle('show-panic', shouldPanic);
+          fRv.classList.toggle('show-panic', shouldPanic);
+          if (shouldPanic && !sMe.classList.contains('anim-jump') && !sMe.classList.contains('anim-shake')) {
+            sMe.classList.add('anim-panic');
+            sRv.classList.add('anim-panic');
+            if (cap) cap.textContent = this.timerSecondsRemaining <= 20 ? 'Waktu hampir habis! Cepat!' : 'Keduanya panik belum menjawab!';
+          } else if (!shouldPanic) {
+            sMe.classList.remove('anim-panic');
+            sRv.classList.remove('anim-panic');
+          }
+        }
+      }
+
       if (this.timerSecondsRemaining <= 0) {
         this.stopExamTimer();
         this.showToast('Waktu habis. Jawaban dikumpulkan otomatis.', 'error');
@@ -1177,15 +1207,21 @@ class AlphaApp {
       clearInterval(this.timerInterval);
       this.timerInterval = null;
     }
+    if (this.audio && this.audio.stopDuelMusic) {
+      this.audio.stopDuelMusic();
+    }
   }
 
   updateTimerDisplay() {
     const el = document.getElementById('modalTimerValue');
+    const bar = document.getElementById('modalExamTimerBar');
     if (!el) return;
     const mins = Math.floor(this.timerSecondsRemaining / 60);
     const secs = this.timerSecondsRemaining % 60;
     el.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-    el.classList.toggle('urgent', this.timerSecondsRemaining <= 20);
+    const isLow = this.timerSecondsRemaining <= 20;
+    el.classList.toggle('urgent', isLow);
+    if (bar) bar.classList.toggle('alert-low', isLow);
   }
 
   renderCurrentQuestion() {
@@ -1218,20 +1254,49 @@ class AlphaApp {
 
   selectMcqOption(idx) {
     this.activeSession.userAnswers[this.activeSession.currentIndex] = idx;
-    this.audio.playClick();
+    this.lastAnswerTimestamp = Date.now();
     if (this.activeSession.mode === 'duel') {
-      const myCorrect = this.activeSession.questions.reduce((acc, q, i) => acc + (this.activeSession.userAnswers[i] === q.answer ? 20 : 0), 0);
+      const q = this.activeSession.questions[this.activeSession.currentIndex];
+      const isRight = idx === q.answer;
+      if (isRight) this.audio.playCorrect();
+      else this.audio.playIncorrect();
+
+      const myCorrect = this.activeSession.questions.reduce((acc, item, i) => acc + (this.activeSession.userAnswers[i] === item.answer ? 20 : 0), 0);
       const answeredCount = this.activeSession.userAnswers.filter(x => x !== null).length;
       const rivalPts = Math.min(80, Math.round(answeredCount * 14));
       const myEl = document.getElementById('duelMyScore');
       const rvEl = document.getElementById('duelRivalScore');
       const barEl = document.getElementById('duelTugFill');
+      const sMe = document.getElementById('duelSvgMe');
+      const sRv = document.getElementById('duelSvgRival');
+      const fMe = document.getElementById('duelFighterMe');
+      const fRv = document.getElementById('duelFighterRival');
+      const cap = document.getElementById('duelStatusCaption');
+
       if (myEl) myEl.textContent = String(myCorrect);
       if (rvEl) rvEl.textContent = String(rivalPts);
       if (barEl) {
         const total = myCorrect + rivalPts;
         barEl.style.transform = `scaleX(${total > 0 ? myCorrect / total : 0.5})`;
       }
+      if (sMe && sRv && fMe && fRv) {
+        fMe.classList.remove('show-panic');
+        fRv.classList.remove('show-panic');
+        sMe.classList.remove('anim-panic', 'anim-jump', 'anim-shake');
+        sRv.classList.remove('anim-panic', 'anim-jump', 'anim-shake');
+        void sMe.offsetWidth;
+        if (isRight) {
+          sMe.classList.add('anim-jump');
+          sRv.classList.add('anim-shake');
+          if (cap) cap.textContent = 'Mantap! Karaktermu melompat senang!';
+        } else {
+          sMe.classList.add('anim-shake');
+          sRv.classList.add('anim-jump');
+          if (cap) cap.textContent = 'Ups, kurang tepat! Lawan memimpin.';
+        }
+      }
+    } else {
+      this.audio.playClick();
     }
     this.renderCurrentQuestion();
   }
@@ -1283,6 +1348,8 @@ class AlphaApp {
     if (score >= 70) {
       if (storageResult?.expResult?.leveledUp) this.audio.playLevelUp();
       else this.audio.playCorrect();
+    } else if (sess.mode === 'duel' && this.audio.playLoseTone) {
+      this.audio.playLoseTone();
     } else {
       this.audio.playIncorrect();
     }
@@ -1318,19 +1385,27 @@ class AlphaApp {
     }
 
     const myOutfit = this.storage.data.profile.owlOutfit || 'none';
+    const rivalFinal = 60;
+    const isWin = score > rivalFinal;
+    const isDraw = score === rivalFinal;
+    const confettiDots = isWin
+      ? [
+          { left: '10%', bg: '#F4D35E', delay: '0s' },
+          { left: '24%', bg: '#B84A27', delay: '0.25s' },
+          { left: '42%', bg: '#56B4E9', delay: '0.5s' },
+          { left: '66%', bg: '#FF8FA3', delay: '0.15s' },
+          { left: '84%', bg: '#2E7D5B', delay: '0.4s' }
+        ].map(d => `<span class="duel-confetti-dot" style="left:${d.left};top:6px;background:${d.bg};animation-delay:${d.delay};"></span>`).join('')
+      : '';
     const duelBannerHtml = sess.mode === 'duel' ? `
-      <div class="duel-vs-banner" style="justify-content:center; gap: 1.75rem;">
-        <div class="duel-fighter">
-          ${window.renderDuelCharSvg(sess.myCharId, 76, myOutfit)}
-          <span class="duel-fighter-name">${this.escapeHtml(this.storage.data.profile.name)}</span>
-          <span class="duel-fighter-score">${score}</span>
+      <div class="duel-pov-box ${isWin ? 'win' : (isDraw ? '' : 'lose')}">
+        ${confettiDots}
+        <h3 style="font-size:1.35rem;margin-bottom:0.35rem;">${isWin ? 'Kamu Menang!' : (isDraw ? 'Hasil Seri!' : 'Kamu Kalah Kali Ini')}</h3>
+        <div class="duel-pov-hero">
+          ${window.renderDuelCharSvg(sess.myCharId, 92, myOutfit)}
         </div>
-        <div class="duel-vs-pill">Room ${sess.duelCode}</div>
-        <div class="duel-fighter">
-          ${window.renderDuelCharSvg(sess.rivalCharId, 76, 'none')}
-          <span class="duel-fighter-name">${sess.rivalCharName}</span>
-          <span class="duel-fighter-score">Adu skor!</span>
-        </div>
+        <p style="font-size:0.9rem;font-weight:700;margin-top:0.2rem;">Room ${sess.duelCode} · Skormu ${score} vs ${sess.rivalCharName} ${rivalFinal}</p>
+        <p style="font-size:0.8rem;opacity:0.85;">${isWin ? 'Bagikan kode room ini untuk menantang teman lain!' : 'Coba lagi duelnya untuk mengalahkan lawan!'}</p>
       </div>` : '';
 
     document.getElementById('modalSessionBody').innerHTML = `

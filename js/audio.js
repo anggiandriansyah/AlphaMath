@@ -352,3 +352,88 @@ class AlphaAudioEngine {
 
 // Global audio singleton
 window.alphaAudio = new AlphaAudioEngine();
+
+/* --- UPBEAT NO-COPYRIGHT DUEL MUSIC & LOSE SFX (Procedural Web Audio) --- */
+AlphaAudioEngine.prototype.startDuelMusic = function() {
+  this.init();
+  this.stopMusic();
+  this.stopDuelMusic();
+  this.isDuelMusicPlaying = true;
+  this.duelStep = 0;
+
+  // Cheerful C-major bouncy synth progression (100% original / no copyright)
+  const bassNotes = [130.81, 130.81, 164.81, 196.00, 146.83, 146.83, 196.00, 164.81];
+  const leadNotes = [
+    523.25, 659.25, 783.99, 659.25, 587.33, 783.99, 880.00, 783.99,
+    659.25, 587.33, 523.25, 587.33, 659.25, 783.99, 1046.50, 783.99
+  ];
+
+  const playStep = () => {
+    if (!this.isDuelMusicPlaying || !this.ctx || this.isMuted) return;
+    const now = this.ctx.currentTime;
+
+    // Bouncy bass
+    const bassFreq = bassNotes[this.duelStep % bassNotes.length];
+    const bOsc = this.ctx.createOscillator();
+    const bGain = this.ctx.createGain();
+    bOsc.type = 'triangle';
+    bOsc.frequency.setValueAtTime(bassFreq, now);
+    bGain.gain.setValueAtTime(0.001, now);
+    bGain.gain.linearRampToValueAtTime(0.09, now + 0.02);
+    bGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+    bOsc.connect(bGain);
+    bGain.connect(this.musicGain);
+    bOsc.start(now);
+    bOsc.stop(now + 0.24);
+
+    // Playful marimba-like lead
+    const leadFreq = leadNotes[this.duelStep % leadNotes.length];
+    const lOsc = this.ctx.createOscillator();
+    const lGain = this.ctx.createGain();
+    lOsc.type = 'sine';
+    lOsc.frequency.setValueAtTime(leadFreq, now);
+    lGain.gain.setValueAtTime(0.001, now);
+    lGain.gain.linearRampToValueAtTime(0.06, now + 0.015);
+    lGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.19);
+    lOsc.connect(lGain);
+    lGain.connect(this.musicGain);
+    lOsc.start(now);
+    lOsc.stop(now + 0.21);
+
+    this.duelStep++;
+  };
+
+  playStep();
+  this.duelMusicInterval = setInterval(playStep, 235); // ~128 BPM eighth-note feel
+};
+
+AlphaAudioEngine.prototype.stopDuelMusic = function() {
+  this.isDuelMusicPlaying = false;
+  if (this.duelMusicInterval) {
+    clearInterval(this.duelMusicInterval);
+    this.duelMusicInterval = null;
+  }
+};
+
+AlphaAudioEngine.prototype.playLoseTone = function() {
+  this.init();
+  if (!this.ctx || this.isMuted) return;
+  const notes = [392.00, 349.23, 329.63, 261.63]; // G4 -> F4 -> E4 -> C4 gentle droop
+  notes.forEach((f, idx) => {
+    setTimeout(() => {
+      if (!this.ctx) return;
+      const now = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(f, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.2, now + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+      osc.connect(gain);
+      gain.connect(this.sfxGain);
+      osc.start(now);
+      osc.stop(now + 0.3);
+    }, idx * 140);
+  });
+};

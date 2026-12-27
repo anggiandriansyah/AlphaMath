@@ -81,52 +81,138 @@
   --font-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
 }
 
-/* Dark Mode — Cozy Forest Night (WCAG verified) */
+/* Dark Mode — Warm Study Desk (Tactile charcoal paper + crisp pastel stickers, WCAG AAA verified) */
 [data-theme="dark"] {
-  --bg-app: #17211A;
-  --bg-surface: #1E2B22;
-  --bg-surface-elevated: #27382C;
-  --bg-card: #202E24;
-  --bg-card-hover: #293A2E;
-  --bg-input: #141C16;
+  --bg-app: #191B18;
+  --bg-surface: #1E211D;
+  --bg-surface-elevated: #2A2E28;
+  --bg-card: #232622;
+  --bg-card-hover: #2C302A;
+  --bg-input: #1E211D;
 
-  --text-main: #F4F7F2;
-  --text-brand: #A8E0C0;
-  --text-secondary: #DCE8DE;
-  --text-muted: #C4D4C7;
-  --text-faint: #A8B8AB;
+  --text-main: #F5F2EA;
+  --text-brand: #F5F2EA;
+  --text-secondary: #E3DED2;
+  --text-muted: #C7C2B6;
+  --text-faint: #9E998E;
 
-  --border-subtle: #314536;
-  --border-medium: #4A6651;
+  --border-subtle: #32362F;
+  --border-medium: #4A5045;
   --border-focus: #F4D35E;
 
+  /* Keep pastel stickers crisp and joyful at night instead of murky dark brown/olive */
   --surface-primary: #A8E0C0;
-  --surface-primary-hover: #BCEAD0;
+  --surface-primary-hover: #BFEAD1;
   --surface-primary-ink: #17211A;
 
-  --surface-pink: #592414;
-  --surface-blue: #1B3B52;
-  --surface-mint: #1C422F;
-  --surface-yellow: #594412;
-  --surface-danger: #542022;
+  --surface-pink: #FDE7DF;
+  --surface-blue: #DCEEF8;
+  --surface-mint: #C9F0DA;
+  --surface-yellow: #F4D35E;
+  --surface-danger: #FDE2E1;
 
-  --ink-pink: #FDE7DF;
-  --ink-blue: #DCEEF8;
-  --ink-mint: #C9F0DA;
-  --ink-yellow: #F9E79F;
-  --ink-danger: #FFDAD8;
+  --ink-pink: #7A2D15;
+  --ink-blue: #173B57;
+  --ink-mint: #1E4D36;
+  --ink-yellow: #241D08;
+  --ink-danger: #8A1C20;
 
-  --tier-sd-bg: #1C422F;
-  --tier-sd-ink: #C9F0DA;
-  --tier-smp-bg: #1B3B52;
-  --tier-smp-ink: #DCEEF8;
-  --tier-sma-bg: #592414;
-  --tier-sma-ink: #FDE7DF;
-  --tier-kuliah-bg: #594412;
-  --tier-kuliah-ink: #F9E79F;
+  --tier-sd-bg: #C9F0DA;
+  --tier-sd-ink: #1E4D36;
+  --tier-smp-bg: #DCEEF8;
+  --tier-smp-ink: #173B57;
+  --tier-sma-bg: #FDE7DF;
+  --tier-sma-ink: #7A2D15;
+  --tier-kuliah-bg: #F4D35E;
+  --tier-kuliah-ink: #241D08;
 
-  --shadow-soft: 0 4px 16px rgba(8, 14, 10, 0.4);
-  --shadow-modal: 0 24px 48px rgba(6, 10, 7, 0.65);
+  --shadow-soft: none;
+  --shadow-modal: 0 24px 52px rgba(0, 0, 0, 0.55);
+}
+
+/* Remove nested border soup inside cards in dark mode */
+[data-theme="dark"] .daily-tracker-card {
+  border-color: transparent;
+  background-color: #232622;
+}
+
+[data-theme="dark"] .level-card {
+  border-color: transparent;
+  background-color: #232622;
+}
+
+[data-theme="dark"] .level-card:hover:not(.locked) {
+  background-color: #2B2F29;
+  border-color: var(--border-medium);
+}
+
+[data-theme="dark"] .level-card.locked {
+  opacity: 0.72;
+  background-color: #1D201C;
+}
+
+[data-theme="dark"] .score-chip {
+  border-color: transparent;
+  background-color: #2C302A;
+}
+
+[data-theme="dark"] .level-card.locked .score-chip {
+  background-color: #252823;
+}
+
+[data-theme="dark"] .tier-pill {
+  background-color: #232622;
+  border-color: #3A3F36;
+  color: #E3DED2;
+}
+
+[data-theme="dark"] .tier-pill:hover {
+  background-color: #2C302A;
+  border-color: #545B4E;
+}
+
+[data-theme="dark"] .btn-header-tool {
+  background-color: #232622;
+  border-color: #3A3F36;
+  color: #F5F2EA;
+}
+
+[data-theme="dark"] .btn-header-tool:hover {
+  background-color: #A8E0C0;
+  border-color: #A8E0C0;
+  color: #17211A;
+}
+
+[data-theme="dark"] .user-chip {
+  background-color: #232622;
+  border-color: #3A3F36;
+}
+
+[data-theme="dark"] .user-chip-level {
+  color: #A8E0C0;
+}
+
+[data-theme="dark"] .level-status-tag.open {
+  color: #A8E0C0;
+}
+
+[data-theme="dark"] .level-status-tag.done {
+  color: #C9F0DA;
+}
+
+[data-theme="dark"] .score-chip-val.passed {
+  color: #A8E0C0;
+}
+
+[data-theme="dark"] .progress-bar-fill {
+  background-color: #A8E0C0;
+}
+
+[data-theme="dark"] .btn-level-practice:disabled,
+[data-theme="dark"] .btn-level-exam:disabled {
+  background-color: #262924;
+  border-color: transparent;
+  color: #827D74;
 }
 
 /* Base Reset */

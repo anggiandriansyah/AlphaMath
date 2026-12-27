@@ -1,35 +1,42 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AlphaMath • Pembelajaran Matematika SD hingga Perguruan Tinggi</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>α</text></svg>">
+  <title>AlphaMath — Learn Math, Unlock Your Future!</title>
+  <link rel="icon" type="image/svg+xml" href="assets/alphamath-favicon.svg">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
   <div class="app-container">
     <!-- Header Bar -->
     <header class="site-header">
       <div class="header-inner">
-        <div class="brand-wrapper" onclick="window.alphaApp.switchTab('levels')">
-          <div class="brand-logo-icon">α</div>
-          <div>
-            <div style="display: flex; align-items: center; gap: 0.5rem;">
-              <span class="brand-name">AlphaMath</span>
-              <span class="brand-badge">160 Level</span>
-            </div>
-            <p style="font-size: 0.7rem; color: var(--text-muted); margin: 0;">Kurikulum Matematika SD s.d. Perguruan Tinggi</p>
-          </div>
-        </div>
+        <button type="button" class="brand-wrapper" onclick="window.alphaApp.switchTab('levels')" aria-label="AlphaMath, kembali ke daftar level">
+          <img src="assets/alphamath-logo.svg" alt="Logo AlphaMath" class="brand-logo-img" width="42" height="42">
+          <span class="brand-text-group">
+            <span class="brand-name">AlphaMath</span>
+            <span class="brand-tagline">Learn Math, Unlock Your Future!</span>
+          </span>
+        </button>
 
         <div class="header-actions">
-          <!-- Procedural Web Audio Music Toggle -->
-          <button id="btnMusicToggle" class="btn-audio-toggle" title="Putar Musik Belajar & Ujian (Procedural Lo-Fi Synth)">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <button type="button" id="btnThemeToggle" class="btn-header-tool" aria-label="Ganti ke mode gelap" title="Ganti mode terang atau gelap">
+            <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg id="themeIconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <span class="audio-label" id="themeToggleLabel">Gelap</span>
+          </button>
+
+          <button type="button" id="btnMusicToggle" class="btn-header-tool" aria-pressed="false" title="Putar musik belajar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M9 18V5l12-2v13"></path>
               <circle cx="6" cy="18" r="3"></circle>
               <circle cx="18" cy="16" r="3"></circle>
@@ -37,42 +44,41 @@
             <span class="audio-label">Musik: Mati</span>
           </button>
 
-          <!-- User Profile Chip with Dynamic Tier Frame -->
-          <div id="headerUserChip" class="user-chip" title="Buka Profil & Bingkai">
-            <div id="chipAvatarFrame" class="avatar-frame-container frame-tier-1">
-              <div id="chipUserAvatar" class="avatar-inner-icon">Σ</div>
-            </div>
-            <div>
-              <div id="chipUserName" class="user-chip-name">Matematikawan Alpha</div>
+          <button type="button" id="headerUserChip" class="user-chip" aria-label="Buka profil dan bingkai avatar">
+            <span id="chipAvatarFrame" class="avatar-frame-container frame-tier-1">
+              <span id="chipUserAvatar" class="avatar-inner-icon">Σ</span>
+            </span>
+            <span style="text-align: left;">
+              <span id="chipUserName" class="user-chip-name">Matematikawan Alpha</span>
               <span id="chipUserLevel" class="user-chip-level">Lv.1</span>
-            </div>
-          </div>
+            </span>
+          </button>
         </div>
       </div>
     </header>
 
-    <!-- Navigation Tabs Bar -->
-    <nav class="nav-tabs-bar">
+    <!-- 5-Item Navigation (Bottom bar on mobile) -->
+    <nav class="nav-tabs-bar" aria-label="Navigasi utama">
       <div class="nav-tabs-inner">
-        <button class="nav-tab-btn active" data-tab="levels">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
-          Perjalanan 160 Level
+        <button type="button" class="nav-tab-btn active" data-tab="levels">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+          <span>Belajar</span>
         </button>
-        <button class="nav-tab-btn" data-tab="daily-quiz">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-          Kuis Harian
+        <button type="button" class="nav-tab-btn" data-tab="daily-quiz">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          <span>Kuis Harian</span>
         </button>
-        <button class="nav-tab-btn" data-tab="leaderboard">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.45 1-1 1H7c-.55 0-1-.45-1-1v-2.34"></path><path d="M18 14.66V17c0 .55-.45 1-1 1h-2c-.55 0-1-.45-1-1v-2.34"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>
-          Papan Peringkat
+        <button type="button" class="nav-tab-btn" data-tab="leaderboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.45 1-1 1H7c-.55 0-1-.45-1-1v-2.34"></path><path d="M18 14.66V17c0 .55-.45 1-1 1h-2c-.55 0-1-.45-1-1v-2.34"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>
+          <span>Peringkat</span>
         </button>
-        <button class="nav-tab-btn" data-tab="history">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20v-6M6 20V10M18 20V4"></path></svg>
-          Riwayat Nilai
+        <button type="button" class="nav-tab-btn" data-tab="history">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-6M6 20V10M18 20V4"></path></svg>
+          <span>Riwayat</span>
         </button>
-        <button class="nav-tab-btn" data-tab="profile">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-          Profil & Bingkai
+        <button type="button" class="nav-tab-btn" data-tab="profile">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          <span>Profil</span>
         </button>
       </div>
     </nav>
@@ -80,62 +86,66 @@
     <!-- Main Content Area -->
     <main class="main-content">
       <!-- Daily EXP Target & Streak Card -->
-      <section class="daily-tracker-card">
+      <section class="daily-tracker-card" aria-label="Target belajar harian">
         <div class="tracker-left">
           <div class="streak-badge">
             <div id="trackerStreakDays" class="streak-count">1</div>
-            <div class="streak-label">Hari Streak</div>
+            <div class="streak-label">Hari streak</div>
           </div>
           <div class="target-info">
-            <h3>Target Belajar Harian</h3>
-            <p id="trackerStatusText">Mulai latihan atau ujian untuk mencapai target EXP harian.</p>
+            <h1>Belajar matematika, satu langkah kecil setiap hari.</h1>
+            <p id="trackerStatusText">Kerjakan latihan atau kuis untuk menambah EXP hari ini.</p>
           </div>
         </div>
 
         <div class="tracker-progress-wrap">
           <div class="progress-header">
-            <span style="color: var(--text-secondary);">Progres Hari Ini</span>
+            <span>Target harian</span>
             <span>
-              <strong id="trackerTodayExp" style="color: var(--accent-gold);">0 EXP</strong> 
+              <strong id="trackerTodayExp" style="color: var(--text-brand);">0 EXP</strong>
               <span id="trackerTargetExp" style="color: var(--text-muted);">/ 200 EXP</span>
             </span>
           </div>
           <div class="progress-bar-bg">
-            <div id="trackerProgressFill" class="progress-bar-fill" style="width: 0%;"></div>
+            <div id="trackerProgressFill" class="progress-bar-fill" style="transform: scaleX(0);"></div>
           </div>
         </div>
       </section>
 
       <!-- VIEW 1: LEVELS (1 - 160) -->
       <section id="view-levels" class="view-section">
+        <div class="section-heading-row">
+          <h2>Daftar 160 Level</h2>
+          <p>Capai nilai latihan minimal 75 untuk membuka ujian level.</p>
+        </div>
+
         <div class="tier-tabs-wrap">
-          <div class="tier-pills">
-            <button class="tier-pill active" data-tier="ALL">Semua (160 Level)</button>
-            <button class="tier-pill" data-tier="SD">SD (1 - 40)</button>
-            <button class="tier-pill" data-tier="SMP">SMP (41 - 80)</button>
-            <button class="tier-pill" data-tier="SMA">SMA (81 - 120)</button>
-            <button class="tier-pill" data-tier="Kuliah">Kuliah (121 - 160)</button>
+          <div class="tier-pills" role="group" aria-label="Filter jenjang pendidikan">
+            <button type="button" class="tier-pill active" data-tier="ALL">Semua (160)</button>
+            <button type="button" class="tier-pill" data-tier="SD">SD (1–40)</button>
+            <button type="button" class="tier-pill" data-tier="SMP">SMP (41–80)</button>
+            <button type="button" class="tier-pill" data-tier="SMA">SMA/SMK (81–120)</button>
+            <button type="button" class="tier-pill" data-tier="Kuliah">Kuliah (121–160)</button>
           </div>
 
           <div>
-            <input type="text" id="levelSearchInput" class="search-box" placeholder="Cari topik atau nomor level...">
+            <input type="search" id="levelSearchInput" class="search-box" aria-label="Cari materi atau nomor level" placeholder="Cari topik atau level...">
           </div>
         </div>
 
-        <!-- 160 Levels Grid -->
         <div id="levelsGridContainer" class="level-grid"></div>
       </section>
 
       <!-- VIEW 2: DAILY QUIZ -->
       <section id="view-daily-quiz" class="view-section" style="display: none;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
+        <div class="section-heading-row" style="margin-bottom: 1.15rem;">
           <div>
-            <h2 style="font-size: 1.3rem;">Kuis Matematika Harian</h2>
-            <p style="font-size: 0.85rem; color: var(--text-muted);">Tantangan harian di-reset setiap pukul 00:00 tengah malam.</p>
+            <h2>Kuis Harian</h2>
+            <p>Diperbarui setiap pukul 00:00 waktu lokal.</p>
           </div>
-          <div style="background-color: var(--bg-surface); border: 1px solid var(--border-medium); border-radius: var(--radius-sm); padding: 0.4rem 0.85rem; display: flex; align-items: center; gap: 0.5rem;">
-            <span style="font-size: 0.75rem; color: var(--text-muted);">Reset dalam:</span>
-            <span id="dailyResetCountdownVal" style="font-family: var(--font-mono); font-weight: 700; color: var(--accent-cyan);">--:--:--</span>
+          <div class="countdown-chip">
+            <span>Reset dalam</span>
+            <span id="dailyResetCountdownVal">--:--:--</span>
           </div>
         </div>
         <div id="dailyQuizContent"></div>
@@ -143,24 +153,26 @@
 
       <!-- VIEW 3: LEADERBOARD -->
       <section id="view-leaderboard" class="view-section" style="display: none;">
-        <div style="margin-bottom: 1.25rem;">
-          <h2 style="font-size: 1.3rem; margin-bottom: 0.3rem;">Papan Peringkat Kompetisi Matematika</h2>
-          <p style="font-size: 0.85rem; color: var(--text-muted);">Bandingkan akumulasi poin dan progres Anda dengan seluruh matematikawan Alpha.</p>
+        <div class="section-heading-row" style="margin-bottom: 1.15rem;">
+          <div>
+            <h2>Papan Peringkat</h2>
+            <p>Menampilkan nama tampilan, level pengguna, dan total poin.</p>
+          </div>
         </div>
 
         <div class="leaderboard-wrap">
-          <div class="leaderboard-tabs">
-            <button class="lb-tab-btn active" data-period="daily">Peringkat Harian</button>
-            <button class="lb-tab-btn" data-period="weekly">Peringkat Mingguan</button>
-            <button class="lb-tab-btn" data-period="allTime">Peringkat Umum (Sepanjang Waktu)</button>
+          <div class="leaderboard-tabs" role="tablist">
+            <button type="button" class="lb-tab-btn active" data-period="daily">Harian</button>
+            <button type="button" class="lb-tab-btn" data-period="weekly">Mingguan</button>
+            <button type="button" class="lb-tab-btn" data-period="allTime">Umum</button>
           </div>
           <table class="leaderboard-table">
             <thead>
               <tr>
-                <th style="width: 70px;">Rank</th>
-                <th>Pengguna & Gelar</th>
-                <th style="width: 100px;">User Level</th>
-                <th style="text-align: right; width: 140px;">Total Poin</th>
+                <th style="width: 72px;">Rank</th>
+                <th>Nama & Gelar</th>
+                <th style="width: 100px;">Level</th>
+                <th style="text-align: right; width: 140px;">Poin</th>
               </tr>
             </thead>
             <tbody id="leaderboardTableBody"></tbody>
@@ -170,20 +182,22 @@
 
       <!-- VIEW 4: SCORE HISTORY -->
       <section id="view-history" class="view-section" style="display: none;">
-        <div style="margin-bottom: 1.25rem;">
-          <h2 style="font-size: 1.3rem; margin-bottom: 0.3rem;">Riwayat Nilai & Evaluasi Pembelajaran</h2>
-          <p style="font-size: 0.85rem; color: var(--text-muted);">Rekam jejak seluruh latihan, ujian level, dan kuis harian yang telah Anda kerjakan.</p>
+        <div class="section-heading-row" style="margin-bottom: 1.15rem;">
+          <div>
+            <h2>Riwayat Nilai</h2>
+            <p>Catatan semua latihan, ujian level, dan kuis harian Anda.</p>
+          </div>
         </div>
 
         <div class="history-wrap">
           <table class="history-table">
             <thead>
               <tr>
-                <th style="width: 160px;">Tanggal & Waktu</th>
-                <th style="width: 110px;">Jenis</th>
-                <th>Materi / Level</th>
-                <th style="width: 110px;">Nilai (0-100)</th>
-                <th style="width: 120px;">Reward EXP</th>
+                <th style="width: 170px;">Waktu</th>
+                <th style="width: 120px;">Jenis</th>
+                <th>Materi</th>
+                <th style="width: 110px;">Nilai</th>
+                <th style="width: 120px;">EXP</th>
               </tr>
             </thead>
             <tbody id="historyTableBody"></tbody>
@@ -193,127 +207,121 @@
 
       <!-- VIEW 5: USER PROFILE & AVATAR FRAMES (LEVEL 1 TO 50) -->
       <section id="view-profile" class="view-section" style="display: none;">
-        <div style="background-color: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 2rem; margin-bottom: 1.5rem;">
-          <div style="display: flex; flex-wrap: wrap; gap: 2rem; align-items: center;">
-            <!-- Big Avatar with Frame -->
+        <div class="content-panel" style="margin-bottom: 1.5rem;">
+          <div style="display: flex; flex-wrap: wrap; gap: 1.75rem; align-items: center;">
             <div id="profileAvatarFrame" class="avatar-frame-container avatar-frame-large frame-tier-1">
               <div id="profileAvatarSymbol" class="avatar-inner-icon">Σ</div>
             </div>
 
-            <!-- Profile Info & EXP Progression -->
-            <div style="flex: 1; min-width: 260px;">
-              <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.4rem;">
-                <h2 id="profileTierName" style="font-size: 1.4rem; color: var(--accent-gold);">Bronze Initiate</h2>
-                <span id="profileLevelText" style="font-size: 0.85rem; font-weight: 700; color: var(--accent-cyan); background-color: rgba(6, 182, 212, 0.12); padding: 0.2rem 0.5rem; border-radius: var(--radius-sm);">Level 1 / 50</span>
+            <div style="flex: 1; min-width: 240px;">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; margin-bottom: 0.35rem;">
+                <h2 id="profileTierName" style="font-size: 1.4rem;">Bronze Initiate</h2>
+                <span id="profileLevelText" class="level-badge badge-sma">Level 1 / 50</span>
               </div>
-              <p id="profileTierDesc" style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">Bingkai perunggu pembelajar mula.</p>
+              <p id="profileTierDesc" style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">Bingkai perunggu awal.</p>
 
-              <!-- Level Progress Bar -->
-              <div style="margin-bottom: 0.5rem;">
-                <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 0.3rem;">
-                  <span style="color: var(--text-secondary);">Progres Level Pengguna:</span>
-                  <span id="profileExpProgressText" style="color: var(--accent-gold); font-weight: 600;">0 / 100 EXP</span>
+              <div style="margin-bottom: 0.4rem;">
+                <div class="progress-header">
+                  <span>Progres level</span>
+                  <span id="profileExpProgressText" style="color: var(--text-brand);">0 / 100 EXP</span>
                 </div>
-                <div class="progress-bar-bg" style="height: 12px;">
-                  <div id="profileExpBarFill" class="progress-bar-fill" style="width: 0%;"></div>
+                <div class="progress-bar-bg">
+                  <div id="profileExpBarFill" class="progress-bar-fill" style="transform: scaleX(0);"></div>
                 </div>
               </div>
-              <p style="font-size: 0.75rem; color: var(--text-faint);">Setiap 5 level, bingkai foto profil Anda akan otomatis berevolusi dengan ornamen baru hingga Level 50 (Mythic Alpha)!</p>
+              <p style="font-size: 0.8rem; color: var(--text-muted);">Bingkai avatar berganti setiap kenaikan 5 level sampai Level 50.</p>
             </div>
           </div>
 
-          <!-- Edit Profile Form -->
-          <div style="margin-top: 2rem; border-top: 1px solid var(--border-subtle); padding-top: 1.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;">
+          <div style="margin-top: 1.75rem; border-top: 1px solid var(--border-subtle); padding-top: 1.35rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
             <div>
-              <label style="display: block; font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.4rem;">Nama Pengguna:</label>
+              <label for="profileNameInput" class="essay-label">Nama tampilan</label>
               <input type="text" id="profileNameInput" class="essay-input" maxlength="24" value="Matematikawan Alpha">
             </div>
 
             <div>
-              <label style="display: block; font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.4rem;">Target Belajar EXP Harian:</label>
+              <label for="profileDailyTargetSelect" class="essay-label">Target EXP harian</label>
               <select id="profileDailyTargetSelect" class="essay-input">
-                <option value="100">100 EXP (Santai / 2 Level)</option>
-                <option value="200" selected>200 EXP (Standar / 4 Level)</option>
-                <option value="300">300 EXP (Intensif / 6 Level)</option>
-                <option value="500">500 EXP (Hardcore Alpha)</option>
+                <option value="100">100 EXP (Santai)</option>
+                <option value="200" selected>200 EXP (Standar)</option>
+                <option value="300">300 EXP (Rutin)</option>
+                <option value="500">500 EXP (Padat)</option>
               </select>
             </div>
 
             <div>
-              <label style="display: block; font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.4rem;">Pilih Simbol Avatar:</label>
+              <span class="essay-label">Simbol avatar</span>
               <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
-                <button type="button" class="tier-pill" onclick="window.alphaApp.selectAvatarSymbol('sigma')">Σ</button>
-                <button type="button" class="tier-pill" onclick="window.alphaApp.selectAvatarSymbol('pi')">π</button>
-                <button type="button" class="tier-pill" onclick="window.alphaApp.selectAvatarSymbol('infinity')">∞</button>
-                <button type="button" class="tier-pill" onclick="window.alphaApp.selectAvatarSymbol('delta')">Δ</button>
-                <button type="button" class="tier-pill" onclick="window.alphaApp.selectAvatarSymbol('theta')">θ</button>
-                <button type="button" class="tier-pill" onclick="window.alphaApp.selectAvatarSymbol('lambda')">λ</button>
-                <button type="button" class="tier-pill" onclick="window.alphaApp.selectAvatarSymbol('omega')">Ω</button>
-                <button type="button" class="tier-pill" onclick="window.alphaApp.selectAvatarSymbol('integral')">∫</button>
+                <button type="button" class="tier-pill" onclick="window.alphaApp.selectAvatarSymbol('sigma')" aria-label="Simbol Sigma">Σ</button>
+                <button type="button" class="tier-pill" onclick="window.alphaApp.selectAvatarSymbol('pi')" aria-label="Simbol Pi">π</button>
+                <button type="button" class="tier-pill" onclick="window.alphaApp.selectAvatarSymbol('infinity')" aria-label="Simbol Tak Hingga">∞</button>
+                <button type="button" class="tier-pill" onclick="window.alphaApp.selectAvatarSymbol('delta')" aria-label="Simbol Delta">Δ</button>
+                <button type="button" class="tier-pill" onclick="window.alphaApp.selectAvatarSymbol('theta')" aria-label="Simbol Theta">θ</button>
+                <button type="button" class="tier-pill" onclick="window.alphaApp.selectAvatarSymbol('lambda')" aria-label="Simbol Lambda">λ</button>
+                <button type="button" class="tier-pill" onclick="window.alphaApp.selectAvatarSymbol('omega')" aria-label="Simbol Omega">Ω</button>
+                <button type="button" class="tier-pill" onclick="window.alphaApp.selectAvatarSymbol('integral')" aria-label="Simbol Integral">∫</button>
               </div>
             </div>
           </div>
 
           <div style="margin-top: 1.25rem;">
-            <button class="btn-primary" onclick="window.alphaApp.saveProfileChanges()">Simpan Perubahan Profil</button>
+            <button type="button" class="btn-primary" onclick="window.alphaApp.saveProfileChanges()">Simpan profil</button>
           </div>
         </div>
 
-        <!-- 11 Avatar Frame Evolution Gallery -->
-        <h3 style="font-size: 1.15rem; margin-bottom: 0.75rem;">Galeri Evolusi Bingkai Foto Profil (Maks. Level 50)</h3>
-        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">Bingkai foto profil Anda berubah dan bertambah megah setiap kenaikan 5 level:</p>
-        <div id="frameTiersGallery" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0.75rem;"></div>
+        <div class="section-heading-row" style="margin-bottom: 0.75rem;">
+          <h3>Koleksi Bingkai Avatar</h3>
+          <p>11 tingkat bingkai dari Level 1 sampai Level 50.</p>
+        </div>
+        <div id="frameTiersGallery" class="frame-gallery-grid"></div>
       </section>
     </main>
 
-    <!-- INTERACTIVE PRACTICE & EXAM MODAL DIALOG -->
-    <div id="sessionModal" class="modal-overlay" style="display: none;">
+    <!-- PRACTICE & EXAM MODAL -->
+    <div id="sessionModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalLevelTitle" style="display: none;">
       <div class="modal-box">
         <div class="modal-header">
           <div class="modal-title-wrap">
             <span id="modalLevelBadge" class="level-badge badge-sd">SD • Level 1</span>
-            <span id="modalSessionMode" style="font-size: 0.75rem; font-weight: 700; color: var(--accent-gold); margin-left: 0.5rem; letter-spacing: 0.5px;">LATIHAN</span>
-            <h2 id="modalLevelTitle" style="margin-top: 0.2rem;">Operasi Penjumlahan Bilangan Cacah</h2>
+            <span id="modalSessionMode" class="modal-mode-label">Latihan</span>
+            <h2 id="modalLevelTitle">Operasi Penjumlahan Bilangan Cacah</h2>
           </div>
-          <button class="modal-close-btn" onclick="window.alphaApp.closeSessionModal()" title="Tutup">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          <button type="button" class="modal-close-btn" onclick="window.alphaApp.closeSessionModal()" aria-label="Tutup jendela soal">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
           </button>
         </div>
 
         <div id="modalSessionBody" class="modal-body">
-          <!-- Timer Countdown Display (Exam Mode Only) -->
           <div id="modalExamTimerBar" class="exam-timer-bar" style="display: none;">
             <div class="timer-left">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-              <span>Sisa Waktu Ujian:</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              <span>Sisa waktu ujian</span>
             </div>
             <span id="modalTimerValue" class="timer-value">05:00</span>
           </div>
 
-          <!-- Formula & Concept Drawer -->
           <div class="formula-drawer">
-            <h4>📐 Rumus & Konsep Level Ini:</h4>
+            <h4>Rumus level ini</h4>
             <ul id="modalFormulaList" class="formula-list"></ul>
           </div>
 
-          <!-- Question Content -->
           <div class="question-container">
-            <span id="questionCounterText" style="font-size: 0.8rem; color: var(--accent-gold); font-weight: 700; text-transform: uppercase; display: block; margin-bottom: 0.4rem;">Soal 1 dari 5</span>
+            <span id="questionCounterText" class="question-counter">Soal 1 dari 5</span>
             <p id="questionPromptText" class="question-prompt">Pertanyaan sedang dimuat...</p>
             <div id="questionAnswerContainer"></div>
           </div>
         </div>
 
         <div id="modalSessionFooter" class="modal-footer">
-          <button id="btnPrevQuestion" class="btn-secondary" onclick="window.alphaApp.navigateQuestion(-1)" disabled>
-            ← Soal Sebelumnya
+          <button type="button" id="btnPrevQuestion" class="btn-secondary" onclick="window.alphaApp.navigateQuestion(-1)" disabled>
+            Sebelumnya
           </button>
           <div>
-            <button id="btnNextQuestion" class="btn-primary" onclick="window.alphaApp.navigateQuestion(1)">
-              Soal Selanjutnya →
+            <button type="button" id="btnNextQuestion" class="btn-primary" onclick="window.alphaApp.navigateQuestion(1)">
+              Lanjut
             </button>
-            <button id="btnSubmitSession" class="btn-primary" style="display: none;" onclick="window.alphaApp.submitSession()">
-              Kumpulkan & Lihat Skor (0-100)
+            <button type="button" id="btnSubmitSession" class="btn-primary" style="display: none;" onclick="window.alphaApp.submitSession()">
+              Kumpulkan jawaban
             </button>
           </div>
         </div>

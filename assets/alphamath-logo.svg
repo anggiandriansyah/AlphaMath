@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="alphamath-logo-title">
+  <title id="alphamath-logo-title">AlphaMath Logo</title>
+  <!-- Rounded squircle base in brand Lavender -->
+  <rect x="6" y="6" width="116" height="116" rx="34" fill="#E5D5FF"/>
+  <!-- Soft geometric corner accents from brand palette (Baby Blue + Pastel Pink + Butter Yellow) -->
+  <circle cx="96" cy="30" r="14" fill="#D5ECFF"/>
+  <circle cx="30" cy="98" r="11" fill="#FFD6E7"/>
+  <circle cx="101" cy="95" r="7" fill="#FFF0BD"/>
+  <!-- Crisp subtle border for shape definition on both light & dark surfaces -->
+  <rect x="6" y="6" width="116" height="116" rx="34" fill="none" stroke="#4A336E" stroke-width="3" stroke-opacity="0.16"/>
+  <!-- Friendly custom geometric alpha (α) mark -->
+  <path d="M84 44 C78 62 67 84 49 84 C36 84 29 75 29 64 C29 50 39 40 53 40 C66 40 72 52 76 66 C79 76 83 84 91 84 C94.5 84 97 82 99 79"
+        fill="none"
+        stroke="#4A336E"
+        stroke-width="11"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+  <!-- Inner pastel highlight dot representing a spark of discovery -->
+  <circle cx="52" cy="62" r="5" fill="#FFD6E7"/>
+</svg>

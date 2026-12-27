@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 112" width="420" height="112" role="img" aria-labelledby="wm-title">
+  <title id="wm-title">AlphaMath — Learn Math, Unlock Your Future!</title>
+  <!-- Icon mark -->
+  <g transform="translate(8, 8) scale(0.75)">
+    <rect x="6" y="6" width="116" height="116" rx="34" fill="#E5D5FF"/>
+    <circle cx="96" cy="30" r="14" fill="#D5ECFF"/>
+    <circle cx="30" cy="98" r="11" fill="#FFD6E7"/>
+    <circle cx="101" cy="95" r="7" fill="#FFF0BD"/>
+    <rect x="6" y="6" width="116" height="116" rx="34" fill="none" stroke="#4A336E" stroke-width="3" stroke-opacity="0.16"/>
+    <path d="M84 44 C78 62 67 84 49 84 C36 84 29 75 29 64 C29 50 39 40 53 40 C66 40 72 52 76 66 C79 76 83 84 91 84 C94.5 84 97 82 99 79"
+          fill="none"
+          stroke="#4A336E"
+          stroke-width="11"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+    <circle cx="52" cy="62" r="5" fill="#FFD6E7"/>
+  </g>
+  <!-- Wordmark -->
+  <text x="120" y="59" font-family="'Fredoka', 'Nunito', 'Segoe UI', sans-serif" font-size="38" font-weight="700" letter-spacing="1" fill="#4A336E">ALPHAMATH</text>
+  <text x="121" y="84" font-family="'Nunito Sans', 'Poppins', 'Segoe UI', sans-serif" font-size="15" font-weight="600" fill="#5A4F6B">Learn Math, Unlock Your Future!</text>
+</svg>

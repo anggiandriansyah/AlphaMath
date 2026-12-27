@@ -23,14 +23,40 @@ class AlphaApp {
 
     // Daily countdown interval
     this.dailyCountdownInterval = null;
+    this.THEME_KEY = 'ALPHAMATH_THEME';
   }
 
   init() {
+    this.applySavedTheme();
     this.bindEvents();
     this.renderHeader();
     this.renderDailyTracker();
     this.renderLevelsGrid();
     this.startDailyResetCountdown();
+  }
+
+  applySavedTheme() {
+    const saved = localStorage.getItem(this.THEME_KEY) || 'light';
+    this.setTheme(saved, false);
+  }
+
+  setTheme(theme, playClick = true) {
+    const normalized = theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', normalized);
+    localStorage.setItem(this.THEME_KEY, normalized);
+
+    const sun = document.getElementById('themeIconSun');
+    const moon = document.getElementById('themeIconMoon');
+    const label = document.getElementById('themeToggleLabel');
+    const btn = document.getElementById('btnThemeToggle');
+
+    if (sun && moon) {
+      sun.style.display = normalized === 'dark' ? 'block' : 'none';
+      moon.style.display = normalized === 'dark' ? 'none' : 'block';
+    }
+    if (label) label.textContent = normalized === 'dark' ? 'Terang' : 'Gelap';
+    if (btn) btn.setAttribute('aria-label', normalized === 'dark' ? 'Ganti ke mode terang' : 'Ganti ke mode gelap');
+    if (playClick && this.audio) this.audio.playClick();
   }
 
   bindEvents() {
@@ -69,10 +95,27 @@ class AlphaApp {
       musicBtn.addEventListener('click', () => {
         const isPlaying = this.audio.toggleMusic();
         musicBtn.classList.toggle('active', isPlaying);
+        musicBtn.setAttribute('aria-pressed', String(isPlaying));
         const label = musicBtn.querySelector('.audio-label');
         if (label) label.textContent = isPlaying ? 'Musik: Nyala' : 'Musik: Mati';
       });
     }
+
+    // Theme toggle (Light / Dark)
+    const themeBtn = document.getElementById('btnThemeToggle');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme') || 'light';
+        this.setTheme(current === 'dark' ? 'light' : 'dark', true);
+      });
+    }
+
+    // Close modal with Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && this.activeSession) {
+        this.closeSessionModal();
+      }
+    });
 
     // Header User Profile Chip Click
     const userChip = document.getElementById('headerUserChip');
@@ -158,15 +201,15 @@ class AlphaApp {
     if (todayExpEl) todayExpEl.textContent = `${dt.todayExp} EXP`;
     if (targetExpEl) targetExpEl.textContent = `/ ${dt.targetExp} EXP`;
 
-    const pct = Math.min(100, Math.round((dt.todayExp / dt.targetExp) * 100));
-    if (fillEl) fillEl.style.width = `${pct}%`;
+    const pct = Math.min(1, Math.max(0, dt.todayExp / dt.targetExp));
+    if (fillEl) fillEl.style.transform = `scaleX(${pct})`;
 
     if (statusEl) {
       if (dt.todayExp >= dt.targetExp) {
-        statusEl.innerHTML = `<span style="color: var(--color-success); font-weight: bold;">Target Harian Tercapai!</span>`;
+        statusEl.innerHTML = `<strong style="color: var(--ink-mint);">Target hari ini selesai.</strong>`;
       } else {
         const remaining = dt.targetExp - dt.todayExp;
-        statusEl.textContent = `${remaining} EXP lagi menuju target belajar hari ini.`;
+        statusEl.textContent = `Kurang ${remaining} EXP untuk menyelesaikan target hari ini.`;
       }
     }
   }
@@ -215,23 +258,15 @@ class AlphaApp {
         <div class="level-card ${isLocked ? 'locked' : ''}" data-level-id="${level.id}">
           <div class="level-card-header">
             <span class="level-badge ${badgeClass}">${level.tier} • Lv.${level.id}</span>
-            <div class="level-status-icon">
+            <span class="level-status-tag ${isExamTaken ? 'done' : (!isLocked ? 'open' : '')}">
               ${isLocked ? `
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-faint);">
-                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                </svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                Terkunci
               ` : (isExamTaken ? `
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--color-success);">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-              ` : `
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-gold);">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <polygon points="10 8 16 12 10 16 10 8"></polygon>
-                </svg>
-              `)}
-            </div>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Selesai
+              ` : `Terbuka`)}
+            </span>
           </div>
 
           <h3 class="level-title">${level.title}</h3>
@@ -330,7 +365,7 @@ class AlphaApp {
     const isExam = sess.mode === 'exam';
 
     document.getElementById('modalLevelBadge').textContent = `${sess.tier} • Level ${sess.levelId}`;
-    document.getElementById('modalSessionMode').textContent = isExam ? 'UJIAN LEVEL (TIMER AKTIF)' : 'LATIHAN BEBAS (TANPA TIMER)';
+    document.getElementById('modalSessionMode').textContent = isExam ? 'Ujian (ber-timer)' : 'Latihan (tanpa timer)';
     document.getElementById('modalLevelTitle').textContent = sess.levelTitle;
 
     // Timer bar display
@@ -589,79 +624,77 @@ class AlphaApp {
       <div class="result-screen">
         <div class="result-score-gauge ${isPassed ? 'passed' : 'failed'}">
           <span class="gauge-val">${score}</span>
-          <span class="gauge-label">SKOR / 100</span>
+          <span class="gauge-label">Skor / 100</span>
         </div>
 
-        <h2 class="result-title">${isPassed ? 'Luar Biasa! Pencapaian Terpenuhi' : 'Tetap Semangat! Belajar Lagi'}</h2>
+        <h2 class="result-title">${isPassed ? 'Selesai dengan baik' : 'Perlu latihan lagi'}</h2>
         <p class="result-subtitle">
-          ${sess.mode === 'practice' 
-            ? 'Latihan ini dapat Anda ulangi kapan saja untuk mengasah pemahaman rumus.' 
-            : (isPassed ? 'Ujian Level berhasil diselesaikan! Level selanjutnya telah terbuka.' : 'Nilai ujian belum mencapai batas kelulusan 70.')}
+          ${sess.mode === 'practice'
+            ? 'Latihan bisa diulang kapan saja sampai Anda yakin.'
+            : (isPassed ? 'Ujian level ini selesai dan level berikutnya sudah terbuka.' : 'Nilai ujian belum mencapai batas lulus 70.')}
         </p>
 
         <div class="result-stats-row">
           <div class="stat-item-box">
             <span class="stat-val">${correctCount} / ${total}</span>
-            <span class="stat-lbl">Jawaban Benar</span>
+            <span class="stat-lbl">Jawaban benar</span>
           </div>
           <div class="stat-item-box">
             <span class="stat-val">+${expEarned} EXP</span>
-            <span class="stat-lbl">Perolehan EXP</span>
+            <span class="stat-lbl">EXP didapat</span>
           </div>
           <div class="stat-item-box">
             <span class="stat-val">${timeFormatted}</span>
-            <span class="stat-lbl">Waktu Tempuh</span>
+            <span class="stat-lbl">Waktu tempuh</span>
           </div>
         </div>
 
         ${storageResult && storageResult.expResult && storageResult.expResult.leveledUp ? `
-          <div style="background-color: rgba(245, 158, 11, 0.15); border: 1px solid var(--accent-gold); border-radius: var(--radius-md); padding: 1rem; margin-bottom: 1.5rem;">
-            <h3 style="color: var(--accent-gold); font-size: 1.1rem; margin-bottom: 0.3rem;">🎉 LEVEL UP! NAIK KE LEVEL ${storageResult.expResult.newLevel}!</h3>
-            <p style="font-size: 0.85rem; color: var(--text-secondary);">Bingkai foto profil Anda kini telah berevolusi menjadi: <strong>${storageResult.expResult.avatarFrame.name}</strong></p>
+          <div style="background-color: var(--surface-yellow); color: var(--ink-yellow); border: 1.5px solid var(--ink-yellow); border-radius: var(--radius-md); padding: 1rem; margin-bottom: 1.25rem;">
+            <h3 style="color: var(--ink-yellow); font-size: 1.08rem; margin-bottom: 0.25rem;">Naik ke Level ${storageResult.expResult.newLevel}</h3>
+            <p style="font-size: 0.88rem;">Bingkai avatar baru aktif: <strong>${storageResult.expResult.avatarFrame.name}</strong></p>
           </div>
         ` : ''}
 
         ${certDataUrl ? `
           <div class="cert-preview-wrap">
-            <h4 style="font-size: 0.95rem; margin-bottom: 0.75rem; color: var(--accent-gold);">📜 Sertifikat Kelulusan Ujian Resmi AlphaMath</h4>
-            <img src="${certDataUrl}" alt="Sertifikat Hasil Ujian" class="cert-preview-img" />
+            <h4 style="font-size: 0.95rem; margin-bottom: 0.75rem; color: var(--text-brand);">Gambar hasil ujian</h4>
+            <img src="${certDataUrl}" alt="Gambar hasil ujian AlphaMath" class="cert-preview-img" />
             <div class="cert-share-actions">
-              <button class="btn-primary" onclick="window.alphaApp.downloadExamCert('${certDataUrl}', ${sess.levelId})">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                Unduh Gambar PNG
+              <button type="button" class="btn-primary" onclick="window.alphaApp.downloadExamCert('${certDataUrl}', ${sess.levelId})">
+                Unduh PNG
               </button>
-              <button class="btn-secondary" onclick="window.alphaApp.shareExamCert('${certDataUrl}', ${sess.levelId}, ${score})">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
-                Bagikan Gambar
+              <button type="button" class="btn-secondary" onclick="window.alphaApp.shareExamCert('${certDataUrl}', ${sess.levelId}, ${score})">
+                Bagikan gambar
               </button>
             </div>
           </div>
         ` : ''}
 
-        <div style="margin-top: 1.5rem; text-align: left;">
-          <h4 style="font-size: 0.9rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.75rem;">Pembahasan & Kunci Jawaban:</h4>
-          <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+        <div style="margin-top: 1.25rem; text-align: left;">
+          <h4 style="font-size: 0.92rem; color: var(--text-brand); margin-bottom: 0.7rem;">Pembahasan jawaban</h4>
+          <div style="display: flex; flex-direction: column; gap: 0.65rem;">
             ${sess.questions.map((q, idx) => {
               const uAns = sess.userAnswers[idx];
               const isCor = q.type === 'mcq' ? uAns === q.answer : (
                 (uAns || '').toString().toLowerCase().trim().replace(/\s+/g, '') === (q.answer || '').toString().toLowerCase().trim().replace(/\s+/g, '')
               );
               return `
-                <div style="background-color: var(--bg-card); border-left: 3px solid ${isCor ? 'var(--color-success)' : 'var(--color-danger)'}; border-radius: var(--radius-sm); padding: 0.75rem 1rem;">
-                  <p style="font-size: 0.9rem; font-weight: 600; margin-bottom: 0.3rem;">${idx + 1}. ${q.question}</p>
-                  <p style="font-size: 0.8rem; color: ${isCor ? 'var(--color-success)' : 'var(--color-danger)'};">
+                <div class="review-card ${isCor ? 'correct' : 'incorrect'}">
+                  <p style="font-size: 0.92rem; font-weight: 700; margin-bottom: 0.25rem;">${idx + 1}. ${q.question}</p>
+                  <p style="font-size: 0.84rem; font-weight: 700; color: ${isCor ? 'var(--ink-mint)' : 'var(--ink-danger)'};">
                     Jawaban Anda: ${q.type === 'mcq' && uAns !== null ? `${['A','B','C','D'][uAns]}. ${q.options[uAns]}` : (uAns || 'Kosong')} (${isCor ? 'Benar' : 'Salah'})
                   </p>
-                  <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem;">Kunci & Solusi: ${q.explanation}</p>
+                  <p style="font-size: 0.84rem; color: var(--text-muted); margin-top: 0.2rem;">Pembahasan: ${q.explanation}</p>
                 </div>
               `;
             }).join('')}
           </div>
         </div>
 
-        <div style="margin-top: 2rem;">
-          <button class="btn-primary" style="margin: 0 auto;" onclick="window.alphaApp.closeSessionModal()">
-            Tutup & Kembali ke Daftar Level
+        <div style="margin-top: 1.75rem;">
+          <button type="button" class="btn-primary" onclick="window.alphaApp.closeSessionModal()">
+            Kembali ke daftar level
           </button>
         </div>
       </div>
@@ -701,21 +734,19 @@ class AlphaApp {
       modalBody.innerHTML = `
         <div id="modalExamTimerBar" class="exam-timer-bar" style="display: none;">
           <div class="timer-left">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-            <span>Sisa Waktu Ujian:</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            <span>Sisa waktu ujian</span>
           </div>
           <span id="modalTimerValue" class="timer-value">05:00</span>
         </div>
 
         <div class="formula-drawer">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.3rem;">
-            <h4>📐 Rumus & Konsep Level Ini:</h4>
-          </div>
+          <h4>Rumus level ini</h4>
           <ul id="modalFormulaList" class="formula-list"></ul>
         </div>
 
         <div class="question-container">
-          <span id="questionCounterText" style="font-size: 0.8rem; color: var(--accent-gold); font-weight: 700; text-transform: uppercase; display: block; margin-bottom: 0.4rem;">Soal 1 dari 5</span>
+          <span id="questionCounterText" class="question-counter">Soal 1 dari 5</span>
           <p id="questionPromptText" class="question-prompt">Pertanyaan sedang dimuat...</p>
           <div id="questionAnswerContainer"></div>
         </div>
@@ -752,38 +783,38 @@ class AlphaApp {
 
     if (dq.completed) {
       container.innerHTML = `
-        <div style="text-align: center; padding: 3rem 1.5rem; background-color: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
-          <div style="width: 72px; height: 72px; border-radius: 50%; background-color: rgba(16, 185, 129, 0.15); border: 2px solid var(--color-success); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem auto;">
-            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color: var(--color-success);"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        <div class="content-panel" style="text-align: center; padding: 2.5rem 1.5rem;">
+          <div style="width: 68px; height: 68px; border-radius: 50%; background-color: var(--surface-mint); border: 2px solid var(--ink-mint); color: var(--ink-mint); display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem auto;">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
           </div>
-          <h2 style="font-size: 1.4rem; margin-bottom: 0.5rem;">Kuis Harian Hari Ini Sudah Selesai!</h2>
-          <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 1.5rem;">Tanggal: ${today}</p>
-          <div style="display: inline-block; background-color: var(--bg-surface); border: 1px solid var(--border-medium); border-radius: var(--radius-md); padding: 1rem 2rem; margin-bottom: 1.5rem;">
-            <span style="display: block; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Skor Kuis Anda</span>
-            <span style="font-size: 2.25rem; font-weight: 800; color: var(--accent-gold);">${dq.score} / 100</span>
-            <span style="display: block; font-size: 0.85rem; color: var(--color-success);">+${dq.expEarned} EXP diperoleh</span>
+          <h3 style="font-size: 1.35rem; margin-bottom: 0.35rem;">Kuis hari ini sudah selesai</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.25rem;">${today}</p>
+          <div style="display: inline-block; background-color: var(--surface-yellow); color: var(--ink-yellow); border-radius: var(--radius-md); padding: 0.9rem 2rem; margin-bottom: 1.25rem;">
+            <span style="display: block; font-size: 0.78rem; font-weight: 700;">Skor Anda</span>
+            <span style="font-family: var(--font-display); font-size: 2.2rem; font-weight: 700;">${dq.score} / 100</span>
+            <span style="display: block; font-size: 0.85rem; font-weight: 700;">+${dq.expEarned} EXP</span>
           </div>
-          <p style="font-size: 0.85rem; color: var(--text-faint);">Kuis baru akan di-reset otomatis pada tengah malam.</p>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">Kuis berikutnya terbuka otomatis pada pukul 00:00.</p>
         </div>
       `;
     } else {
       container.innerHTML = `
-        <div style="background-color: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 2rem;">
-          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 1rem;">
+        <div class="content-panel">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 1rem;">
             <div>
-              <span style="font-size: 0.75rem; font-weight: 700; color: var(--accent-gold); text-transform: uppercase; letter-spacing: 1px;">KUIS HARIAN KHUSUS</span>
-              <h2 style="font-size: 1.35rem; margin-top: 0.2rem;">Tantangan Matematika Harian (${today})</h2>
+              <h3 style="font-size: 1.3rem;">Kuis ${today}</h3>
+              <p style="font-size: 0.86rem; color: var(--text-muted);">5 soal campuran pilihan ganda dan isian singkat.</p>
             </div>
-            <div style="background-color: rgba(245, 158, 11, 0.1); border: 1px solid var(--accent-gold); padding: 0.5rem 1rem; border-radius: var(--radius-sm); text-align: center;">
-              <span style="font-size: 0.7rem; color: var(--text-muted); display: block;">BONUS EXP</span>
-              <strong style="color: var(--accent-gold); font-size: 1.1rem;">Hingga 150 EXP</strong>
+            <div style="background-color: var(--surface-yellow); color: var(--ink-yellow); padding: 0.5rem 0.95rem; border-radius: var(--radius-sm); text-align: center;">
+              <span style="font-size: 0.72rem; font-weight: 700; display: block;">Hadiah EXP</span>
+              <strong style="font-family: var(--font-display); font-size: 1.05rem;">Hingga 150 EXP</strong>
             </div>
           </div>
-          <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1.5rem; line-height: 1.6;">
-            Kuis harian menguji kombinasi konsep matematika dari berbagai jenjang. Selesaikan kuis ini untuk meningkatkan streak belajar dan mendongkrak peringkat Anda di Papan Peringkat Harian!
+          <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1.35rem; line-height: 1.6;">
+            Selesaikan kuis harian untuk menjaga streak belajar dan menambah poin pada papan peringkat harian.
           </p>
-          <button class="btn-primary" style="padding: 0.8rem 1.8rem; font-size: 1rem;" onclick="window.alphaApp.startDailyQuizSession()">
-            Mulai Kuis Harian Sekarang
+          <button type="button" class="btn-primary" onclick="window.alphaApp.startDailyQuizSession()">
+            Mulai kuis harian
           </button>
         </div>
       `;
@@ -831,26 +862,26 @@ class AlphaApp {
 
       html += `
         <tr class="leaderboard-row ${item.isUser ? 'user-row' : ''}">
-          <td class="rank-col ${rankClass}">
-            ${item.rank === 1 ? '🥇 1' : (item.rank === 2 ? '🥈 2' : (item.rank === 3 ? '🥉 3' : item.rank))}
+          <td class="rank-col">
+            <span class="rank-pill ${rankClass}">${item.rank}</span>
           </td>
           <td>
             <div style="display: flex; align-items: center; gap: 0.75rem;">
-              <div class="avatar-frame-container ${frameTier.className}" style="width: 34px; height: 34px;">
-                <div class="avatar-inner-icon" style="width: 26px; height: 26px; font-size: 0.8rem;">
+              <div class="avatar-frame-container ${frameTier.className}" style="width: 36px; height: 36px;">
+                <div class="avatar-inner-icon" style="width: 26px; height: 26px; font-size: 0.82rem;">
                   ${this.getAvatarSymbol(item.avatar)}
                 </div>
               </div>
               <div>
-                <span style="font-weight: 600; color: ${item.isUser ? 'var(--accent-gold)' : 'var(--text-main)'};">
+                <span style="font-weight: 700;">
                   ${item.name}
                 </span>
-                <span style="display: block; font-size: 0.7rem; color: var(--text-muted);">${frameTier.name}</span>
+                <span style="display: block; font-size: 0.76rem; color: ${item.isUser ? 'var(--ink-yellow)' : 'var(--text-muted)'};">${frameTier.name}</span>
               </div>
             </div>
           </td>
-          <td style="color: var(--accent-cyan); font-weight: 700;">Lv.${item.level}</td>
-          <td style="text-align: right; font-weight: 800; font-family: var(--font-mono); color: var(--text-main);">
+          <td style="font-weight: 700; font-variant-numeric: tabular-nums;">Lv.${item.level}</td>
+          <td style="text-align: right; font-weight: 800; font-variant-numeric: tabular-nums;">
             ${item.points.toLocaleString('id-ID')} Poin
           </td>
         </tr>
@@ -889,15 +920,15 @@ class AlphaApp {
 
       html += `
         <tr>
-          <td style="color: var(--text-muted); font-size: 0.8rem;">${dateStr}</td>
+          <td style="color: var(--text-muted); font-size: 0.82rem; font-variant-numeric: tabular-nums;">${dateStr}</td>
           <td><span class="badge-history-type ${typeBadgeClass}">${item.type}</span></td>
-          <td style="font-weight: 600;">${lvlTitle}</td>
+          <td style="font-weight: 700;">${lvlTitle}</td>
           <td>
-            <span style="font-weight: 800; font-family: var(--font-mono); color: ${item.passed ? 'var(--color-success)' : 'var(--color-danger)'};">
+            <span style="font-weight: 800; font-variant-numeric: tabular-nums; color: ${item.passed ? 'var(--ink-mint)' : 'var(--ink-danger)'};">
               ${item.score}/100
             </span>
           </td>
-          <td style="color: var(--accent-cyan); font-weight: 600;">+${item.expEarned} EXP</td>
+          <td style="color: var(--text-brand); font-weight: 700; font-variant-numeric: tabular-nums;">+${item.expEarned} EXP</td>
         </tr>
       `;
     });
@@ -932,12 +963,12 @@ class AlphaApp {
     if (tierDescEl) tierDescEl.textContent = frameTier.description;
 
     if (prof.level >= 50) {
-      if (expBarEl) expBarEl.style.width = '100%';
-      if (expProgressText) expProgressText.textContent = 'MAX LEVEL (Puncak Level 50)';
+      if (expBarEl) expBarEl.style.transform = 'scaleX(1)';
+      if (expProgressText) expProgressText.textContent = 'Level maksimal (50 / 50)';
     } else {
-      const pct = Math.min(100, Math.round((prof.currentExp / nextReq) * 100));
-      if (expBarEl) expBarEl.style.width = `${pct}%`;
-      if (expProgressText) expProgressText.textContent = `${prof.currentExp} / ${nextReq} EXP menuju Level ${prof.level + 1}`;
+      const pct = Math.min(1, Math.max(0, prof.currentExp / nextReq));
+      if (expBarEl) expBarEl.style.transform = `scaleX(${pct})`;
+      if (expProgressText) expProgressText.textContent = `${prof.currentExp} / ${nextReq} EXP ke Level ${prof.level + 1}`;
     }
 
     // Render Avatar Frame Gallery (All 11 tiers)
@@ -968,13 +999,13 @@ class AlphaApp {
       const isUnlocked = (t.tier === 11 && userLevel >= 50) || (userLevel >= (t.tier - 1) * 5 + 1);
 
       html += `
-        <div style="background-color: var(--bg-card); border: 1px solid ${isCurrent ? 'var(--accent-gold)' : 'var(--border-subtle)'}; border-radius: var(--radius-sm); padding: 0.75rem; text-align: center; position: relative;">
-          ${isCurrent ? '<span style="position: absolute; top: 4px; right: 6px; font-size: 0.65rem; color: var(--accent-gold); font-weight: 800;">AKTIF</span>' : ''}
-          <div class="avatar-frame-container ${t.className}" style="margin: 0.5rem auto;">
+        <div class="frame-gallery-card ${isCurrent ? 'current' : ''}">
+          ${isCurrent ? '<span class="frame-active-tag">Aktif</span>' : ''}
+          <div class="avatar-frame-container ${t.className}" style="margin: 0.35rem auto 0.5rem auto;">
             <div class="avatar-inner-icon" style="font-size: 0.9rem;">Σ</div>
           </div>
-          <span style="display: block; font-size: 0.75rem; font-weight: 700; color: ${isUnlocked ? 'var(--text-main)' : 'var(--text-faint)'};">${t.name}</span>
-          <span style="font-size: 0.65rem; color: var(--text-muted);">${t.range}</span>
+          <span style="display: block; font-size: 0.8rem; font-weight: 700; color: ${isUnlocked ? 'var(--text-main)' : 'var(--text-muted)'};">${t.name}</span>
+          <span style="font-size: 0.74rem; color: var(--text-muted);">${t.range}</span>
         </div>
       `;
     });

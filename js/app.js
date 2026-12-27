@@ -1250,6 +1250,8 @@ class AlphaApp {
       this.timerSecondsRemaining = sess.durationSeconds;
       this.lastAnswerTimestamp = Date.now();
       this.updateTimerDisplay();
+      const timerLabel = document.querySelector('#modalExamTimerBar .timer-left span');
+      if (timerLabel) timerLabel.textContent = sess.mode === 'duel' ? 'Sisa waktu duel' : 'Sisa waktu ujian';
       this.startExamTimer();
       if (sess.mode === 'duel' && this.audio.startDuelMusic) {
         this.audio.startDuelMusic();
@@ -1392,20 +1394,32 @@ class AlphaApp {
   selectMcqOption(idx) {
     const sess = this.activeSession;
     if (!sess) return;
+    const elapsedSec = Math.max(0, (Date.now() - (this.lastAnswerTimestamp || Date.now())) / 1000);
     sess.userAnswers[sess.currentIndex] = idx;
     this.lastAnswerTimestamp = Date.now();
     if (sess.mode === 'duel') {
       this.clearComTurn();
       const q = sess.questions[sess.currentIndex];
-      if (idx === q.answer) sess.myScore += 20;
-      // In Adu Cepat mode, COM simulates answering silently each round too
-      if (sess.duelMode === 'adu-cepat' && Math.random() < sess.comAcc) {
-        sess.rivalScore += 20;
+      const isRight = idx === q.answer;
+      if (sess.duelMode === 'adu-cepat') {
+        // Speed-based scoring: faster correct answer = higher points (8 to 20 pts per question)
+        if (isRight) {
+          const speedPts = Math.max(8, Math.round(20 - Math.max(0, elapsedSec - 1) * 1.2));
+          sess.myScore += speedPts;
+        }
+        // Rival answers independently with speed-based score too
+        if (Math.random() < sess.comAcc) {
+          const rivalSec = (sess.comMin + Math.random() * (sess.comMax - sess.comMin)) / 1000;
+          const rivalPts = Math.max(8, Math.round(20 - Math.max(0, rivalSec - 1) * 1.2));
+          sess.rivalScore += rivalPts;
+        }
+      } else {
+        // Cerdas Cermat (Rebutan): fixed 20 pts when you buzz in correctly
+        if (isRight) sess.myScore += 20;
       }
       // Neutral hop animation (NO spoiler of right/wrong during duel!)
       this.audio.playClick();
       this.updateDuelBannerNeutral(sess.myScore, sess.rivalScore, 'neutral');
-      // Immediately move to next question without Prev/Next buttons
       setTimeout(() => this.advanceDuelQuestion(), 260);
       return;
     }

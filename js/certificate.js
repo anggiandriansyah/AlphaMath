@@ -259,3 +259,122 @@ class AlphaCertificate {
 }
 
 window.alphaCertificate = new AlphaCertificate();
+
+/* --- DUEL 1V1 SHAREABLE RESULT IMAGE (1200x675 PNG) --- */
+AlphaCertificate.prototype.generateDuelResultDataUrl = function(duelData) {
+  const {
+    userName = 'Pemain Alpha',
+    myCharName = 'Alpha Owl',
+    myScore = 0,
+    rivalName = 'Lawan',
+    rivalScore = 60,
+    roomCode = '000000',
+    date = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }),
+    siteUrl = (window.location && window.location.origin) ? window.location.origin : 'https://alphamath-vert.vercel.app'
+  } = duelData;
+
+  const ctx = this.ctx;
+  const w = 1200;
+  const h = 675;
+  const isWin = myScore > rivalScore;
+  const isDraw = myScore === rivalScore;
+
+  // Background
+  ctx.fillStyle = '#FEFCF6';
+  ctx.fillRect(0, 0, w, h);
+
+  // Corner pastel blobs
+  ctx.fillStyle = isWin ? '#C9F0DA' : (isDraw ? '#DCEEF8' : '#FDE7DF');
+  ctx.beginPath(); ctx.arc(1080, 95, 130, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#F4D35E';
+  ctx.beginPath(); ctx.arc(110, 595, 105, 0, Math.PI * 2); ctx.fill();
+
+  // Outer card frame
+  this.drawRoundedRect(ctx, 40, 40, w - 80, h - 80, 30);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fill();
+  ctx.lineWidth = 5;
+  ctx.strokeStyle = isWin ? '#2E7D5B' : (isDraw ? '#1D4A6B' : '#B84A27');
+  ctx.stroke();
+
+  // Header ribbon
+  this.drawRoundedRect(ctx, 72, 68, w - 144, 78, 20);
+  ctx.fillStyle = isWin ? '#A8E0C0' : (isDraw ? '#DCEEF8' : '#FDE7DF');
+  ctx.fill();
+
+  this.drawRoundedRect(ctx, 92, 80, 54, 54, 16);
+  ctx.fillStyle = '#FEFCF6';
+  ctx.fill();
+  this.drawMiniOwl(ctx, 119, 107, 0.27);
+
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#2B3A2E';
+  ctx.font = "700 28px 'Fredoka', 'Nunito', 'Segoe UI', sans-serif";
+  ctx.fillText('ALPHAMATH · DUEL 1V1', 162, 109);
+  ctx.fillStyle = '#4A5C4E';
+  ctx.font = "600 15px 'Nunito Sans', 'Segoe UI', sans-serif";
+  ctx.fillText(`Kode Room: ${roomCode}   |   ${date}`, 162, 131);
+
+  // Verdict badge
+  const verdict = isWin ? `MENANG DARI ${rivalName.toUpperCase()}!` : (isDraw ? 'HASIL SERI!' : `KALAH DARI ${rivalName.toUpperCase()}`);
+  ctx.textAlign = 'center';
+  ctx.fillStyle = isWin ? '#1E4D36' : (isDraw ? '#1D4A6B' : '#7A2D15');
+  ctx.font = "700 44px 'Fredoka', 'Nunito', 'Segoe UI', sans-serif";
+  ctx.fillText(verdict, w / 2, 224);
+
+  // Left Player Card (You)
+  this.drawRoundedRect(ctx, 110, 270, 390, 240, 24);
+  ctx.fillStyle = isWin ? '#C9F0DA' : '#F2F7F3';
+  ctx.fill();
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = isWin ? '#1E4D36' : '#B9CCB9';
+  ctx.stroke();
+
+  ctx.fillStyle = '#2B3A2E';
+  ctx.font = "700 26px 'Fredoka', 'Nunito', 'Segoe UI', sans-serif";
+  ctx.fillText(userName.slice(0, 18), 305, 326);
+  ctx.font = "600 17px 'Nunito Sans', 'Segoe UI', sans-serif";
+  ctx.fillStyle = '#4A5C4E';
+  ctx.fillText(myCharName, 305, 356);
+  ctx.fillStyle = isWin ? '#1E4D36' : '#2B3A2E';
+  ctx.font = "700 84px 'Fredoka', 'Nunito', 'Segoe UI', sans-serif";
+  ctx.fillText(`${myScore}`, 305, 456);
+  ctx.font = "700 16px 'Nunito Sans', 'Segoe UI', sans-serif";
+  ctx.fillText('POIN', 305, 486);
+
+  // Center VS pill
+  this.drawRoundedRect(ctx, w / 2 - 48, 360, 96, 56, 18);
+  ctx.fillStyle = '#F4D35E';
+  ctx.fill();
+  ctx.fillStyle = '#241D08';
+  ctx.font = "700 28px 'Fredoka', 'Nunito', 'Segoe UI', sans-serif";
+  ctx.fillText('VS', w / 2, 398);
+
+  // Right Player Card (Rival)
+  this.drawRoundedRect(ctx, w - 500, 270, 390, 240, 24);
+  ctx.fillStyle = !isWin && !isDraw ? '#FDE7DF' : '#F2F7F3';
+  ctx.fill();
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = !isWin && !isDraw ? '#7A2D15' : '#B9CCB9';
+  ctx.stroke();
+
+  ctx.fillStyle = '#2B3A2E';
+  ctx.font = "700 26px 'Fredoka', 'Nunito', 'Segoe UI', sans-serif";
+  ctx.fillText('Lawan Duel', w - 305, 326);
+  ctx.font = "600 17px 'Nunito Sans', 'Segoe UI', sans-serif";
+  ctx.fillStyle = '#4A5C4E';
+  ctx.fillText(rivalName, w - 305, 356);
+  ctx.fillStyle = !isWin && !isDraw ? '#7A2D15' : '#2B3A2E';
+  ctx.font = "700 84px 'Fredoka', 'Nunito', 'Segoe UI', sans-serif";
+  ctx.fillText(`${rivalScore}`, w - 305, 456);
+  ctx.font = "700 16px 'Nunito Sans', 'Segoe UI', sans-serif";
+  ctx.fillText('POIN', w - 305, 486);
+
+  // Footer CTA
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#4A5C4E';
+  ctx.font = "700 18px 'Nunito Sans', 'Segoe UI', sans-serif";
+  ctx.fillText(`Berani adu cepat? Masukkan Room ${roomCode} di ${siteUrl.replace(/^https?:\/\//, '')}`, w / 2, 578);
+
+  return this.canvas.toDataURL('image/png');
+};

@@ -668,8 +668,9 @@
           <h2 id="duelCodeTitle" style="font-size: 1.3rem;">Kode Room Duel Siap</h2>
           <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.25rem;">Bagikan kode ini ke teman agar dapat 5 soal yang sama persis.</p>
           <div id="duelCodeModalValue" class="duel-code-display">000000</div>
-          <div style="display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap;">
-            <button type="button" class="btn-secondary" id="btnCopyDuelCode" onclick="window.alphaApp.copyDuelCode()">Salin kode</button>
+          <div style="display: flex; gap: 0.55rem; justify-content: center; flex-wrap: wrap;">
+            <button type="button" class="btn-secondary" id="btnCopyDuelCode" onclick="window.alphaApp.copyDuelCode()">Salin broadcast</button>
+            <button type="button" class="btn-secondary" onclick="window.alphaApp.shareDuelBroadcast()">Share sosmed</button>
             <button type="button" class="btn-primary" onclick="window.alphaApp.closeDuelCodeModal(); window.alphaApp.startDuelRoom()">Mulai duel</button>
           </div>
         </div>

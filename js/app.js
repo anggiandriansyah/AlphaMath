@@ -986,17 +986,55 @@ class AlphaApp {
     if (modal) modal.style.display = 'none';
   }
 
+  buildDuelBroadcastText(code) {
+    const name = this.storage.data.profile.name || 'Pemain Alpha';
+    const charId = this.storage.data.profile.duelChar || 'owl';
+    const charObj = (window.ALPHAMATH_DUEL_CHARS || []).find(c => c.id === charId);
+    const charLabel = charObj ? charObj.name : 'Alpha Owl';
+    const url = window.location.origin || 'https://alphamath-vert.vercel.app';
+    return [
+      'Tantangan Duel Matematika 1v1 di AlphaMath!',
+      `Penantang: ${name} (${charLabel})`,
+      `Kode Room: ${code}`,
+      '',
+      'Cara ikut:',
+      `1. Buka ${url}`,
+      '2. Masuk ke menu Game → Tantangan 1v1',
+      `3. Masukkan kode ${code} untuk dapat 5 soal yang sama persis.`,
+      'Berani adu cepat?'
+    ].join('\n');
+  }
+
   async copyDuelCode() {
     const code = document.getElementById('duelCodeModalValue')?.textContent?.trim() || '';
+    const msg = this.buildDuelBroadcastText(code);
     try {
-      await navigator.clipboard.writeText(code);
+      await navigator.clipboard.writeText(msg);
       const copyBtn = document.getElementById('btnCopyDuelCode');
       if (copyBtn) copyBtn.textContent = 'Tersalin!';
-      this.showToast(`Kode room ${code} tersalin.`);
+      this.showToast('Pesan broadcast duel tersalin. Siap tempel ke chat!');
     } catch (_) {
       this.showToast(`Kode room: ${code}`);
     }
     this.audio.playClick();
+  }
+
+  async shareDuelBroadcast() {
+    const code = document.getElementById('duelCodeModalValue')?.textContent?.trim() || '';
+    const msg = this.buildDuelBroadcastText(code);
+    try {
+      if (navigator.share) {
+        await navigator.share({
+          title: `Duel AlphaMath Room ${code}`,
+          text: msg,
+          url: window.location.origin
+        });
+        return;
+      }
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+    await this.copyDuelCode();
   }
 
   createDuelRoom() {
@@ -1405,8 +1443,21 @@ class AlphaApp {
           ${window.renderDuelCharSvg(sess.myCharId, 92, myOutfit)}
         </div>
         <p style="font-size:0.9rem;font-weight:700;margin-top:0.2rem;">Room ${sess.duelCode} · Skormu ${score} vs ${sess.rivalCharName} ${rivalFinal}</p>
-        <p style="font-size:0.8rem;opacity:0.85;">${isWin ? 'Bagikan kode room ini untuk menantang teman lain!' : 'Coba lagi duelnya untuk mengalahkan lawan!'}</p>
+        <p style="font-size:0.8rem;opacity:0.85;">${isWin ? 'Bagikan hasil duelmu ke teman!' : 'Coba lagi duelnya untuk mengalahkan lawan!'}</p>
       </div>` : '';
+
+    let duelImgUrl = null;
+    if (sess.mode === 'duel' && this.cert.generateDuelResultDataUrl) {
+      const myCharObj = (window.ALPHAMATH_DUEL_CHARS || []).find(c => c.id === sess.myCharId);
+      duelImgUrl = this.cert.generateDuelResultDataUrl({
+        userName: this.storage.data.profile.name,
+        myCharName: myCharObj ? myCharObj.name : 'Alpha Owl',
+        myScore: score,
+        rivalName: sess.rivalCharName,
+        rivalScore: rivalFinal,
+        roomCode: sess.duelCode
+      });
+    }
 
     document.getElementById('modalSessionBody').innerHTML = `
       <div class="result-screen">
@@ -1425,6 +1476,15 @@ class AlphaApp {
         ${storageResult?.expResult?.leveledUp ? `
           <div style="background-color: var(--surface-yellow); color: var(--ink-yellow); border-radius: var(--radius-md); padding: 0.9rem; margin-bottom: 1.15rem;">
             <strong>Naik ke Level ${storageResult.expResult.newLevel}</strong> — Bingkai baru: ${storageResult.expResult.avatarFrame.name}
+          </div>` : ''}
+        ${duelImgUrl ? `
+          <div class="cert-preview-wrap">
+            <h4 style="margin-bottom: 0.7rem;">Kartu hasil duel</h4>
+            <img src="${duelImgUrl}" alt="Kartu hasil duel AlphaMath" class="cert-preview-img" />
+            <div class="cert-share-actions">
+              <button type="button" class="btn-primary" onclick="window.alphaApp.downloadDuelImg('${duelImgUrl}', '${sess.duelCode}')">Simpan gambar</button>
+              <button type="button" class="btn-secondary" onclick="window.alphaApp.shareDuelImg('${duelImgUrl}', '${sess.duelCode}', ${score}, '${sess.rivalCharName}', ${rivalFinal})">Share sosmed</button>
+            </div>
           </div>` : ''}
         ${certDataUrl ? `
           <div class="cert-preview-wrap">
@@ -1458,6 +1518,12 @@ class AlphaApp {
 
   downloadExamCert(url, id) { this.cert.downloadImage(url, `alphamath-level-${id}.png`); this.audio.playClick(); }
   shareExamCert(url, id, score) { this.cert.shareImage(url, `Hasil Ujian AlphaMath Level ${id}`, `Skor saya ${score}/100 di AlphaMath.`); this.audio.playClick(); }
+  downloadDuelImg(url, code) { this.cert.downloadImage(url, `alphamath-duel-${code}.png`); this.audio.playClick(); }
+  shareDuelImg(url, code, myScore, rivalName, rivalScore) {
+    const status = myScore > rivalScore ? `menang dari ${rivalName}` : (myScore === rivalScore ? `seri melawan ${rivalName}` : `kalah dari ${rivalName}`);
+    this.cert.shareImage(url, `Hasil Duel AlphaMath Room ${code}`, `Saya meraih ${myScore} poin (${status}) di Room ${code}! Berani coba di ${window.location.origin}?`);
+    this.audio.playClick();
+  }
 
   closeSessionModal() {
     this.stopExamTimer();

@@ -840,7 +840,23 @@ class AlphaApp {
     box.scrollTop = box.scrollHeight;
     this.audio.playClick();
 
-    // Try Gemini cloud tutor via /api/tutor when online & daily quota remains
+    // 1. LOCAL-FIRST (0 tokens!): handles arithmetic, %, !, linear, Pythagoras, derivatives, formulas & funny non-math excuses
+    const localRes = this.tutor.solve(text, tier);
+    const el = document.getElementById(loadingId);
+
+    if (!localRes.honestNote) {
+      if (el) {
+        el.innerHTML = `
+          <strong>${localRes.title}</strong>
+          <ul>${localRes.steps.map(s => `<li>${this.escapeHtml(s)}</li>`).join('')}</ul>
+          ${localRes.answer ? `<p style="margin-top: 0.45rem; font-weight: 800;">${this.escapeHtml(localRes.answer)}</p>` : ''}
+        `;
+      }
+      box.scrollTop = box.scrollHeight;
+      return;
+    }
+
+    // 2. Call Gemini Flash (/api/tutor) ONLY for complex/word-problem math that local solver can't handle
     const quota = this.getTutorQuota();
     if (navigator.onLine && quota.remaining > 0) {
       try {
@@ -853,9 +869,8 @@ class AlphaApp {
           const data = await resp.json();
           if (data.reply) {
             this.consumeTutorQuota();
-            const el = document.getElementById(loadingId);
             if (el) {
-              el.innerHTML = `<strong>Alpha Owl (${tier})</strong><p style="margin-top:0.35rem;white-space:pre-line;">${this.escapeHtml(data.reply)}</p>`;
+              el.innerHTML = `<strong>Alpha Owl AI (${tier})</strong><p style="margin-top:0.35rem;white-space:pre-line;">${this.escapeHtml(data.reply)}</p>`;
             }
             box.scrollTop = box.scrollHeight;
             return;
@@ -864,18 +879,15 @@ class AlphaApp {
       } catch (_) {}
     }
 
-    // Seamless local fallback with expanded solver + funny non-math excuses
-    const res = this.tutor.solve(text, tier);
-    const el = document.getElementById(loadingId);
+    // 3. Fallback if offline / quota exhausted / GEMINI_API_KEY not configured
     if (el) {
       const limitNote = quota.remaining === 0
         ? `<div class="tutor-honest-note">Kuota AI cloud hari ini (20/20) sudah terpakai. Reset pukul 00:00 — mode lokal tetap aktif gratis!</div>`
         : '';
       el.innerHTML = `
-        <strong>${res.title}</strong>
-        <ul>${res.steps.map(s => `<li>${this.escapeHtml(s)}</li>`).join('')}</ul>
-        ${res.answer ? `<p style="margin-top: 0.45rem; font-weight: 800;">${this.escapeHtml(res.answer)}</p>` : ''}
-        ${limitNote || (res.honestNote ? `<div class="tutor-honest-note">${res.honestNote}</div>` : '')}
+        <strong>${localRes.title}</strong>
+        <ul>${localRes.steps.map(s => `<li>${this.escapeHtml(s)}</li>`).join('')}</ul>
+        ${limitNote || (localRes.honestNote ? `<div class="tutor-honest-note">${localRes.honestNote}</div>` : '')}
       `;
     }
     box.scrollTop = box.scrollHeight;

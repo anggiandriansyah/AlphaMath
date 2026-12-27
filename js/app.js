@@ -217,6 +217,7 @@ class AlphaApp {
         if (this.activeSession) this.closeSessionModal();
         this.closeDetailModal();
         this.closeOnboardingModal();
+        this.closeDuelCodeModal();
       }
     });
 
@@ -757,7 +758,7 @@ class AlphaApp {
     if (el) {
       this.storage.saveNote(levelId, el.value);
       this.audio.playClick();
-      alert('Catatan tersimpan di perangkat Anda.');
+      this.showToast('Catatan tersimpan di perangkat.');
     }
   }
 
@@ -962,12 +963,48 @@ class AlphaApp {
     this.audio.playClick();
   }
 
+  showToast(message, type = 'success') {
+    const el = document.getElementById('alphaToast');
+    if (!el) return;
+    el.textContent = message;
+    el.className = `alpha-toast ${type} show`;
+    if (this.toastTimer) clearTimeout(this.toastTimer);
+    this.toastTimer = setTimeout(() => { el.classList.remove('show'); }, 2700);
+  }
+
+  openDuelCodeModal(code) {
+    const modal = document.getElementById('duelCodeModal');
+    const val = document.getElementById('duelCodeModalValue');
+    const copyBtn = document.getElementById('btnCopyDuelCode');
+    if (val) val.textContent = code;
+    if (copyBtn) copyBtn.textContent = 'Salin kode';
+    if (modal) modal.style.display = 'flex';
+  }
+
+  closeDuelCodeModal() {
+    const modal = document.getElementById('duelCodeModal');
+    if (modal) modal.style.display = 'none';
+  }
+
+  async copyDuelCode() {
+    const code = document.getElementById('duelCodeModalValue')?.textContent?.trim() || '';
+    try {
+      await navigator.clipboard.writeText(code);
+      const copyBtn = document.getElementById('btnCopyDuelCode');
+      if (copyBtn) copyBtn.textContent = 'Tersalin!';
+      this.showToast(`Kode room ${code} tersalin.`);
+    } catch (_) {
+      this.showToast(`Kode room: ${code}`);
+    }
+    this.audio.playClick();
+  }
+
   createDuelRoom() {
     const code = String(Math.floor(100000 + Math.random() * 900000));
     const input = document.getElementById('duelCodeInput');
     if (input) input.value = code;
     this.audio.playClick();
-    alert(`Kode room duel Anda: ${code}\nBagikan kode ini ke teman agar dapat 5 soal yang sama persis.`);
+    this.openDuelCodeModal(code);
   }
 
   startDuelRoom() {
@@ -1007,10 +1044,10 @@ class AlphaApp {
     const level = this.curriculum.find(l => l.id === parseInt(levelId, 10));
     if (!level) return;
     const state = this.storage.getLevelState(level.id);
-    if (!state.unlocked) { alert("Level ini masih terkunci. Selesaikan ujian level sebelumnya terlebih dahulu."); return; }
+    if (!state.unlocked) { this.showToast('Level ini masih terkunci. Selesaikan ujian level sebelumnya.', 'error'); return; }
     if (mode === 'exam') {
-      if (state.practiceScore < level.requiredPracticeScore) { alert(`Capai nilai latihan minimal ${level.requiredPracticeScore} terlebih dahulu.`); return; }
-      if (state.examCompleted) { alert("Ujian level ini sudah diselesaikan (hanya 1 kali)."); return; }
+      if (state.practiceScore < level.requiredPracticeScore) { this.showToast(`Capai nilai latihan minimal ${level.requiredPracticeScore} dulu.`, 'error'); return; }
+      if (state.examCompleted) { this.showToast('Ujian level ini sudah selesai (1 kali).', 'error'); return; }
     }
 
     if (!this.audio.isMusicPlaying) {
@@ -1129,7 +1166,7 @@ class AlphaApp {
       this.updateTimerDisplay();
       if (this.timerSecondsRemaining <= 0) {
         this.stopExamTimer();
-        alert("Waktu ujian habis. Jawaban dikumpulkan otomatis.");
+        this.showToast('Waktu habis. Jawaban dikumpulkan otomatis.', 'error');
         this.submitSession();
       }
     }, 1000);
@@ -1505,7 +1542,7 @@ class AlphaApp {
     this.renderDailyTracker();
     this.updateCloudAccountUI();
     this.audio.playCorrect();
-    alert('Profil tersimpan.');
+    this.showToast('Profil tersimpan.');
   }
 
   selectAvatarSymbol(symbol) {
@@ -1610,11 +1647,11 @@ class AlphaApp {
   saveParentPin() {
     const pin = document.getElementById('parentPinInput')?.value || '';
     if (pin && pin.length !== 4) {
-      alert('PIN harus tepat 4 angka (atau kosongkan untuk menonaktifkan).');
+      this.showToast('PIN harus tepat 4 angka.', 'error');
       return;
     }
     this.storage.setParentPin(pin);
-    alert(pin ? 'PIN kontrol orang tua disimpan.' : 'PIN dinonaktifkan.');
+    this.showToast(pin ? 'PIN orang tua disimpan.' : 'PIN dinonaktifkan.');
   }
 
   confirmResetData() {

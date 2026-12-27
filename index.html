@@ -658,6 +658,26 @@
         </div>
       </div>
     </div>
+    <!-- DUEL ROOM CODE MODAL (Replaces native alert()) -->
+    <div id="duelCodeModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="duelCodeTitle" style="display: none;">
+      <div class="modal-box" style="max-width: 420px; position: relative;">
+        <button type="button" class="modal-close-btn" onclick="window.alphaApp.closeDuelCodeModal()" aria-label="Tutup kode room" style="position: absolute; top: 0.8rem; right: 0.8rem;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+        <div class="modal-body" style="padding: 1.5rem; text-align: center;">
+          <h2 id="duelCodeTitle" style="font-size: 1.3rem;">Kode Room Duel Siap</h2>
+          <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.25rem;">Bagikan kode ini ke teman agar dapat 5 soal yang sama persis.</p>
+          <div id="duelCodeModalValue" class="duel-code-display">000000</div>
+          <div style="display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap;">
+            <button type="button" class="btn-secondary" id="btnCopyDuelCode" onclick="window.alphaApp.copyDuelCode()">Salin kode</button>
+            <button type="button" class="btn-primary" onclick="window.alphaApp.closeDuelCodeModal(); window.alphaApp.startDuelRoom()">Mulai duel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Custom Brand Toast Notification -->
+    <div id="alphaToast" class="alpha-toast" role="status" aria-live="polite"></div>
   </div>
 
   <!-- Scripts -->

@@ -2367,3 +2367,65 @@ html[data-font-size="large"] body {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-4px); }
 }
+
+/* --- CUSTOM TOAST & DUEL CODE MODAL (Replaces ugly native alert()) --- */
+.alpha-toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  background-color: var(--surface-primary);
+  color: var(--surface-primary-ink);
+  border: 2px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  padding: 0.7rem 1.2rem;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  z-index: 250;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: var(--shadow-modal);
+  transition: opacity 180ms ease, transform 180ms ease;
+  max-width: min(92vw, 440px);
+  text-align: center;
+}
+
+.alpha-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.alpha-toast.error {
+  background-color: var(--surface-danger);
+  color: var(--ink-danger);
+  border-color: var(--ink-danger);
+}
+
+.alpha-toast.success {
+  background-color: var(--surface-mint);
+  color: var(--ink-mint);
+  border-color: var(--ink-mint);
+}
+
+.duel-code-display {
+  font-family: var(--font-display);
+  font-size: 2.35rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-align: center;
+  background-color: var(--surface-yellow);
+  color: var(--ink-yellow);
+  border: 2px dashed rgba(36, 29, 8, 0.35);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  margin: 0.85rem 0;
+  font-variant-numeric: tabular-nums;
+  user-select: all;
+}
+
+@media (max-width: 720px) {
+  .alpha-toast {
+    bottom: 5rem;
+  }
+}

@@ -242,14 +242,53 @@ class AlphaGames {
 
 window.alphaGames = new AlphaGames();
 
-/* --- ALPHA OWL OUTFITS (Unlocked by Total EXP) --- */
+/* --- MIXED CHARACTER OUTFITS (Unlocked by Total EXP across Owl, Cat, Fox, Frog) --- */
 window.ALPHAMATH_OWL_OUTFITS = [
-  { id: 'none', name: 'Alpha Polos', minExp: 0, desc: 'Tampilan asli Alpha Owl.' },
-  { id: 'glasses', name: 'Kacamata Pintar', minExp: 100, desc: 'Terbuka saat mencapai 100 EXP.' },
-  { id: 'scarf', name: 'Syal Hangat', minExp: 300, desc: 'Terbuka saat mencapai 300 EXP.' },
-  { id: 'gradcap', name: 'Topi Toga', minExp: 600, desc: 'Terbuka saat mencapai 600 EXP.' },
-  { id: 'crown', name: 'Mahkota Alpha', minExp: 1000, desc: 'Terbuka saat mencapai 1.000 EXP.' }
+  { id: 'none', charId: 'owl', name: 'Alpha Owl · Polos', minExp: 0, outfit: 'none' },
+  { id: 'owl-glasses', charId: 'owl', name: 'Alpha Owl · Kacamata', minExp: 100, outfit: 'glasses' },
+  { id: 'cat-scarf', charId: 'cat', name: 'Mochi Cat · Syal', minExp: 250, outfit: 'scarf' },
+  { id: 'fox-gradcap', charId: 'fox', name: 'Berry Fox · Toga', minExp: 450, outfit: 'gradcap' },
+  { id: 'frog-glasses', charId: 'frog', name: 'Matcha Frog · Kacamata', minExp: 700, outfit: 'glasses' },
+  { id: 'owl-crown', charId: 'owl', name: 'Alpha Owl · Mahkota', minExp: 1000, outfit: 'crown' }
 ];
+
+window.getOutfitOverlaySvg = function(outfitId = 'none', charId = 'owl') {
+  if (outfitId === 'glasses') {
+    if (charId === 'frog') {
+      return `
+        <circle cx="68" cy="68" r="18" fill="none" stroke="#B84A27" stroke-width="5"/>
+        <circle cx="132" cy="68" r="18" fill="none" stroke="#B84A27" stroke-width="5"/>
+        <path d="M86 68 Q100 60 114 68" stroke="#B84A27" stroke-width="4.5" fill="none"/>
+      `;
+    }
+    return `
+      <circle cx="76" cy="96" r="21" fill="none" stroke="#B84A27" stroke-width="5"/>
+      <circle cx="124" cy="96" r="21" fill="none" stroke="#B84A27" stroke-width="5"/>
+      <path d="M97 96 Q100 90 103 96" stroke="#B84A27" stroke-width="4" fill="none"/>
+    `;
+  }
+  if (outfitId === 'scarf') {
+    return `
+      <path d="M56 128 Q100 146 144 128 L140 144 Q100 160 60 144 Z" fill="#B84A27" stroke="#2B3A2E" stroke-width="3.5"/>
+      <path d="M118 140 L130 166 L114 164 L108 142 Z" fill="#B84A27" stroke="#2B3A2E" stroke-width="3"/>
+    `;
+  }
+  if (outfitId === 'gradcap') {
+    return `
+      <polygon points="100,22 150,44 100,60 50,44" fill="#2B3A2E" stroke="#F4D35E" stroke-width="3"/>
+      <rect x="76" y="52" width="48" height="12" rx="4" fill="#2B3A2E"/>
+      <line x1="148" y1="45" x2="154" y2="72" stroke="#F4D35E" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="154" cy="74" r="4.5" fill="#F4D35E"/>
+    `;
+  }
+  if (outfitId === 'crown') {
+    return `
+      <path d="M64 60 L72 30 L88 48 L100 24 L112 48 L128 30 L136 60 Z" fill="#F4D35E" stroke="#2B3A2E" stroke-width="3.5" stroke-linejoin="round"/>
+      <circle cx="100" cy="48" r="4" fill="#B84A27"/>
+    `;
+  }
+  return '';
+};
 
 window.renderAlphaOwlSvg = function(outfitId = 'none', size = 84) {
   let accessory = '';
@@ -362,6 +401,7 @@ window.ALPHAMATH_DUEL_CHARS = [
 
 window.renderDuelCharSvg = function(charId = 'owl', size = 84, owlOutfit = 'none') {
   if (charId === 'owl') return window.renderAlphaOwlSvg(owlOutfit, size);
+  const extra = window.getOutfitOverlaySvg ? window.getOutfitOverlaySvg(owlOutfit, charId) : '';
 
   if (charId === 'cat') {
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="${size}" height="${size}" role="img" aria-label="Mochi Cat">
@@ -383,6 +423,7 @@ window.renderDuelCharSvg = function(charId = 'owl', size = 84, owlOutfit = 'none
       <path d="M90 128 Q95 134 100 128 Q105 134 110 128" fill="none" stroke="#2B3A2E" stroke-width="3.5" stroke-linecap="round"/>
       <line x1="34" y1="112" x2="54" y2="115" stroke="#2B3A2E" stroke-width="3.5" stroke-linecap="round"/>
       <line x1="146" y1="115" x2="166" y2="112" stroke="#2B3A2E" stroke-width="3.5" stroke-linecap="round"/>
+      ${extra}
     </svg>`;
   }
 
@@ -405,6 +446,7 @@ window.renderDuelCharSvg = function(charId = 'owl', size = 84, owlOutfit = 'none
       <circle cx="122" cy="106" r="2.5" fill="#FFFFFF"/>
       <ellipse cx="100" cy="134" rx="10" ry="7" fill="#2B3A2E"/>
       <path d="M90 146 Q100 153 110 146" fill="none" stroke="#2B3A2E" stroke-width="3.5" stroke-linecap="round"/>
+      ${extra}
     </svg>`;
   }
 
@@ -470,6 +512,7 @@ window.renderDuelCharSvg = function(charId = 'owl', size = 84, owlOutfit = 'none
     <ellipse cx="62" cy="118" rx="9" ry="5.5" fill="#FF8FA3"/>
     <ellipse cx="138" cy="118" rx="9" ry="5.5" fill="#FF8FA3"/>
     <path d="M84 126 Q100 138 116 126" fill="none" stroke="#2B3A2E" stroke-width="4.5" stroke-linecap="round"/>
+    ${extra}
   </svg>`;
 };
 

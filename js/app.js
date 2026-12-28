@@ -1039,12 +1039,11 @@ class AlphaApp {
     const owned = this.storage.data.profile.ownedChars || ['owl', 'cat', 'fox', 'frog'];
     const chosen = this.storage.data.profile.duelChar || 'owl';
     const outfit = this.storage.data.profile.owlOutfit || 'none';
-    // Shuffle owned character display order so it's not always Alpha Owl first
+    // Keep character positions fixed (stay) so clicking never rearranges cards
     const available = window.ALPHAMATH_DUEL_CHARS.filter(c => owned.includes(c.id));
-    const shuffled = [...available].sort(() => Math.random() - 0.5);
-    el.innerHTML = shuffled.map(c => `
+    el.innerHTML = available.map(c => `
       <button type="button" class="duel-char-card ${chosen === c.id ? 'selected' : ''}" onclick="window.alphaApp.selectDuelChar('${c.id}')">
-        ${window.renderDuelCharSvg(c.id, 62, outfit)}
+        ${window.renderDuelCharSvg(c.id, 62, c.id === chosen ? outfit : 'none')}
         <strong>${c.name}</strong>
         <span>${chosen === c.id ? 'Dipilih' : c.tag}</span>
       </button>
@@ -2058,21 +2057,26 @@ class AlphaApp {
     if (!grid || !window.ALPHAMATH_OWL_OUTFITS) return;
     const totalExp = this.storage.data.profile.totalExp || 0;
     const active = this.storage.data.profile.owlOutfit || 'none';
+    const activeChar = this.storage.data.profile.duelChar || 'owl';
     grid.innerHTML = window.ALPHAMATH_OWL_OUTFITS.map(o => {
       const unlocked = totalExp >= o.minExp;
-      const isActive = active === o.id;
+      const charId = o.charId || 'owl';
+      const outfitKey = o.outfit || o.id;
+      const isActive = (active === o.id) || (active === outfitKey && activeChar === charId);
       return `<div class="outfit-card ${isActive ? 'active' : ''}">
-        ${window.renderAlphaOwlSvg(o.id, 66)}
-        <strong style="font-size:0.86rem;">${o.name}</strong>
+        ${window.renderDuelCharSvg(charId, 68, outfitKey)}
+        <strong style="font-size:0.84rem;">${o.name}</strong>
         <p>${unlocked ? 'Terbuka' : `${o.minExp} EXP`}</p>
-        <button type="button" class="btn-secondary" style="min-height:34px;padding:0.2rem 0.65rem;font-size:0.78rem;" ${!unlocked ? 'disabled' : ''} onclick="window.alphaApp.selectOwlOutfit('${o.id}')">${isActive ? 'Dipakai' : (unlocked ? 'Pakai' : 'Terkunci')}</button>
+        <button type="button" class="btn-secondary" style="min-height:34px;padding:0.2rem 0.65rem;font-size:0.78rem;" ${!unlocked ? 'disabled' : ''} onclick="window.alphaApp.selectOwlOutfit('${o.id}', '${charId}', '${outfitKey}')">${isActive ? 'Dipakai' : (unlocked ? 'Pakai' : 'Terkunci')}</button>
       </div>`;
     }).join('');
   }
 
-  selectOwlOutfit(outfitId) {
-    this.storage.setOwlOutfit(outfitId);
+  selectOwlOutfit(outfitId, charId = 'owl', outfitKey = 'none') {
+    this.storage.setOwlOutfit(outfitKey || outfitId);
+    this.storage.setDuelChar(charId);
     this.renderOwlOutfits();
+    this.renderDuelCharPicker();
     this.audio.playClick();
   }
 

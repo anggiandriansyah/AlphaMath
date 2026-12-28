@@ -1,7 +1,7 @@
 /**
  * AlphaMath Service Worker (Offline-First App Shell)
  */
-const CACHE_NAME = 'alphamath-pwa-v21';
+const CACHE_NAME = 'alphamath-pwa-v22';
 const APP_SHELL = [
   '/',
   '/index.html',

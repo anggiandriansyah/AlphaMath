@@ -461,16 +461,10 @@ class AlphaApp {
   updateCloudAccountUI() {
     const authBtn = document.getElementById('btnProfileAuth');
     const logoutBtn = document.getElementById('btnProfileLogout');
-    const statusEl = document.getElementById('profileCloudStatus');
     const isLoggedIn = Boolean(this.cloud && this.cloud.user);
 
     if (authBtn) authBtn.style.display = isLoggedIn ? 'none' : 'inline-flex';
     if (logoutBtn) logoutBtn.style.display = isLoggedIn ? 'inline-flex' : 'none';
-    if (statusEl) {
-      statusEl.textContent = isLoggedIn
-        ? `Akun online: @${this.cloud.username || 'user'} (tersinkron ke Supabase)`
-        : 'Mode tamu (tersimpan lokal di perangkat)';
-    }
   }
 
   closeOnboardingModal() {

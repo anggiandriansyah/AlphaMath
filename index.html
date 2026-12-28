@@ -313,6 +313,7 @@
 
         <div class="subtabs-row" role="tablist">
           <button type="button" class="subtab-btn active" data-game-tab="play">Mini Games</button>
+          <button type="button" class="subtab-btn" data-game-tab="shop">Toko Koin</button>
           <button type="button" class="subtab-btn" data-game-tab="leaderboard">Leaderboard</button>
         </div>
 
@@ -348,6 +349,20 @@
           </div>
           <div class="game-grid" id="gameCardsGrid"></div>
           <div id="activeGameStage" style="display: none;"></div>
+        </div>
+
+        <div id="game-panel-shop" style="display: none;">
+          <div class="duel-panel" style="margin-bottom: 1rem;">
+            <div>
+              <h3 style="font-size: 1.1rem;">Toko Koin Alpha</h3>
+              <p style="font-size: 0.86rem;">Kumpulkan koin dari Latihan, Ujian, Kuis Harian, Mini Games, dan Duel untuk membuka karakter atau Pelindung Streak.</p>
+            </div>
+            <div style="text-align: right;">
+              <span style="display:block;font-size:0.74rem;font-weight:700;color:#5C4308;">Saldo koin</span>
+              <strong id="shopCoinBalance" style="font-family:var(--font-display);font-size:1.75rem;color:#241D08;">60 Koin</strong>
+            </div>
+          </div>
+          <div id="shopItemsGrid" class="game-grid"></div>
         </div>
 
         <div id="game-panel-leaderboard" style="display: none;">

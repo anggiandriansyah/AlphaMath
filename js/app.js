@@ -322,12 +322,16 @@ class AlphaApp {
     if (this.currentTab !== 'game') this.switchTab('game');
     document.querySelectorAll('[data-game-tab]').forEach(b => b.classList.toggle('active', b.dataset.gameTab === sub));
     document.getElementById('game-panel-play').style.display = sub === 'play' ? 'block' : 'none';
+    const shopEl = document.getElementById('game-panel-shop');
+    if (shopEl) shopEl.style.display = sub === 'shop' ? 'block' : 'none';
     document.getElementById('game-panel-leaderboard').style.display = sub === 'leaderboard' ? 'block' : 'none';
     if (sub === 'leaderboard') {
       if (!navigator.onLine) {
         this.showToast('Leaderboard memerlukan koneksi internet.', 'error');
       }
       this.renderLeaderboardTable('daily');
+    } else if (sub === 'shop') {
+      this.renderShop();
     } else this.renderGameCenter();
   }
 
@@ -1000,7 +1004,9 @@ class AlphaApp {
     const score = this.games.score;
     this.games.stop();
     const exp = Math.min(80, Math.max(10, Math.round(score * 0.6)));
+    const coinReward = Math.min(35, Math.max(10, Math.round(score * 0.3)));
     this.storage.recordGameResult(kind, score, exp);
+    if (this.storage.addCoins) this.storage.addCoins(coinReward);
     this.renderHeader();
     this.renderDailyTracker();
     this.renderGameCenter();
@@ -1027,19 +1033,72 @@ class AlphaApp {
     `).join('');
   }
 
-  // --- DUEL 1V1 CHARACTER PICKER & VS ARENA ---
+  // --- DUEL 1V1 CHARACTER PICKER & SHOP ---
   renderDuelCharPicker() {
     const el = document.getElementById('duelCharPicker');
     if (!el || !window.ALPHAMATH_DUEL_CHARS) return;
+    const owned = this.storage.data.profile.ownedChars || ['owl', 'cat', 'fox', 'frog'];
     const chosen = this.storage.data.profile.duelChar || 'owl';
     const outfit = this.storage.data.profile.owlOutfit || 'none';
-    el.innerHTML = window.ALPHAMATH_DUEL_CHARS.map(c => `
+    // Shuffle owned character display order so it's not always Alpha Owl first
+    const available = window.ALPHAMATH_DUEL_CHARS.filter(c => owned.includes(c.id));
+    const shuffled = [...available].sort(() => Math.random() - 0.5);
+    el.innerHTML = shuffled.map(c => `
       <button type="button" class="duel-char-card ${chosen === c.id ? 'selected' : ''}" onclick="window.alphaApp.selectDuelChar('${c.id}')">
         ${window.renderDuelCharSvg(c.id, 62, outfit)}
         <strong>${c.name}</strong>
         <span>${chosen === c.id ? 'Dipilih' : c.tag}</span>
       </button>
     `).join('');
+  }
+
+  renderShop() {
+    const balEl = document.getElementById('shopCoinBalance');
+    const grid = document.getElementById('shopItemsGrid');
+    if (!grid) return;
+    const coins = this.storage.data.profile.coins || 0;
+    const owned = this.storage.data.profile.ownedChars || ['owl', 'cat', 'fox', 'frog'];
+    const freezes = this.storage.data.profile.streakFreezes || 0;
+    if (balEl) balEl.textContent = `${coins} Koin`;
+
+    const shopChars = (window.ALPHAMATH_DUEL_CHARS || []).filter(c => c.price > 0);
+    const charCards = shopChars.map(c => {
+      const hasIt = owned.includes(c.id);
+      return `<div class="game-card" style="align-items:center;text-align:center;">
+        ${window.renderDuelCharSvg(c.id, 84, 'none')}
+        <div>
+          <h3>${c.name}</h3>
+          <p style="font-size:0.84rem;color:var(--text-muted);">${c.desc}</p>
+        </div>
+        <button type="button" class="${hasIt ? 'btn-secondary' : 'btn-primary'}" ${hasIt ? 'disabled' : ''} onclick="window.alphaApp.buyItem('${c.id}', ${c.price}, 'char')">
+          ${hasIt ? 'Sudah dimiliki' : `Beli · ${c.price} Koin`}
+        </button>
+      </div>`;
+    }).join('');
+
+    const freezeCard = `<div class="game-card" style="align-items:center;text-align:center;">
+      <div style="width:84px;height:84px;border-radius:24px;background:var(--surface-blue);color:var(--ink-blue);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;font-size:1.5rem;">+1</div>
+      <div>
+        <h3>Pelindung Streak</h3>
+        <p style="font-size:0.84rem;color:var(--text-muted);">Menyelamatkan streak 1 hari jika lupa belajar. Dimiliki: <strong>${freezes}</strong></p>
+      </div>
+      <button type="button" class="btn-primary" onclick="window.alphaApp.buyItem('freeze', 120, 'freeze')">Beli · 120 Koin</button>
+    </div>`;
+
+    grid.innerHTML = charCards + freezeCard;
+  }
+
+  buyItem(itemId, cost, type) {
+    const res = this.storage.buyShopItem(itemId, cost, type);
+    if (!res.ok) {
+      this.showToast(res.reason, 'error');
+      this.audio.playIncorrect();
+      return;
+    }
+    this.audio.playLevelUp();
+    this.showToast(type === 'char' ? 'Karakter baru berhasil dibeli!' : 'Pelindung Streak ditambahkan!');
+    this.renderShop();
+    this.renderDuelCharPicker();
   }
 
   selectDuelChar(charId) {
@@ -1586,6 +1645,13 @@ class AlphaApp {
     const score = sess.mode === 'duel' ? sess.myScore : Math.round((correctCount / sess.questions.length) * 100);
     const durationSeconds = Math.round((Date.now() - sess.startTime) / 1000);
     const expEarned = sess.mode === 'practice' ? Math.round(25 + (score / 100) * 35) : Math.round(60 + (score / 100) * 90);
+    // Reward Alpha Coins across ALL learning & duel modes (no pay-to-win)
+    let coinsEarned = 15;
+    if (sess.mode === 'practice') coinsEarned = score >= 75 ? 30 : 15;
+    else if (sess.mode === 'exam') coinsEarned = score >= 70 ? 80 : 25;
+    else if (sess.mode === 'daily-quiz') coinsEarned = score >= 60 ? 60 : 20;
+    else if (sess.mode === 'duel') coinsEarned = score > (sess.rivalScore || 0) ? 40 : 15;
+    if (this.storage.addCoins) this.storage.addCoins(coinsEarned);
 
     let storageResult = null;
     if (sess.mode === 'practice') storageResult = this.storage.recordPracticeResult(sess.levelId, score, expEarned, durationSeconds);

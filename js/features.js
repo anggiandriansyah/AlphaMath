@@ -352,10 +352,12 @@ window.generateDuelQuestions = function(roomCode) {
 
 /* --- DUEL 1V1 CHARACTERS (Matcha & Peach SVG Mascots) --- */
 window.ALPHAMATH_DUEL_CHARS = [
-  { id: 'owl', name: 'Alpha Owl', tag: 'Penjelajah', desc: 'Memakai outfit Alpha Owl pilihanmu.' },
-  { id: 'cat', name: 'Mochi Cat', tag: 'Cerdik', desc: 'Kucing krem berkacamata yang teliti.' },
-  { id: 'fox', name: 'Berry Fox', tag: 'Cepat', desc: 'Rubah lincah ber-bandana madu.' },
-  { id: 'frog', name: 'Matcha Frog', tag: 'Fokus', desc: 'Katak kalem pemakai ikat bintang.' }
+  { id: 'owl', name: 'Alpha Owl', tag: 'Penjelajah', desc: 'Memakai outfit Alpha Owl pilihanmu.', price: 0 },
+  { id: 'cat', name: 'Mochi Cat', tag: 'Cerdik', desc: 'Kucing krem berkacamata yang teliti.', price: 0 },
+  { id: 'fox', name: 'Berry Fox', tag: 'Cepat', desc: 'Rubah lincah ber-bandana madu.', price: 0 },
+  { id: 'frog', name: 'Matcha Frog', tag: 'Fokus', desc: 'Katak kalem pemakai ikat bintang.', price: 0 },
+  { id: 'bunny', name: 'Sky Bunny', tag: 'Eksklusif', desc: 'Kelinci biru langit yang gesit.', price: 150 },
+  { id: 'bear', name: 'Honey Bear', tag: 'Eksklusif', desc: 'Beruang madu tenang dan kuat.', price: 220 }
 ];
 
 window.renderDuelCharSvg = function(charId = 'owl', size = 84, owlOutfit = 'none') {
@@ -403,6 +405,45 @@ window.renderDuelCharSvg = function(charId = 'owl', size = 84, owlOutfit = 'none
       <circle cx="122" cy="106" r="2.5" fill="#FFFFFF"/>
       <ellipse cx="100" cy="134" rx="10" ry="7" fill="#2B3A2E"/>
       <path d="M90 146 Q100 153 110 146" fill="none" stroke="#2B3A2E" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>`;
+  }
+
+  if (charId === 'bunny') {
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="${size}" height="${size}" role="img" aria-label="Sky Bunny">
+      <rect x="12" y="12" width="176" height="176" rx="52" fill="#DCEEF8"/>
+      <rect x="12" y="12" width="176" height="176" rx="52" fill="none" stroke="#1D4A6B" stroke-width="5"/>
+      <ellipse cx="76" cy="56" rx="15" ry="34" transform="rotate(-10 76 56)" fill="#FEFCF6" stroke="#2B3A2E" stroke-width="5"/>
+      <ellipse cx="124" cy="56" rx="15" ry="34" transform="rotate(10 124 56)" fill="#FEFCF6" stroke="#2B3A2E" stroke-width="5"/>
+      <ellipse cx="76" cy="58" rx="7" ry="20" transform="rotate(-10 76 58)" fill="#FF8FA3"/>
+      <ellipse cx="124" cy="58" rx="7" ry="20" transform="rotate(10 124 58)" fill="#FF8FA3"/>
+      <ellipse cx="100" cy="122" rx="52" ry="44" fill="#FEFCF6" stroke="#2B3A2E" stroke-width="5"/>
+      <circle cx="80" cy="116" r="6" fill="#2B3A2E"/>
+      <circle cx="120" cy="116" r="6" fill="#2B3A2E"/>
+      <circle cx="78" cy="114" r="2.2" fill="#FFFFFF"/>
+      <circle cx="118" cy="114" r="2.2" fill="#FFFFFF"/>
+      <ellipse cx="64" cy="130" rx="8" ry="5" fill="#FF8FA3"/>
+      <ellipse cx="136" cy="130" rx="8" ry="5" fill="#FF8FA3"/>
+      <path d="M94 128 L106 128 L100 135 Z" fill="#FF8FA3"/>
+      <path d="M92 140 Q100 146 108 140" fill="none" stroke="#2B3A2E" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>`;
+  }
+
+  if (charId === 'bear') {
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="${size}" height="${size}" role="img" aria-label="Honey Bear">
+      <rect x="12" y="12" width="176" height="176" rx="52" fill="#F4D35E"/>
+      <rect x="12" y="12" width="176" height="176" rx="52" fill="none" stroke="#5C4308" stroke-width="5"/>
+      <circle cx="56" cy="64" r="22" fill="#8C5A3C" stroke="#2B3A2E" stroke-width="5"/>
+      <circle cx="144" cy="64" r="22" fill="#8C5A3C" stroke="#2B3A2E" stroke-width="5"/>
+      <circle cx="56" cy="64" r="10" fill="#FDE7DF"/>
+      <circle cx="144" cy="64" r="10" fill="#FDE7DF"/>
+      <ellipse cx="100" cy="114" rx="56" ry="50" fill="#8C5A3C" stroke="#2B3A2E" stroke-width="5"/>
+      <ellipse cx="100" cy="132" rx="28" ry="20" fill="#FDE7DF"/>
+      <circle cx="78" cy="104" r="6.5" fill="#2B3A2E"/>
+      <circle cx="122" cy="104" r="6.5" fill="#2B3A2E"/>
+      <circle cx="76" cy="102" r="2.2" fill="#FFFFFF"/>
+      <circle cx="120" cy="102" r="2.2" fill="#FFFFFF"/>
+      <ellipse cx="100" cy="126" rx="10" ry="7" fill="#2B3A2E"/>
+      <path d="M90 138 Q100 144 110 138" fill="none" stroke="#2B3A2E" stroke-width="3.5" stroke-linecap="round"/>
     </svg>`;
   }
 

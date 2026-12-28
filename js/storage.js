@@ -24,6 +24,9 @@ class AlphaStorage {
         level: 1,
         currentExp: 0,
         totalExp: 0,
+        coins: 60,
+        streakFreezes: 0,
+        ownedChars: ['owl', 'cat', 'fox', 'frog'],
         avatarIcon: 'sigma',
         owlOutfit: 'none',
         duelChar: 'owl',
@@ -74,6 +77,9 @@ class AlphaStorage {
     if (typeof parsed.onboardingCompleted !== 'boolean') parsed.onboardingCompleted = false;
     parsed.preferences = { ...def.preferences, ...(parsed.preferences || {}) };
     parsed.profile = { ...def.profile, ...(parsed.profile || {}) };
+    if (typeof parsed.profile.coins !== 'number') parsed.profile.coins = 60;
+    if (typeof parsed.profile.streakFreezes !== 'number') parsed.profile.streakFreezes = 0;
+    if (!Array.isArray(parsed.profile.ownedChars)) parsed.profile.ownedChars = ['owl', 'cat', 'fox', 'frog'];
     parsed.dailyTarget = { ...def.dailyTarget, ...(parsed.dailyTarget || {}) };
     parsed.levelProgress = parsed.levelProgress || def.levelProgress;
     if (!parsed.lastVisitedLevelId) parsed.lastVisitedLevelId = 1;
@@ -127,7 +133,11 @@ class AlphaStorage {
       if (diffDays === 1 && data.dailyTarget.targetReached) {
         data.dailyTarget.streakDays += 1;
       } else if (diffDays > 1) {
-        data.dailyTarget.streakDays = 1;
+        if ((data.profile.streakFreezes || 0) > 0) {
+          data.profile.streakFreezes -= 1;
+        } else {
+          data.dailyTarget.streakDays = 1;
+        }
       }
 
       data.dailyTarget.todayExp = 0;
@@ -492,6 +502,33 @@ class AlphaStorage {
   setOwlOutfit(outfitId) {
     this.data.profile.owlOutfit = outfitId;
     this.saveData();
+  }
+
+  addCoins(amount) {
+    this.data.profile.coins = Math.max(0, (this.data.profile.coins || 0) + amount);
+    this.saveData();
+    return this.data.profile.coins;
+  }
+
+  buyShopItem(itemId, cost, type) {
+    const coins = this.data.profile.coins || 0;
+    if (coins < cost) return { ok: false, reason: 'Koin Alpha belum cukup.' };
+    if (type === 'char') {
+      if ((this.data.profile.ownedChars || []).includes(itemId)) {
+        return { ok: false, reason: 'Karakter ini sudah kamu miliki.' };
+      }
+      this.data.profile.coins -= cost;
+      this.data.profile.ownedChars.push(itemId);
+      this.saveData();
+      return { ok: true, coins: this.data.profile.coins };
+    }
+    if (type === 'freeze') {
+      this.data.profile.coins -= cost;
+      this.data.profile.streakFreezes = (this.data.profile.streakFreezes || 0) + 1;
+      this.saveData();
+      return { ok: true, coins: this.data.profile.coins, freezes: this.data.profile.streakFreezes };
+    }
+    return { ok: false, reason: 'Item tidak ditemukan.' };
   }
 
   setDuelChar(charId) {

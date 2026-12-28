@@ -1004,6 +1004,11 @@ class AlphaApp {
     this.renderHeader();
     this.renderDailyTracker();
     this.renderGameCenter();
+    this.renderLeaderboardTable(this.currentLbPeriod || 'daily');
+    this.renderShop();
+    if (this.cloud && this.cloud.isAvailable() && this.cloud.user) {
+      this.cloud.pushFullState(this.storage.data);
+    }
     document.getElementById('activeGameStage').innerHTML = `
       <div class="game-stage">
         <h3>Waktu habis</h3>
@@ -1665,6 +1670,11 @@ class AlphaApp {
     this.renderDailyTracker();
     this.renderHomeView();
     this.renderLevelsGrid();
+    this.renderLeaderboardTable(this.currentLbPeriod || 'daily');
+    this.renderShop();
+    if (this.cloud && this.cloud.isAvailable() && this.cloud.user) {
+      this.cloud.pushFullState(this.storage.data);
+    }
     this.showSessionResultView(score, correctCount, sess.questions.length, expEarned, durationSeconds, storageResult);
   }
 
@@ -1858,12 +1868,22 @@ class AlphaApp {
     }
 
     let list = isOnline ? rows : this.storage.getLeaderboard(period);
-    // Always reflect the user's latest edited name & avatar immediately
+    // Always reflect the user's latest name, avatar, level & points immediately (then re-sort & re-rank)
+    const localPts = period === 'daily'
+      ? (this.storage.data.leaderboardUserPoints?.daily || 0)
+      : (period === 'weekly'
+          ? (this.storage.data.leaderboardUserPoints?.weekly || 0)
+          : (this.storage.data.leaderboardUserPoints?.allTime || 0));
+    const localLvl = this.storage.data.profile.level || 1;
     list = list.map(it => it.isUser ? {
       ...it,
       name: `${this.storage.data.profile.name} (Kamu)`,
-      avatar: this.storage.data.profile.avatarIcon
+      avatar: this.storage.data.profile.avatarIcon,
+      level: Math.max(it.level || 1, localLvl),
+      points: Math.max(it.points || 0, localPts)
     } : it);
+    list.sort((a, b) => (b.points || 0) - (a.points || 0));
+    list = list.map((it, idx) => ({ ...it, rank: idx + 1 }));
     if (tierFilter !== 'ALL') {
       list = list
         .filter((it) => (it.tier || this.storage.data.preferences?.tier || 'SD') === tierFilter)

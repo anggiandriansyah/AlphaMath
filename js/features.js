@@ -242,81 +242,116 @@ class AlphaGames {
 
 window.alphaGames = new AlphaGames();
 
-/* --- MIXED CHARACTER OUTFITS (Unlocked by Total EXP across Owl, Cat, Fox, Frog) --- */
+/* --- UNIVERSAL CHARACTER ACCESSORIES (Unlocked by Total EXP, works on ALL characters) --- */
 window.ALPHAMATH_OWL_OUTFITS = [
-  { id: 'none', charId: 'owl', name: 'Alpha Owl · Polos', minExp: 0, outfit: 'none' },
-  { id: 'owl-glasses', charId: 'owl', name: 'Alpha Owl · Kacamata', minExp: 100, outfit: 'glasses' },
-  { id: 'cat-scarf', charId: 'cat', name: 'Mochi Cat · Syal', minExp: 250, outfit: 'scarf' },
-  { id: 'fox-gradcap', charId: 'fox', name: 'Berry Fox · Toga', minExp: 450, outfit: 'gradcap' },
-  { id: 'frog-glasses', charId: 'frog', name: 'Matcha Frog · Kacamata', minExp: 700, outfit: 'glasses' },
-  { id: 'owl-crown', charId: 'owl', name: 'Alpha Owl · Mahkota', minExp: 1000, outfit: 'crown' }
+  { id: 'none', name: 'Polos', minExp: 0 },
+  { id: 'glasses', name: 'Kacamata Pintar', minExp: 50 },
+  { id: 'bow', name: 'Pita Merah', minExp: 100 },
+  { id: 'scarf', name: 'Syal Hangat', minExp: 200 },
+  { id: 'leaf', name: 'Tunas Matcha', minExp: 300 },
+  { id: 'sunglasses', name: 'Kacamata Keren', minExp: 450 },
+  { id: 'beanie', name: 'Kupluk Rajut', minExp: 600 },
+  { id: 'headphones', name: 'Headphone Fokus', minExp: 800 },
+  { id: 'gradcap', name: 'Topi Toga', minExp: 1000 },
+  { id: 'crown', name: 'Mahkota Alpha', minExp: 1500 }
 ];
 
 window.getOutfitOverlaySvg = function(outfitId = 'none', charId = 'owl') {
+  if (!outfitId || outfitId === 'none') return '';
+
+  const eyeMap = {
+    owl: { lx: 76, rx: 120, y: 88, r: 21, cx: 98 },
+    cat: { lx: 76, rx: 124, y: 102, r: 19, cx: 100 },
+    fox: { lx: 76, rx: 124, y: 108, r: 16, cx: 100 },
+    frog: { lx: 68, rx: 132, y: 68, r: 18, cx: 100 },
+    bunny: { lx: 80, rx: 120, y: 116, r: 16, cx: 100 },
+    bear: { lx: 78, rx: 122, y: 104, r: 17, cx: 100 }
+  };
+  const topYMap = { owl: 52, cat: 58, fox: 66, frog: 66, bunny: 76, bear: 62 };
+  const neckYMap = { owl: 128, cat: 136, fox: 140, frog: 136, bunny: 144, bear: 140 };
+  const e = eyeMap[charId] || eyeMap.owl;
+  const topY = topYMap[charId] || 56;
+  const neckY = neckYMap[charId] || 132;
+  const cx = e.cx;
+
   if (outfitId === 'glasses') {
-    if (charId === 'frog') {
-      return `
-        <circle cx="68" cy="68" r="18" fill="none" stroke="#B84A27" stroke-width="5"/>
-        <circle cx="132" cy="68" r="18" fill="none" stroke="#B84A27" stroke-width="5"/>
-        <path d="M86 68 Q100 60 114 68" stroke="#B84A27" stroke-width="4.5" fill="none"/>
-      `;
-    }
     return `
-      <circle cx="76" cy="96" r="21" fill="none" stroke="#B84A27" stroke-width="5"/>
-      <circle cx="124" cy="96" r="21" fill="none" stroke="#B84A27" stroke-width="5"/>
-      <path d="M97 96 Q100 90 103 96" stroke="#B84A27" stroke-width="4" fill="none"/>
+      <circle cx="${e.lx}" cy="${e.y}" r="${e.r}" fill="none" stroke="#B84A27" stroke-width="5"/>
+      <circle cx="${e.rx}" cy="${e.y}" r="${e.r}" fill="none" stroke="#B84A27" stroke-width="5"/>
+      <path d="M${e.lx + e.r} ${e.y} Q${cx} ${e.y - 8} ${e.rx - e.r} ${e.y}" stroke="#B84A27" stroke-width="4.5" fill="none"/>
+    `;
+  }
+  if (outfitId === 'sunglasses') {
+    const rw = e.r + 2;
+    const rh = Math.round(e.r * 0.72);
+    return `
+      <rect x="${e.lx - rw}" y="${e.y - rh}" width="${rw * 2}" height="${rh * 2}" rx="8" fill="#1F2922" stroke="#2B3A2E" stroke-width="4"/>
+      <rect x="${e.rx - rw}" y="${e.y - rh}" width="${rw * 2}" height="${rh * 2}" rx="8" fill="#1F2922" stroke="#2B3A2E" stroke-width="4"/>
+      <line x1="${e.lx + rw}" y1="${e.y - 2}" x2="${e.rx - rw}" y2="${e.y - 2}" stroke="#2B3A2E" stroke-width="5"/>
+      <line x1="${e.lx - rw + 7}" y1="${e.y - rh + 5}" x2="${e.lx - 4}" y2="${e.y + rh - 5}" stroke="#FEFCF6" stroke-opacity="0.45" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="${e.rx - rw + 7}" y1="${e.y - rh + 5}" x2="${e.rx - 4}" y2="${e.y + rh - 5}" stroke="#FEFCF6" stroke-opacity="0.45" stroke-width="3.5" stroke-linecap="round"/>
+    `;
+  }
+  if (outfitId === 'bow') {
+    const by = topY + (charId === 'frog' ? -2 : 4);
+    return `
+      <path d="M${cx} ${by} L${cx - 24} ${by - 12} Q${cx - 28} ${by} ${cx - 22} ${by + 12} Z" fill="#E05A47" stroke="#2B3A2E" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M${cx} ${by} L${cx + 24} ${by - 12} Q${cx + 28} ${by} ${cx + 22} ${by + 12} Z" fill="#E05A47" stroke="#2B3A2E" stroke-width="3.5" stroke-linejoin="round"/>
+      <circle cx="${cx}" cy="${by}" r="7" fill="#F4D35E" stroke="#2B3A2E" stroke-width="3"/>
     `;
   }
   if (outfitId === 'scarf') {
     return `
-      <path d="M56 128 Q100 146 144 128 L140 144 Q100 160 60 144 Z" fill="#B84A27" stroke="#2B3A2E" stroke-width="3.5"/>
-      <path d="M118 140 L130 166 L114 164 L108 142 Z" fill="#B84A27" stroke="#2B3A2E" stroke-width="3"/>
+      <path d="M${cx - 42} ${neckY} Q${cx} ${neckY + 18} ${cx + 42} ${neckY} L${cx + 38} ${neckY + 15} Q${cx} ${neckY + 32} ${cx - 38} ${neckY + 15} Z" fill="#B84A27" stroke="#2B3A2E" stroke-width="3.5"/>
+      <path d="M${cx + 16} ${neckY + 12} L${cx + 28} ${neckY + 36} L${cx + 12} ${neckY + 34} L${cx + 6} ${neckY + 14} Z" fill="#B84A27" stroke="#2B3A2E" stroke-width="3"/>
+    `;
+  }
+  if (outfitId === 'leaf') {
+    const ly = topY;
+    return `
+      <path d="M${cx} ${ly + 8} Q${cx} ${ly - 14} ${cx + 8} ${ly - 22}" fill="none" stroke="#2B3A2E" stroke-width="4" stroke-linecap="round"/>
+      <path d="M${cx + 6} ${ly - 18} Q${cx + 28} ${ly - 26} ${cx + 30} ${ly - 6} Q${cx + 12} ${ly - 4} ${cx + 6} ${ly - 18} Z" fill="#6BBF8A" stroke="#2B3A2E" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M${cx + 2} ${ly - 12} Q${cx - 18} ${ly - 24} ${cx - 18} ${ly - 6} Q${cx - 4} ${ly - 4} ${cx + 2} ${ly - 12} Z" fill="#A8E0C0" stroke="#2B3A2E" stroke-width="3" stroke-linejoin="round"/>
+    `;
+  }
+  if (outfitId === 'beanie') {
+    const by = topY + 6;
+    return `
+      <path d="M${cx - 42} ${by} Q${cx - 36} ${by - 36} ${cx} ${by - 36} Q${cx + 36} ${by - 36} ${cx + 42} ${by} Z" fill="#B84A27" stroke="#2B3A2E" stroke-width="4"/>
+      <rect x="${cx - 46}" y="${by - 6}" width="92" height="14" rx="7" fill="#F4D35E" stroke="#2B3A2E" stroke-width="3.5"/>
+      <circle cx="${cx}" cy="${by - 40}" r="9" fill="#FEFCF6" stroke="#2B3A2E" stroke-width="3.5"/>
+    `;
+  }
+  if (outfitId === 'headphones') {
+    const hy = e.y;
+    const bandTop = topY - 12;
+    return `
+      <path d="M${cx - 56} ${hy} C${cx - 58} ${bandTop}, ${cx + 58} ${bandTop}, ${cx + 56} ${hy}" fill="none" stroke="#1D4A6B" stroke-width="8" stroke-linecap="round"/>
+      <rect x="${cx - 66}" y="${hy - 16}" width="18" height="32" rx="8" fill="#5FA8D3" stroke="#2B3A2E" stroke-width="3.5"/>
+      <rect x="${cx + 48}" y="${hy - 16}" width="18" height="32" rx="8" fill="#5FA8D3" stroke="#2B3A2E" stroke-width="3.5"/>
     `;
   }
   if (outfitId === 'gradcap') {
+    const gy = topY;
     return `
-      <polygon points="100,22 150,44 100,60 50,44" fill="#2B3A2E" stroke="#F4D35E" stroke-width="3"/>
-      <rect x="76" y="52" width="48" height="12" rx="4" fill="#2B3A2E"/>
-      <line x1="148" y1="45" x2="154" y2="72" stroke="#F4D35E" stroke-width="4" stroke-linecap="round"/>
-      <circle cx="154" cy="74" r="4.5" fill="#F4D35E"/>
+      <polygon points="${cx},${gy - 30} ${cx + 48},${gy - 8} ${cx},${gy + 8} ${cx - 48},${gy - 8}" fill="#2B3A2E" stroke="#F4D35E" stroke-width="3"/>
+      <rect x="${cx - 24}" y="${gy}" width="48" height="12" rx="4" fill="#2B3A2E"/>
+      <line x1="${cx + 46}" y1="${gy - 7}" x2="${cx + 52}" y2="${gy + 18}" stroke="#F4D35E" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="${cx + 52}" cy="${gy + 20}" r="4.5" fill="#F4D35E"/>
     `;
   }
   if (outfitId === 'crown') {
+    const ky = topY + 6;
     return `
-      <path d="M64 60 L72 30 L88 48 L100 24 L112 48 L128 30 L136 60 Z" fill="#F4D35E" stroke="#2B3A2E" stroke-width="3.5" stroke-linejoin="round"/>
-      <circle cx="100" cy="48" r="4" fill="#B84A27"/>
+      <path d="M${cx - 34} ${ky} L${cx - 26} ${ky - 30} L${cx - 10} ${ky - 12} L${cx} ${ky - 36} L${cx + 10} ${ky - 12} L${cx + 26} ${ky - 30} L${cx + 34} ${ky} Z" fill="#F4D35E" stroke="#2B3A2E" stroke-width="3.5" stroke-linejoin="round"/>
+      <circle cx="${cx}" cy="${ky - 12}" r="4.5" fill="#B84A27"/>
     `;
   }
   return '';
 };
 
 window.renderAlphaOwlSvg = function(outfitId = 'none', size = 84) {
-  let accessory = '';
-  if (outfitId === 'glasses') {
-    accessory = `
-      <circle cx="76" cy="88" r="22" fill="none" stroke="#B84A27" stroke-width="5"/>
-      <circle cx="120" cy="88" r="22" fill="none" stroke="#B84A27" stroke-width="5"/>
-      <line x1="98" y1="88" x2="98" y2="88" stroke="#B84A27" stroke-width="5"/>
-      <path d="M98 86 Q98 80 100 86" stroke="#B84A27" stroke-width="4" fill="none"/>
-    `;
-  } else if (outfitId === 'scarf') {
-    accessory = `
-      <path d="M56 126 Q98 144 140 126 L136 142 Q98 158 60 142 Z" fill="#B84A27" stroke="#2B3A2E" stroke-width="3.5"/>
-      <path d="M116 138 L128 164 L112 162 L106 140 Z" fill="#B84A27" stroke="#2B3A2E" stroke-width="3"/>
-    `;
-  } else if (outfitId === 'gradcap') {
-    accessory = `
-      <polygon points="98,24 148,46 98,62 48,46" fill="#2B3A2E" stroke="#F4D35E" stroke-width="3"/>
-      <rect x="74" y="54" width="48" height="12" rx="4" fill="#2B3A2E"/>
-      <line x1="146" y1="47" x2="152" y2="74" stroke="#F4D35E" stroke-width="4" stroke-linecap="round"/>
-      <circle cx="152" cy="76" r="4.5" fill="#F4D35E"/>
-    `;
-  } else if (outfitId === 'crown') {
-    accessory = `
-      <path d="M64 60 L72 30 L88 48 L98 24 L108 48 L124 30 L132 60 Z" fill="#F4D35E" stroke="#2B3A2E" stroke-width="3.5" stroke-linejoin="round"/>
-      <circle cx="98" cy="48" r="4" fill="#B84A27"/>
-    `;
-  }
+  const accessory = window.getOutfitOverlaySvg(outfitId, 'owl');
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="${size}" height="${size}" role="img" aria-label="Alpha Owl">
     <rect x="12" y="12" width="176" height="176" rx="52" fill="#A8E0C0"/>
@@ -467,6 +502,7 @@ window.renderDuelCharSvg = function(charId = 'owl', size = 84, owlOutfit = 'none
       <ellipse cx="136" cy="130" rx="8" ry="5" fill="#FF8FA3"/>
       <path d="M94 128 L106 128 L100 135 Z" fill="#FF8FA3"/>
       <path d="M92 140 Q100 146 108 140" fill="none" stroke="#2B3A2E" stroke-width="3.5" stroke-linecap="round"/>
+      ${extra}
     </svg>`;
   }
 
@@ -486,6 +522,7 @@ window.renderDuelCharSvg = function(charId = 'owl', size = 84, owlOutfit = 'none
       <circle cx="120" cy="102" r="2.2" fill="#FFFFFF"/>
       <ellipse cx="100" cy="126" rx="10" ry="7" fill="#2B3A2E"/>
       <path d="M90 138 Q100 144 110 138" fill="none" stroke="#2B3A2E" stroke-width="3.5" stroke-linecap="round"/>
+      ${extra}
     </svg>`;
   }
 

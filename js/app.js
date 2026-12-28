@@ -1102,6 +1102,7 @@ class AlphaApp {
   selectDuelChar(charId) {
     this.storage.setDuelChar(charId);
     this.renderDuelCharPicker();
+    this.renderOwlOutfits();
     this.audio.playClick();
   }
 
@@ -2058,23 +2059,25 @@ class AlphaApp {
     const totalExp = this.storage.data.profile.totalExp || 0;
     const active = this.storage.data.profile.owlOutfit || 'none';
     const activeChar = this.storage.data.profile.duelChar || 'owl';
+    const charMeta = (window.ALPHAMATH_DUEL_CHARS || []).find(c => c.id === activeChar);
+    const charLabel = document.getElementById('outfitActiveCharLabel');
+    if (charLabel && charMeta) {
+      charLabel.textContent = `Aksesoris otomatis dipakai oleh karakter aktifmu (${charMeta.name}). Terbuka dari total EXP belajar.`;
+    }
     grid.innerHTML = window.ALPHAMATH_OWL_OUTFITS.map(o => {
       const unlocked = totalExp >= o.minExp;
-      const charId = o.charId || 'owl';
-      const outfitKey = o.outfit || o.id;
-      const isActive = (active === o.id) || (active === outfitKey && activeChar === charId);
+      const isActive = active === o.id;
       return `<div class="outfit-card ${isActive ? 'active' : ''}">
-        ${window.renderDuelCharSvg(charId, 68, outfitKey)}
+        ${window.renderDuelCharSvg(activeChar, 68, o.id)}
         <strong style="font-size:0.84rem;">${o.name}</strong>
         <p>${unlocked ? 'Terbuka' : `${o.minExp} EXP`}</p>
-        <button type="button" class="btn-secondary" style="min-height:34px;padding:0.2rem 0.65rem;font-size:0.78rem;" ${!unlocked ? 'disabled' : ''} onclick="window.alphaApp.selectOwlOutfit('${o.id}', '${charId}', '${outfitKey}')">${isActive ? 'Dipakai' : (unlocked ? 'Pakai' : 'Terkunci')}</button>
+        <button type="button" class="btn-secondary" style="min-height:34px;padding:0.2rem 0.65rem;font-size:0.78rem;" ${!unlocked ? 'disabled' : ''} onclick="window.alphaApp.selectOwlOutfit('${o.id}')">${isActive ? 'Dipakai' : (unlocked ? 'Pakai' : 'Terkunci')}</button>
       </div>`;
     }).join('');
   }
 
-  selectOwlOutfit(outfitId, charId = 'owl', outfitKey = 'none') {
-    this.storage.setOwlOutfit(outfitKey || outfitId);
-    this.storage.setDuelChar(charId);
+  selectOwlOutfit(outfitId) {
+    this.storage.setOwlOutfit(outfitId || 'none');
     this.renderOwlOutfits();
     this.renderDuelCharPicker();
     this.audio.playClick();

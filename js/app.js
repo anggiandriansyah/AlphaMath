@@ -1852,12 +1852,18 @@ class AlphaApp {
     const tierFilter = document.getElementById('lbTierFilter')?.value || 'ALL';
     if (badge) {
       badge.textContent = isOnline
-        ? `Online · Supabase (${rows.length} pemain)`
-        : 'Offline · Menampilkan papan peringkat lokal';
+        ? `Online · ${rows.length} pemain`
+        : 'Offline · Lokal';
       badge.classList.toggle('offline', !isOnline);
     }
 
     let list = isOnline ? rows : this.storage.getLeaderboard(period);
+    // Always reflect the user's latest edited name & avatar immediately
+    list = list.map(it => it.isUser ? {
+      ...it,
+      name: `${this.storage.data.profile.name} (Kamu)`,
+      avatar: this.storage.data.profile.avatarIcon
+    } : it);
     if (tierFilter !== 'ALL') {
       list = list
         .filter((it) => (it.tier || this.storage.data.preferences?.tier || 'SD') === tierFilter)
@@ -1952,12 +1958,17 @@ class AlphaApp {
     }).join('');
   }
 
-  saveProfileChanges() {
+  async saveProfileChanges() {
     this.storage.updateProfileName(document.getElementById('profileNameInput').value);
     this.storage.updateDailyTargetExp(document.getElementById('profileDailyTargetSelect').value);
     this.renderHeader();
     this.renderDailyTracker();
+    this.renderHomeView();
     this.updateCloudAccountUI();
+    if (this.cloud && this.cloud.isAvailable() && this.cloud.user) {
+      await this.cloud.pushFullState(this.storage.data);
+    }
+    this.renderLeaderboardTable(this.currentLbPeriod || 'daily');
     this.audio.playCorrect();
     this.showToast('Profil tersimpan.');
   }

@@ -315,6 +315,58 @@ class AlphaCloud {
       return null;
     }
   }
+
+  /* --- REALTIME 1V1 DUEL CHANNEL (Supabase Broadcast) --- */
+  joinDuelChannel(roomCode, onEvent) {
+    if (!this.isAvailable()) return null;
+    this.leaveDuelChannel();
+    const cleanCode = String(roomCode || '').replace(/\D/g, '').slice(0, 6);
+    if (cleanCode.length !== 6) return null;
+
+    const channel = this.client.channel(`duel-room-${cleanCode}`, {
+      config: { broadcast: { self: false, ack: false } }
+    });
+
+    const events = ['join', 'welcome', 'start', 'answer', 'finish', 'leave'];
+    events.forEach(evt => {
+      channel.on('broadcast', { event: evt }, ({ payload }) => {
+        if (typeof onEvent === 'function') onEvent(evt, payload || {});
+      });
+    });
+
+    channel.subscribe(status => {
+      if (typeof onEvent === 'function') onEvent('status', { status });
+    });
+
+    this.duelChannel = channel;
+    this.duelChannelCode = cleanCode;
+    return channel;
+  }
+
+  async sendDuelEvent(event, payload = {}) {
+    if (!this.duelChannel) return false;
+    try {
+      await this.duelChannel.send({
+        type: 'broadcast',
+        event,
+        payload
+      });
+      return true;
+    } catch (e) {
+      console.warn('Duel broadcast failed:', e);
+      return false;
+    }
+  }
+
+  leaveDuelChannel() {
+    if (this.duelChannel && this.client) {
+      try {
+        this.client.removeChannel(this.duelChannel);
+      } catch (_) {}
+    }
+    this.duelChannel = null;
+    this.duelChannelCode = null;
+  }
 }
 
 window.alphaCloud = new AlphaCloud();

@@ -2424,6 +2424,63 @@ html[data-font-size="large"] body {
   user-select: all;
 }
 
+.duel-lobby-box {
+  background-color: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.8rem;
+  margin-bottom: 0.9rem;
+}
+
+.duel-lobby-players {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.duel-lobby-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  font-size: 0.82rem;
+  color: var(--text-main);
+  min-width: 0;
+}
+
+.duel-lobby-slot strong {
+  font-size: 0.82rem;
+  max-width: 118px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.duel-lobby-slot span {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.duel-lobby-slot.waiting {
+  border: 1.5px dashed var(--border-medium);
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 0.35rem;
+}
+
+.duel-lobby-vs {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--ink-pink);
+}
+
+.duel-lobby-status {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 0.55rem;
+}
+
 @media (max-width: 720px) {
   .alpha-toast {
     bottom: 5rem;

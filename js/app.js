@@ -57,6 +57,18 @@ class AlphaApp {
     } else if (!this.storage.data.onboardingCompleted) {
       setTimeout(() => this.openOnboardingModal('signup'), 1900);
     }
+
+    // Support direct ?room=123456 invite link
+    try {
+      const roomParam = new URLSearchParams(window.location.search).get('room');
+      const cleanRoom = (roomParam || '').replace(/\D/g, '').slice(0, 6);
+      if (cleanRoom.length === 6) {
+        this.switchTab('game');
+        const input = document.getElementById('duelCodeInput');
+        if (input) input.value = cleanRoom;
+        this.showToast(`Kode room ${cleanRoom} siap. Klik Gabung untuk mulai!`);
+      }
+    } catch (_) {}
   }
 
   hideSplash() {
@@ -1115,39 +1127,105 @@ class AlphaApp {
     this.toastTimer = setTimeout(() => { el.classList.remove('show'); }, 2700);
   }
 
-  openDuelCodeModal(code) {
+  getLocalDuelPlayer() {
+    const prof = this.storage.data.profile || {};
+    const charId = prof.duelChar || 'owl';
+    const charObj = (window.ALPHAMATH_DUEL_CHARS || []).find(c => c.id === charId);
+    return {
+      name: prof.name || 'Pemain Alpha',
+      charId,
+      charName: charObj ? charObj.name : 'Alpha Owl',
+      outfit: prof.owlOutfit || 'none'
+    };
+  }
+
+  openDuelCodeModal(code, role = 'host') {
+    this.duelLobbyCode = code;
+    this.duelLobbyRole = role;
     const modal = document.getElementById('duelCodeModal');
+    const title = document.getElementById('duelCodeTitle');
+    const sub = document.getElementById('duelCodeSubtitle');
     const val = document.getElementById('duelCodeModalValue');
     const copyBtn = document.getElementById('btnCopyDuelCode');
     const iDef = document.getElementById('iconCopyDefault');
     const iDone = document.getElementById('iconCopyDone');
+    if (title) title.textContent = role === 'guest' ? 'Gabung Room Duel' : 'Kode Room Duel';
+    if (sub) sub.textContent = role === 'guest'
+      ? 'Menghubungkan ke teman di room ini...'
+      : 'Kirim kode ini ke teman, lalu minta teman klik Gabung.';
     if (val) val.textContent = code;
     if (copyBtn) copyBtn.classList.remove('copied');
     if (iDef) iDef.style.display = 'block';
     if (iDone) iDone.style.display = 'none';
+    this.renderDuelLobby();
     if (modal) modal.style.display = 'flex';
   }
 
-  closeDuelCodeModal() {
+  renderDuelLobby() {
+    const meEl = document.getElementById('duelLobbyMe');
+    const rvEl = document.getElementById('duelLobbyRival');
+    const stEl = document.getElementById('duelLobbyStatus');
+    const playBtn = document.getElementById('btnStartDuelFromModal');
+    const me = this.getLocalDuelPlayer();
+    const opp = this.duelOpponent;
+
+    if (meEl) {
+      meEl.innerHTML = `${window.renderDuelCharSvg(me.charId, 46, me.outfit)}<strong>${this.escapeHtml(me.name)}</strong><span>Kamu</span>`;
+    }
+    if (rvEl) {
+      if (opp) {
+        rvEl.classList.remove('waiting');
+        rvEl.innerHTML = `${window.renderDuelCharSvg(opp.charId || 'fox', 46, opp.outfit || 'none')}<strong>${this.escapeHtml(opp.name || 'Lawan')}</strong><span>Siap</span>`;
+      } else {
+        rvEl.classList.add('waiting');
+        rvEl.innerHTML = `<span>${this.duelLobbyRole === 'guest' ? 'Mencari host...' : 'Menunggu lawan...'}</span>`;
+      }
+    }
+    if (stEl) {
+      if (this.duelLobbyRole === 'guest') {
+        stEl.textContent = opp
+          ? 'Tersambung! Menunggu host memulai duel...'
+          : 'Menghubungkan ke room. Pastikan host sudah klik Buat kode.';
+      } else {
+        stEl.textContent = opp
+          ? 'Lawan sudah bergabung! Klik tombol Mulai untuk beradu 1v1.'
+          : 'Bagikan kode ke teman, atau klik Mulai untuk lawan COM.';
+      }
+    }
+    if (playBtn) {
+      const disableGuest = this.duelLobbyRole === 'guest';
+      playBtn.disabled = disableGuest;
+      playBtn.style.opacity = disableGuest ? '0.45' : '1';
+      playBtn.title = disableGuest ? 'Menunggu host memulai' : (opp ? 'Mulai Duel 1v1' : 'Mulai vs COM');
+    }
+  }
+
+  closeDuelCodeModal(keepChannel = false) {
     const modal = document.getElementById('duelCodeModal');
     if (modal) modal.style.display = 'none';
+    if (!keepChannel) {
+      if (this.cloud && this.cloud.duelChannel) {
+        this.cloud.sendDuelEvent('leave', {});
+        this.cloud.leaveDuelChannel();
+      }
+      this.duelOpponent = null;
+      this.duelLobbyRole = null;
+      this.duelLobbyCode = null;
+    }
   }
 
   buildDuelBroadcastText(code) {
-    const name = this.storage.data.profile.name || 'Pemain Alpha';
-    const charId = this.storage.data.profile.duelChar || 'owl';
-    const charObj = (window.ALPHAMATH_DUEL_CHARS || []).find(c => c.id === charId);
-    const charLabel = charObj ? charObj.name : 'Alpha Owl';
-    const url = window.location.origin || 'https://alphamath-vert.vercel.app';
+    const me = this.getLocalDuelPlayer();
+    const url = `${window.location.origin || 'https://alphamath-edu.vercel.app'}/?room=${code}`;
     return [
       'Tantangan Duel Matematika 1v1 di AlphaMath!',
-      `Penantang: ${name} (${charLabel})`,
+      `Penantang: ${me.name} (${me.charName})`,
       `Kode Room: ${code}`,
       '',
       'Cara ikut:',
       `1. Buka ${url}`,
-      '2. Masuk ke menu Game → Tantangan 1v1',
-      `3. Masukkan kode ${code} untuk dapat 5 soal yang sama persis.`,
+      `2. Di menu Game, pastikan kode ${code} terisi`,
+      '3. Klik tombol Gabung untuk beradu langsung 1v1!',
       'Berani adu cepat?'
     ].join('\n');
   }
@@ -1206,8 +1284,147 @@ class AlphaApp {
     const code = String(Math.floor(100000 + Math.random() * 900000));
     const input = document.getElementById('duelCodeInput');
     if (input) input.value = code;
+    this.duelOpponent = null;
     this.audio.playClick();
-    this.openDuelCodeModal(code);
+    this.openDuelCodeModal(code, 'host');
+    this.connectDuelChannel(code, 'host');
+  }
+
+  joinDuelRoom() {
+    if (!this.requireOnlineAuth('Duel Room 1v1')) return;
+    const input = document.getElementById('duelCodeInput');
+    const code = (input?.value || '').replace(/\D/g, '').slice(0, 6);
+    if (code.length !== 6) {
+      this.showToast('Masukkan kode room 6 digit dulu ya.', 'error');
+      if (input) input.focus();
+      return;
+    }
+    if (input) input.value = code;
+    this.duelOpponent = null;
+    this.audio.playClick();
+    this.openDuelCodeModal(code, 'guest');
+    this.connectDuelChannel(code, 'guest');
+  }
+
+  connectDuelChannel(code, role) {
+    if (!this.cloud || !this.cloud.joinDuelChannel) {
+      this.showToast('Koneksi duel realtime tidak tersedia.', 'error');
+      return;
+    }
+    this.cloud.joinDuelChannel(code, (event, payload) => {
+      if (event === 'status' && payload.status === 'SUBSCRIBED') {
+        if (role === 'guest') {
+          this.cloud.sendDuelEvent('join', { player: this.getLocalDuelPlayer() });
+        }
+        return;
+      }
+      if (event === 'join' && role === 'host') {
+        this.duelOpponent = payload.player || null;
+        this.renderDuelLobby();
+        this.showToast(`${this.duelOpponent?.name || 'Lawan'} bergabung ke room!`);
+        this.audio.playCorrect();
+        this.cloud.sendDuelEvent('welcome', {
+          player: this.getLocalDuelPlayer(),
+          duelMode: this.selectedDuelMode || 'adu-cepat',
+          difficulty: this.selectedDuelDiff || 'easy'
+        });
+        return;
+      }
+      if (event === 'welcome' && role === 'guest') {
+        this.duelOpponent = payload.player || null;
+        if (payload.duelMode) this.selectedDuelMode = payload.duelMode;
+        if (payload.difficulty) this.selectedDuelDiff = payload.difficulty;
+        this.renderDuelLobby();
+        this.showToast(`Terhubung dengan ${this.duelOpponent?.name || 'Host'}!`);
+        this.audio.playCorrect();
+        return;
+      }
+      if (event === 'start' && role === 'guest') {
+        this.closeDuelCodeModal(true);
+        this.startLivePvpSession({
+          code,
+          duelMode: payload.duelMode || 'adu-cepat',
+          difficulty: payload.difficulty || 'easy',
+          questions: payload.questions || [],
+          opponent: payload.host || this.duelOpponent
+        });
+        return;
+      }
+      if (event === 'answer' && this.activeSession && this.activeSession.isLivePvp) {
+        if (typeof payload.myScore === 'number') {
+          this.activeSession.rivalScore = payload.myScore;
+          this.updateDuelBannerNeutral(this.activeSession.myScore, this.activeSession.rivalScore, 'neutral');
+        }
+        if (payload.autoSkip && payload.index === this.activeSession.currentIndex) {
+          this.showToast('Lawan menjawab lebih dulu! Lanjut soal berikutnya.');
+          this.advanceDuelQuestion();
+        }
+        return;
+      }
+      if (event === 'leave') {
+        if (this.activeSession && this.activeSession.isLivePvp) {
+          this.showToast('Lawan keluar dari duel.');
+        } else {
+          this.duelOpponent = null;
+          this.renderDuelLobby();
+          this.showToast('Lawan meninggalkan room.');
+        }
+      }
+    });
+  }
+
+  startDuelFromLobby() {
+    const code = this.duelLobbyCode || (document.getElementById('duelCodeInput')?.value || '').replace(/\D/g, '').slice(0, 6);
+    if (this.duelLobbyRole === 'guest') {
+      this.showToast('Menunggu host memulai duel...');
+      return;
+    }
+    if (this.duelOpponent && code.length === 6) {
+      const duelMode = this.selectedDuelMode || 'adu-cepat';
+      const difficulty = this.selectedDuelDiff || 'easy';
+      const qCount = duelMode === 'cerdas-cermat' ? 10 : 8;
+      const questions = window.pickDuelBankQuestions
+        ? window.pickDuelBankQuestions(difficulty, qCount, `${code}-${difficulty}-${Date.now()}`)
+        : window.generateDuelQuestions(code).questions;
+      const host = this.getLocalDuelPlayer();
+      const opp = this.duelOpponent;
+      this.cloud.sendDuelEvent('start', { duelMode, difficulty, questions, host });
+      this.closeDuelCodeModal(true);
+      this.startLivePvpSession({ code, duelMode, difficulty, questions, opponent: opp });
+      return;
+    }
+    this.closeDuelCodeModal(false);
+    this.startDuelRoom(false);
+  }
+
+  startLivePvpSession({ code, duelMode, difficulty, questions, opponent }) {
+    const me = this.getLocalDuelPlayer();
+    const opp = opponent || { name: 'Lawan', charId: 'fox', charName: 'Berry Fox', outfit: 'none' };
+    this.activeSession = {
+      levelId: 0,
+      levelTitle: `${duelMode === 'cerdas-cermat' ? 'Cerdas Cermat' : 'Adu Cepat'} · ${difficulty.toUpperCase()}`,
+      tier: `Room ${code}`,
+      grade: difficulty,
+      mode: 'duel',
+      duelMode,
+      difficulty,
+      vsCom: false,
+      isLivePvp: true,
+      duelCode: code,
+      myCharId: me.charId,
+      rivalCharId: opp.charId || 'fox',
+      rivalCharName: opp.name || opp.charName || 'Lawan',
+      rivalOutfit: opp.outfit || 'none',
+      myScore: 0,
+      rivalScore: 0,
+      questions,
+      currentIndex: 0,
+      userAnswers: new Array(questions.length).fill(null),
+      startTime: Date.now(),
+      durationSeconds: duelMode === 'cerdas-cermat' ? 120 : 100,
+      formula: []
+    };
+    this.openSessionModal();
   }
 
   setDuelMode(mode) {
@@ -1280,7 +1497,7 @@ class AlphaApp {
   scheduleComTurn() {
     this.clearComTurn();
     const sess = this.activeSession;
-    if (!sess || sess.mode !== 'duel' || sess.duelMode !== 'adu-cepat') return;
+    if (!sess || sess.mode !== 'duel' || sess.duelMode !== 'adu-cepat' || sess.isLivePvp) return;
     const delay = Math.floor(sess.comMin + Math.random() * (sess.comMax - sess.comMin));
     this.comTimer = setTimeout(() => {
       if (!this.activeSession || this.activeSession.mode !== 'duel') return;
@@ -1458,7 +1675,7 @@ class AlphaApp {
             </div>
             <div class="duel-fighter" id="duelFighterRival">
               <span class="duel-panic-bubble" aria-hidden="true">!</span>
-              <span class="duel-fighter-svg rival" id="duelSvgRival">${window.renderDuelCharSvg(sess.rivalCharId, 66, 'none')}</span>
+              <span class="duel-fighter-svg rival" id="duelSvgRival">${window.renderDuelCharSvg(sess.rivalCharId, 66, sess.rivalOutfit || 'none')}</span>
               <span class="duel-fighter-name">Lawan (${sess.rivalCharName})</span>
               <span class="duel-fighter-score" id="duelRivalScore">0</span>
             </div>
@@ -1583,14 +1800,20 @@ class AlphaApp {
           const speedPts = Math.max(8, Math.round(20 - Math.max(0, elapsedSec - 1) * 1.2));
           sess.myScore += speedPts;
         }
-        if (Math.random() < sess.comAcc) {
+        if (!sess.isLivePvp && Math.random() < sess.comAcc) {
           const rivalSec = (sess.comMin + Math.random() * (sess.comMax - sess.comMin)) / 1000;
           const rivalPts = Math.max(8, Math.round(20 - Math.max(0, rivalSec - 1) * 1.2));
           sess.rivalScore += rivalPts;
         }
+        if (sess.isLivePvp && this.cloud) {
+          this.cloud.sendDuelEvent('answer', { index: sess.currentIndex, myScore: sess.myScore, autoSkip: false });
+        }
       } else {
         // Adu Cepat (Rebutan & Auto-Skip): fixed 20 pts when you buzz in correctly
         if (isRight) sess.myScore += 20;
+        if (sess.isLivePvp && this.cloud) {
+          this.cloud.sendDuelEvent('answer', { index: sess.currentIndex, myScore: sess.myScore, isCorrect: isRight, autoSkip: true });
+        }
       }
       // Neutral hop animation (NO spoiler of right/wrong during duel!)
       this.audio.playClick();
@@ -1814,6 +2037,11 @@ class AlphaApp {
 
   closeSessionModal() {
     this.stopExamTimer();
+    this.clearComTurn();
+    if (this.activeSession && this.activeSession.isLivePvp && this.cloud) {
+      this.cloud.sendDuelEvent('leave', {});
+      this.cloud.leaveDuelChannel();
+    }
     this.activeSession = null;
     document.getElementById('sessionModal').style.display = 'none';
     document.getElementById('modalSessionFooter').style.display = 'flex';
